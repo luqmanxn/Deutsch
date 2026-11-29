@@ -1,0 +1,85 @@
+body.light{
+  --apple-bg:#f5f5f7;
+  --apple-surface:rgba(255,255,255,.72);
+  --apple-surface-strong:rgba(255,255,255,.88);
+  --apple-line:rgba(0,0,0,.065);
+  --apple-text:#1d1d1f;
+  --apple-muted:#6e6e73;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(255,255,255,.98), transparent 38%),
+    linear-gradient(180deg,#f8f8fa 0%,#f5f5f7 50%,#f2f2f4 100%);
+  color:var(--apple-text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+}body.light *{
+  font-family:inherit;
+}body.light #hero{
+  background:
+    radial-gradient(circle at 50% 0,rgba(255,255,255,.95),transparent 48%),
+    transparent;
+}body.light #hero h1, body.light #hero h1 span{color:#1d1d1f!important}body.light #hero .eyebrow{color:#6e6e73}body.light #hero .subtitle{color:#424245}body.light #hero .hero-philosophy, body.light #hero .desc{color:#6e6e73}body.light .top-area{
+  background:rgba(255,255,255,.72)!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(24px) saturate(180%)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%)!important;
+  padding:10px 0!important;
+}body.light .top-area .container{background:transparent!important;border:0!important;box-shadow:none!important}body.light .topic-list, body.light .detail{
+  background:rgba(255,255,255,.72)!important;
+  border:1px solid rgba(0,0,0,.055)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.055)!important;
+  backdrop-filter:blur(24px) saturate(170%);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);
+}body.light .topic-list{border-radius:20px}body.light .detail{border-radius:24px}body.light .topic-btn{
+  color:#6e6e73!important;
+  border:0!important;
+}body.light .topic-btn:hover:not(.active){
+  background:rgba(0,0,0,.045)!important;
+  color:#1d1d1f!important;
+  border:0!important;
+  box-shadow:none!important;
+}body.light .topic-btn.active{
+  background:rgba(0,0,0,.075)!important;
+  color:#1d1d1f!important;
+  border:0!important;
+  box-shadow:none!important;
+}body.light .vocab-item, body.light .instruction-card, body.light .instruction-note, body.light .welcome-box, body.light .speaking-section, body.light .speaking-meta, body.light .speaking-quote, body.light .speaking-success, body.light .listening-card, body.light .schreiben-guide, body.light .schreiben-exam-part, body.light .schreiben-editor, body.light .sprechen-recorder-main, body.light .sprechen-audio-wrap, body.light .sprechen-saved-item, body.light .lesson-translation{
+  background:rgba(255,255,255,.58)!important;
+  border-color:rgba(0,0,0,.055)!important;
+  box-shadow:none!important;
+}body.light .vocab-item:hover, body.light .instruction-card:hover{
+  background:rgba(0,0,0,.035)!important;
+  border-color:rgba(0,0,0,.08)!important;
+}body.light .detail h2, body.light .section-title, body.light .instruction-page h2, body.light .sprechen-recorder-title, body.light .speaking-section-title, body.light .cafe-subheading, body.light .cafe-reading h1, body.light .cafe-reading h2{color:#1d1d1f!important}body.light .story, body.light .cafe-reading, body.light .lesson-reader, body.light .instruction-lead, body.light .speaking-section p, body.light .speaking-section li{color:#424245!important}body.light .story-meta, body.light .section-note, body.light .lesson-vocab-note, body.light .lesson-title-note, body.light .lesson-guide, body.light .cafe-reading-list, body.light .sprechen-recorder-sub{color:#6e6e73!important}body.light .table-wrap{background:rgba(255,255,255,.42)!important;border-color:rgba(0,0,0,.055)!important}body.light .data-table th, body.light .speaking-table th{background:rgba(0,0,0,.028)!important;color:#6e6e73!important}body.light .data-table td, body.light .speaking-table td{border-bottom-color:rgba(0,0,0,.055)!important}body.light .qa-bubble:hover, body.light .speaker:hover, body.light .back:hover, body.light .speakable:hover{
+  background:rgba(0,0,0,.04)!important;
+  color:#1d1d1f!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+
+@media(max-width:700px){body.light .top-area{padding:8px 0!important}}body.light .top-area{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  padding:10px 0!important;
+}body.light .translation-section{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:18px 0!important;
+}body.light .translation-section .section-title{
+  border-bottom:0!important;
+  padding-bottom:9px!important;
+  margin-bottom:10px!important;
+}body.light .translation-section .table-wrap{
+  background:rgba(255,255,255,.54)!important;
+  border:1px solid rgba(0,0,0,.07)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.035)!important;
+  border-radius:16px!important;
+}body.light .translation-section .data-table th{
+  background:rgba(0,0,0,.028)!important;
+  border-bottom:1px solid rgba(0,0,0,.06)!important;
+}body.light .translation-section .data-table td{
+  border-bottom:1px solid rgba(0,0,0,.055)!important;
+}

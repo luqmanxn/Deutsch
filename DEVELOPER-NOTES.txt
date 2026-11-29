@@ -1,0 +1,240 @@
+================================================================================
+ DEUTSCH LERNEN  -  DEVELOPER HANDOVER NOTES
+================================================================================
+Project : Deutsch lernen (static learning site: Home, Thema, Vokabular, Pattern)
+Repo    : https://github.com/luqmanxn/deutsch
+Live    : https://luqmanxn.github.io/deutsch/
+Stack   : Plain HTML + CSS + vanilla JS. No framework, no build step, no npm.
+Updated : 2026-11-29
+
+--------------------------------------------------------------------------------
+1. HOW TO RUN AND DEPLOY
+--------------------------------------------------------------------------------
+Local preview:
+    cd deutsch
+    python -m http.server 8765
+    open http://127.0.0.1:8765/
+
+Deploy: copy the folder as-is, or push to the "main" branch.
+GitHub Pages serves the repository root of branch "main".
+.nojekyll is present on purpose: it stops Jekyll from ignoring files and
+folders that start with an underscore.
+
+IMPORTANT - cache busting:
+Every shared CSS/JS file is referenced with a ?v= tag (example:
+assets/css/global.css?v=20261130t). After editing any shared file, bump its
+tag, otherwise browsers keep serving the old copy. This has caused several
+"the fix does not work" reports during development.
+
+--------------------------------------------------------------------------------
+2. FILE MAP
+--------------------------------------------------------------------------------
+index.html                  Home (particles hero + section cards)
+Thema/index.html            Thema - the design reference for the whole site
+Vokabular/index.html        Vokabular (A1 to B1 word lists, search)
+Pattern/index.html          Pattern (grammar patterns / sentences)
+
+assets/css/global.css       Single shared stylesheet: nav, capsules, footer,
+                            hero typography, light/dark theme, phone layout.
+assets/css/fonts.css        @font-face for the self-hosted fonts.
+assets/fonts/               inter-var.woff2 + roboto-mono-400.woff2 (self-hosted,
+                            no Google Fonts -> GDPR safe, works offline).
+assets/js/nav.js            Injects the shared navigation bar (#site-nav).
+assets/js/theme.js          Light/dark toggle, syncs 4 localStorage keys.
+assets/js/particles.js      Shared canvas particle background (#particleCanvas).
+assets/js/home.js           Home-only logic.
+
+Thema/js/                   Thema logic: lesen.js, hoeren.js, schreiben.js,
+                            data/reads.js, data/verstehen.js, rote-wolf.js ...
+Vokabular/js/               data/a1-vocabulary.js, b1-vocabulary.js, search ...
+Pattern/js/                 pattern data + rendering.
+Thema/images/reads/         Local copies of the story images (48 JPEGs).
+
+DESIGN RULE: Thema is the design authority. Do not restyle Thema.
+All other pages copy Thema's hero typography and component styles.
+The nav bar must stay transparent (no background colour).
+
+--------------------------------------------------------------------------------
+3. OPEN ISSUES - RANKED BY VALUE (do these in order)
+--------------------------------------------------------------------------------
+Each item lists: what / why it matters / how to fix it / effort.
+
+[1] SPLIT THE MONSTER JS PAYLOADS                             effort: 2-4 h
+    What : Thema/JS totals about 2.5 MB (rote-wolf.js alone is 1.36 MB);
+           Vokabular/JS is about 1.5 MB (b1-vocabulary.js is 564 KB).
+    Why  : On 4G/mobile the first meaningful paint waits many seconds, and the
+           largest files are usually not needed to view the page. This is the
+           single biggest quality and perceived-speed problem.
+    Fix  : Move data into JSON files and load them with fetch() only on the tab
+           or section that needs them (dynamic import() or a small loader).
+           Show a skeleton/spinner while loading. Target: under 300 KB of
+           critical JS on first load.
+    Check: DevTools Network, throttle to Fast 3G, compare first load before
+           and after.
+
+[2] REMOVE THE RUNTIME TRANSLATION DEPENDENCY                 effort: 1-3 h
+    What : Thema/js/lesen.js calls translate.googleapis.com (unofficial gtx
+           endpoint, no API key, no SLA) with api.mymemory.translated.net as
+           the fallback.
+    Why  : Both are unofficial and rate-limited, they can break at any time,
+           and they send user text to a third party without consent. This is
+           the only runtime external call and a legal + reliability risk for a
+           client handover.
+    Fix  : Either (a) pre-translate the words once, store them in a data file
+           and ship them statically, or (b) move translation into a small
+           serverless function with a real API key and a cache. Option (a)
+           keeps the site 100% static and is recommended.
+
+[3] GERMAN COPY / SPELLING AUDIT                              effort: 3-5 h
+    What : Known example: "schriben" must be "schreiben". Articles
+           (der/die/das), umlauts and the capitalisation of nouns have not been
+           checked systematically.
+    Why  : This is a German-teaching product. A spelling error destroys
+           credibility faster than any design issue.
+    Fix  : Export every user-visible German string (data files + HTML), run a
+           spell/grammar pass (Duden or LanguageTool), check that every noun is
+           capitalised and every verb is correctly conjugated, then have a
+           native speaker review the result.
+
+[4] RESPONSIVE IMAGES (WebP/AVIF + srcset)                    effort: 2-3 h
+    What : Thema/images/reads/ holds 48 JPEGs (about 6.5 MB total) that are
+           served at full size on phones too.
+    Why  : Mobile users download 3-5x more pixels than they can see. This is
+           the second biggest weight problem and it hurts Core Web Vitals (LCP).
+    Fix  : Export two sizes per image (e.g. 640w and 1280w) as WebP with a JPEG
+           fallback, then use <img srcset sizes loading="lazy" width height> so
+           the layout does not shift. Expect 60-70% fewer image bytes.
+
+[5] PERSIST LEARNING PROGRESS                        effort: 4-8 h (new feature)
+    What : The site has no memory of what a learner has studied.
+    Why  : Without progress there is nothing to come back to. This is the
+           highest-value product gap, not a bug.
+    Fix  : Store progress in localStorage per word ("seen", "known", "needs
+           review", last visit date), add a "Weiterlernen" (continue) card on
+           the Home page, and a simple streak + review queue. Later: replace
+           localStorage with accounts if the client wants multi-device sync.
+
+[6] GLOBAL SEARCH (Ctrl/Cmd + K)                     effort: 4-6 h (new feature)
+    What : Search only exists inside the Vokabular page.
+    Why  : A learner who hears a word wants to find it from anywhere. One
+           global palette makes the four pages feel like a single product.
+    Fix  : Build one index at load (or a pre-built JSON index), open an overlay
+           on Ctrl/Cmd+K, search words + patterns + page titles, and deep-link
+           to the result. Keep it keyboard accessible (Esc closes, arrows move).
+
+[7] DEPLOY HYGIENE (404, OG/Twitter cards, robots, sitemap)   effort: 1-2 h
+    What : Missing: 404.html, Open Graph/Twitter meta on all pages,
+           robots.txt, sitemap.xml, canonical URLs, favicon set.
+    Why  : Shared links show no preview card, search engines get no sitemap,
+           and a wrong URL shows GitHub's bare 404 instead of the site.
+    Fix  : Add 404.html in the site style with a link home; add og:title,
+           og:description, og:image, og:url and twitter:card to every page;
+           add robots.txt and sitemap.xml for the four URLs; add a 1200x630
+           share image.
+
+[8] CSS CONSOLIDATION                                         effort: 4-6 h
+    What : Page CSS still carries many !important overrides that fight
+           global.css (the hero needed "body #hero" specificity to win).
+    Why  : Every future change risks breaking another page, and !important
+           chains are the main reason fixes kept regressing.
+    Fix  : Remove the overrides that global.css already covers, one component
+           at a time (hero, cards, buttons, footer). Verify every page at
+           1440px and 390px after each step. Do not restyle, only remove
+           duplicates.
+
+[9] ACCESSIBILITY PASS                                        effort: 3-4 h
+    What : Not audited yet: focus-visible rings, keyboard order, aria on the
+           theme toggle and tab controls, contrast of secondary light-theme
+           text.
+    Why  : Basic WCAG 2.1 AA is often a contractual requirement, and keyboard
+           users currently cannot fully operate some controls.
+    Fix  : Run Lighthouse and axe DevTools on all four pages in both themes,
+           fix what is flagged, then test with Tab/Enter/Esc only (no mouse).
+
+[10] CROSS-PLATFORM TYPEFACE CHECK                            effort: 1-2 h
+     What : Text was verified on this machine only. Inter renders slightly
+            differently on Windows ClearType, macOS and iOS Safari.
+     Why  : The line heights are deliberately tight (h1 line-height 39.2px on
+            a 40px font). A different renderer can clip descenders or wrap the
+            hero onto a second line.
+     Fix  : Open the live site on a real Windows Chrome, an iPhone Safari and
+            an Android Chrome. Check the hero, nav and capsules for clipping
+            and wrapping. Add font-display fallbacks if needed.
+
+[11] GUARD SCRIPT IN CI                                       effort: 2-3 h
+     What : tools/devtest.py is a useful audit (links, ids, alt text, lang,
+            cache versions, JS syntax) but it is untracked, only runs locally,
+            and tools/ is currently gitignored.
+     Why  : One broken link or stale ?v= tag can ship unnoticed.
+     Fix  : Move the script to a tracked folder (e.g. ci/devtest.py) and add a
+            GitHub Actions workflow that runs it on every push and fails on
+            problems.
+
+[12] HANDOVER README + CONTENT GUIDE                          effort: 2-3 h
+     What : No README.md, and no instructions for the client on how to add a
+            new word or a new pattern.
+     Why  : The client will want to add content without calling a developer.
+            Clear docs reduce support requests and make the handover feel
+            finished.
+     Fix  : Write a short README (run, deploy, structure) plus "So fuegst du
+            ein neues Wort hinzu" with the exact data entry shape and a
+            screenshot.
+
+[13] REAL-DEVICE TEST MATRIX                                  effort: 2-4 h
+     What : Only Chrome/desktop and an emulated 390px were tested. iOS Safari
+            audio (hoeren.js) and touch behaviour of the canvas were never
+            checked.
+     Why  : Audio and canvas are exactly what mobile Safari handles
+            differently (autoplay policy, rAF throttling, memory limits).
+     Fix  : Test on iPhone Safari, Android Chrome, iPad and a low-end Android
+            phone. Verify audio needs one user tap first, particles do not
+            drain the battery, and scrolling stays at 60fps.
+
+[14] PRINT / EXPORT                                 effort: 2-3 h (new feature)
+     What : No print stylesheet and no way to save a word list.
+     Why  : Teachers and learners want paper. "Vokabelliste drucken" or
+            "als PDF exportieren" is a common, cheap win.
+     Fix  : Add @media print (hide nav and canvas, black on white, avoid page
+            breaks inside cards) and a print button on Vokabular. Optional: CSV
+            download of the current filtered list.
+
+[15] PRIVACY-FRIENDLY ANALYTICS                                effort: 1 h
+     What : There is no data on which pages or words people actually use.
+     Why  : Every decision in this list should follow real usage instead of
+            guesses. Without data the client cannot prioritise.
+     Fix  : Add a cookieless, GDPR-friendly tool (e.g. Plausible or Umami) or
+            a tiny self-hosted counter. No cookie banner is needed when no
+            personal data is stored. Ask the client before adding tracking.
+
+--------------------------------------------------------------------------------
+4. ALREADY DONE - DO NOT RE-BREAK
+--------------------------------------------------------------------------------
+- Single shared stylesheet (assets/css/global.css) loaded LAST on all 4 pages.
+- Nav stays transparent; hover changes colour/border only, no vertical shift.
+- Identical hero typography on Thema, Vokabular and Pattern (h1 40px/700,
+  line-height 39.2px, letter-spacing -2.6px; subtitle 15px; paragraph 12px,
+  max-width 680px; hero padding-top 132px).
+- Theme = body.light, applied by an inline bootstrap to prevent a flash, with
+  four localStorage keys kept in sync (site-theme, theme, thema-theme,
+  germanPatternTheme).
+- Fonts self-hosted (Inter variable + Roboto Mono 400) - no Google requests.
+- Story images stored locally (no hotlinking to Pexels).
+- Contrast verified in both themes: body text 4.73 / 9.73, footer 4.63 / 4.9,
+  nav 4.68 / 6.32.
+- lang="de" on all pages, unique titles, meta description, theme-color, and a
+  .sr-only h1 on the Home page.
+- No horizontal overflow at 390px on any page.
+
+--------------------------------------------------------------------------------
+5. KNOWN LIMITS OF THE CURRENT VERIFICATION
+--------------------------------------------------------------------------------
+- Individual story, dialog and search result states were not clicked through.
+- iOS Safari audio playback was not tested.
+- Windows/macOS font rendering was not compared to this machine.
+- No automated tests and no CI yet (see item 11).
+
+--------------------------------------------------------------------------------
+6. CONTACT / CREDITS
+--------------------------------------------------------------------------------
+Developed with love by Luqman Habib.   Repository: luqmanxn/deutsch
+================================================================================

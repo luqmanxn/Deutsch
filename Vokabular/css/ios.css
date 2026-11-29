@@ -1,0 +1,228 @@
+:root{
+  --bg:#000;
+  --panel:#1c1c1e;
+  --line:rgba(84,84,88,.60);
+  --text:#fff;
+  --text-soft:rgba(235,235,245,.90);
+  --muted:rgba(235,235,245,.60);
+  --dim:rgba(235,235,245,.36);
+  --soft-panel:rgba(118,118,128,.20);
+  --soft-panel-hover:rgba(118,118,128,.30);
+  --accent:#0a84ff;
+  --accent-border:rgba(10,132,255,.40);
+
+  /* Hover tokens live in base.css: solid blue in dark, solid black in light. */
+  --ios-blue:#0a84ff;
+  --ios-fill:rgba(118,118,128,.20);
+  --ios-fill-hover:rgba(118,118,128,.32);
+  --ios-sep:rgba(84,84,88,.55);
+  --ease:cubic-bezier(.32,.72,0,1);
+}body.light{
+  --bg:#f2f2f7;
+  --panel:#fff;
+  --line:rgba(60,60,67,.22);
+  --text:#000;
+  --text-soft:rgba(60,60,67,.82);
+  --muted:rgba(60,60,67,.60);
+  --dim:rgba(60,60,67,.38);
+  --soft-panel:rgba(118,118,128,.12);
+  --soft-panel-hover:rgba(118,118,128,.18);
+  --accent:#000;
+  --accent-border:rgba(0,0,0,.20);
+
+  --ios-blue:#000;
+  --ios-fill:rgba(118,118,128,.12);
+  --ios-fill-hover:rgba(118,118,128,.20);
+  --ios-sep:rgba(60,60,67,.20);
+}html{background:var(--bg)}body, input, button, select, textarea{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Inter,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color:transparent;
+}body{
+  min-height:100vh;
+  background:
+    radial-gradient(120% 70% at 50% -12%,rgba(10,132,255,.20),transparent 58%),
+    radial-gradient(90% 50% at 100% 0%,rgba(191,90,242,.10),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--text);
+  letter-spacing:-.012em;
+}body.light{
+  background:
+    radial-gradient(120% 65% at 50% -12%,rgba(0,0,0,.045),transparent 58%),
+    var(--bg);
+  background-attachment:fixed;
+}::selection{background:rgba(10,132,255,.32)}body.light ::selection{background:rgba(0,0,0,.16)}.top-area{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}body.light .top-area{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}.topic-list, .detail{
+  background:var(--panel);
+  border:0;
+  border-radius:26px;
+  box-shadow:none;
+}body.light .topic-list, body.light .detail{
+  background:var(--panel);
+  border:1px solid rgba(60,60,67,.10);
+  box-shadow:0 12px 34px rgba(20,30,50,.06);
+}.topic-list{padding:10px;border-radius:22px}.topic-label{
+  padding:10px 12px 6px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:var(--muted);
+}.topic-btn{
+  padding:10px 12px;
+  border:0;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:450;
+  letter-spacing:-.01em;
+  color:var(--text-soft);
+}.topic-btn.active{
+  background:rgba(10,132,255,.22);
+  border:0;
+  color:#fff;
+  font-weight:600;
+  box-shadow:none;
+}body.light .topic-btn.active{
+  background:#000;
+  border:0;
+  color:#fff;
+}.detail{padding:28px 30px 34px}.detail h2, .instruction-page h2, .ending-title, .similar-topic-title, .sprechen-recorder-title{
+  font-size:34px;
+  font-weight:700;
+  line-height:1.06;
+  letter-spacing:-.034em;
+  color:var(--text);
+}body.light .detail h2, body.light .ending-title, body.light .similar-topic-title{color:#000}.story{font-size:16px;line-height:1.72;color:var(--text-soft)}.story-meta{
+  font-family:ui-monospace,"SF Mono",SFMono-Regular,'Roboto Mono',monospace;
+  font-size:11px;
+  letter-spacing:.02em;
+  color:var(--dim);
+}.section{margin-top:34px}.section-title{
+  margin-bottom:10px;
+  padding-bottom:8px;
+  font-size:17px;
+  font-weight:650;
+  letter-spacing:-.02em;
+  border-bottom:.5px solid var(--ios-sep);
+}body.light .section-title{border-bottom-color:rgba(60,60,67,.18)}.section-note{font-size:12.5px;line-height:1.55;color:var(--muted)}.empty{font-size:14px;color:var(--dim)}.vocab-grid{gap:8px}.vocab-item{
+  min-height:62px;
+  padding:14px 15px;
+  border:0;
+  border-radius:16px;
+  background:var(--ios-fill);
+  box-shadow:none;
+}body.light .vocab-item{background:var(--ios-fill);border:0}.vocab-de{font-size:14.5px;font-weight:600;letter-spacing:-.01em;color:var(--text)}.vocab-en{margin-top:3px;font-size:12.5px;color:var(--muted)}.table-wrap, [class*="table-wrap"]{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}body.light .table-wrap, body.light [class*="table-wrap"]{border:0;background:transparent;box-shadow:none}.data-table, .ending-table, .similar-table, .cinema-table, .bank-table, .adj-reference-table, .practice-reference-table{font-size:13.5px}.data-table th, .ending-table th, .similar-table th, .cinema-table th, .bank-table th, .adj-reference-table th, .practice-reference-table th{
+  padding:11px 13px;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.07em;
+  color:var(--muted);
+  background:transparent;
+  border-bottom:.5px solid var(--ios-sep);
+}body.light .data-table th, body.light .ending-table th, body.light .similar-table th, body.light .cinema-table th, body.light .bank-table th, body.light .adj-reference-table th{
+  color:rgba(60,60,67,.55);
+  background:transparent;
+  border-bottom-color:rgba(60,60,67,.16);
+}.data-table td, .ending-table td, .similar-table td, .cinema-table td, .bank-table td, .adj-reference-table td, .practice-reference-table td{
+  padding:12px 13px;
+  line-height:1.52;
+  border-bottom:.5px solid var(--ios-sep);
+}body.light .data-table td, body.light .ending-table td, body.light .similar-table td, body.light .cinema-table td, body.light .bank-table td{border-bottom-color:rgba(60,60,67,.14)}.data-table tr:last-child td, .ending-table tr:last-child td{border-bottom:0}.data-table td:first-child, .ending-table td:first-child, .similar-table td:first-child, .cinema-table td:first-child{color:var(--text)}.speaker, .ending-speaker, .cinema-speaker, .similar-speaker, .b1-audio, .practice-detail-audio{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:var(--ios-fill);
+  color:var(--ios-blue);
+  font-size:14px;
+  line-height:1;
+  box-shadow:none;
+}body:not(.light) .sprechen-level-btn.active, body:not(.light) .schreiben-level-btn.active{
+  background:var(--ios-blue);
+  border-color:var(--ios-blue);
+  color:#fff;
+}body:not(.light) .search-trigger{
+  background:rgba(118,118,128,.24);
+  border-color:transparent;
+  color:rgba(235,235,245,.72);
+}body:not(.light) .search-trigger:hover{
+  background:rgba(118,118,128,.36);
+  border-color:transparent;
+  color:#fff;
+}body.light :focus-visible{outline-color:#000!important}.vocab-search-backdrop{background:rgba(0,0,0,.46)}body.light .vocab-search-backdrop{background:rgba(242,242,247,.58)}.vocab-search-panel{
+  border:.5px solid rgba(255,255,255,.13);
+  border-radius:26px;
+  background:rgba(26,26,28,.95);
+  box-shadow:0 26px 70px rgba(0,0,0,.46);
+}body.light .vocab-search-panel{
+  background:rgba(255,255,255,.97);
+  border-color:rgba(60,60,67,.12);
+  box-shadow:0 26px 70px rgba(30,40,60,.18);
+}.vocab-search-input-wrap{
+  border:0;
+  margin:12px 14px 4px;
+  padding:0 5px 0 14px;
+  min-height:46px;
+  border-radius:999px;
+  background:rgba(118,118,128,.17);
+}body.light .vocab-search-input-wrap{background:rgba(118,118,128,.11)}#vocabularySearchInput{
+  font-family:inherit;
+  font-size:16.5px;
+  letter-spacing:-.012em;
+}#vocabularySearchInput, #vocabularySearchInput:focus, #vocabularySearchInput:focus-visible{outline:0!important;box-shadow:none!important}.vocab-search-input-wrap{transition:background .2s ease,box-shadow .2s ease}.vocab-search-input-wrap:focus-within{background:rgba(118,118,128,.24);box-shadow:0 0 0 2px rgba(10,132,255,.45)}body.light .vocab-search-input-wrap:focus-within{background:rgba(118,118,128,.15);box-shadow:0 0 0 2px rgba(0,0,0,.22)}.vocab-search-input-icon{width:18px;height:18px;stroke-width:2}.vocab-search-close{
+  background:transparent;
+  color:var(--dim);
+  font-size:19px;
+  font-weight:400;
+}.vocab-search-close:hover{background:rgba(118,118,128,.24);color:var(--text)}body.light .vocab-search-close{background:transparent;color:#8b9099}body.light .vocab-search-close:hover{background:rgba(118,118,128,.16);color:#000}.vocab-search-status{padding:4px 24px 8px;font-size:10.5px;letter-spacing:.015em;color:var(--dim)}.vocab-search-results{padding:2px 8px 8px}.vocab-search-result{
+  border-left:0;
+  border-radius:12px;
+  padding:10px 12px;
+  margin-bottom:1px;
+}.vocab-search-result:hover, .vocab-search-result.is-active{background:rgba(10,132,255,.15);border-left-color:transparent}body.light .vocab-search-result:hover, body.light .vocab-search-result.is-active{background:rgba(0,0,0,.055)}.vocab-search-result-de{font-size:14.5px;font-weight:600;letter-spacing:-.012em}.vocab-search-result-en{font-size:12.5px;color:var(--muted)}.vocab-search-result-sentence{margin-top:3px;font-size:11.5px;line-height:1.45;color:var(--text-soft)}.vocab-search-result-translation{margin-top:1px;font-size:11px;line-height:1.45}.vocab-search-result-meta{margin-top:3px;font-size:9.5px;letter-spacing:.06em;color:var(--dim)}.vocab-search-result mark{background:rgba(10,132,255,.30);border-radius:4px}body.light .vocab-search-result mark{background:rgba(0,0,0,.13)}.vocab-search-footer{
+  font-size:10px;
+  letter-spacing:.02em;
+  color:var(--dim);
+  border-top:.5px solid var(--ios-sep);
+  padding:9px 14px;
+}.vocab-search-footer kbd{
+  border:.5px solid var(--ios-sep);
+  border-radius:5px;
+  background:var(--ios-fill);
+  font-family:ui-monospace,"SF Mono",SFMono-Regular,monospace;
+  font-size:9.5px;
+}.vocab-search-more{
+  border:0;
+  border-radius:999px;
+  background:var(--ios-fill);
+  padding:8px 15px;
+  font-size:12px;
+  font-weight:600;
+}body:not(.light) .topic-btn:hover:not(.active){
+  background:rgba(118,118,128,.18)!important;
+  border-color:transparent!important;
+  color:#fff!important;
+}body:not(.light) .topic-btn:hover:not(.active) *{color:inherit!important}body.light .topic-btn:hover:not(.active){
+  background:rgba(118,118,128,.14)!important;
+  border-color:transparent!important;
+  color:#000!important;
+}body.light .topic-btn:hover:not(.active) *{color:inherit!important}

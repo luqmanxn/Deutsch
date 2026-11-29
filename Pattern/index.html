@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pattern · deutsche Grammatik</title>
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+<meta name="description" content="German grammar patterns: adjective endings, cases, word order, prepositions, time and core grammar structures.">
+    <meta name="theme-color" content="#08090c" />
+<link rel="stylesheet" href="../assets/css/fonts.css?v=20261130a">
+<!-- Stylesheets: shared design system, Pattern design, shared controls, shared navigation. -->
+<link rel="stylesheet" href="../assets/css/design-system.css" />
+<!-- styles, in cascade order (each file overrides the previous, as before) -->
+<link rel="stylesheet" href="css/01-base.css" />
+<link rel="stylesheet" href="css/02-glass.css" />
+<link rel="stylesheet" href="css/03-bright-mode.css" />
+<link rel="stylesheet" href="css/04-polish.css" />
+<link rel="stylesheet" href="css/05-theme-like.css" />
+<link rel="stylesheet" href="css/06-light-mode.css" />
+<link rel="stylesheet" href="css/07-responsive.css" />
+<link rel="stylesheet" href="css/08-guides.css" />
+<link rel="stylesheet" href="css/09-layout-fixes.css" />
+<link rel="stylesheet" href="css/10-typography.css" />
+<link rel="stylesheet" href="css/11-thema-alignment.css" />
+<link rel="stylesheet" href="css/12-hover-final.css" />
+<link rel="stylesheet" href="css/13-nav-exact.css" />
+<link rel="stylesheet" href="css/14-help-and-dark.css" />
+<link rel="stylesheet" href="../assets/css/global.css?v=20261130t" />
+
+</head>
+<body>
+<!-- theme bootstrap: must run before the page paints (no flash between pages) -->
+<script>
+(function(){try{
+  var K=['site-theme','theme','thema-theme','germanPatternTheme'],v=null,i;
+  for(i=0;i<K.length;i++){var r=localStorage.getItem(K[i]);if(r==='light'||r==='dark'){v=r;break}}
+  if(!v)v='dark';
+  for(i=0;i<K.length;i++){try{localStorage.setItem(K[i],v)}catch(e){}}
+  document.body.classList.toggle('light',v==='light');
+  document.documentElement.style.background=(v==='light')
+    ?'linear-gradient(180deg,#fbfcfe 0%,#f4f6f9 55%,#eef1f5 100%)'
+    :'linear-gradient(180deg,#090a0f 0%,#08090d 55%,#07080b 100%)';
+}catch(e){}})();
+</script>
+<script src="../assets/js/nav.js?v=20261130r" data-base="../" data-section="pattern"></script>
+
+<header id="hero">
+
+  <h1><span>Muster</span></h1>
+  <p class="subtitle">Grammar patterns, cases &amp; clear structures</p>
+  <p class="desc">
+    Choose a grammar topic, open a pattern and learn the rule
+    directly with examples and overviews.
+  </p>
+</header>
+
+<div class="top-area">
+  <div class="container">
+    <div class="level-pills" id="categoryPills" aria-label="Grammar categories"></div>
+  </div>
+</div>
+
+<input id="search" type="search" aria-hidden="true" tabindex="-1" style="display:none">
+
+<main class="main container" id="main-content">
+  <div class="topic-shell pattern-shell">
+    <aside class="topic-list pattern-list" aria-label="Pattern subtopic navigation">
+      <div class="topic-label pattern-label" id="patternLabel">Grammatik · Unterthemen</div>
+      <div id="patternTopics"></div>
+    </aside>
+
+    <section class="detail" id="detail" tabindex="-1" aria-live="polite" aria-label="Grammar content">
+      <div class="detail-head">
+        <div>
+          <h2 id="listTitle">Adjective Conjugation</h2>
+          <div class="detail-note" id="modeNote"></div>
+        </div>
+      </div>
+      <div id="content"></div>
+    </section>
+  </div>
+</main>
+
+<footer>Developed with ♥ by Luqman Habib</footer>
+
+<!-- shared core -->
+<script src="js/core/ui.js?v=20261129"></script>
+<!-- one file per grammar area (each defines the render for its topic) -->
+<script src="js/guides/grammar-hub.js?v=20261129"></script>
+<script src="js/guides/adjectives.js?v=20261129"></script>
+<script src="js/guides/cases.js?v=20261129"></script>
+<script src="js/guides/articles.js?v=20261129"></script>
+<script src="js/guides/nouns.js?v=20261129"></script>
+<script src="js/guides/verbs.js?v=20261129"></script>
+<script src="js/guides/sentences.js?v=20261129"></script>
+<script src="js/guides/pronouns.js?v=20261129"></script>
+<script src="js/guides/prepositions.js?v=20261129"></script>
+<script src="js/guides/time.js?v=20261129"></script>
+<script src="js/guides/practice.js?v=20261129"></script>
+<!-- content: the topic table points at the functions above -->
+<script src="js/data/topics.js?v=20261129"></script>
+<!-- wiring: topic list, search -->
+<script src="js/search.js?v=20261129"></script>
+<script src="js/app.js?v=20261129"></script>
+<!-- startup: theme, search listener, first render -->
+<script src="js/core/state.js?v=20261129"></script>
+    <script src="../assets/js/particles.js?v=20261130a"></script>
+<script src="../assets/js/theme.js?v=20261130h"></script></body>
+</html>
+

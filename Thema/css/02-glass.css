@@ -1,0 +1,384 @@
+:root{
+  --bg:#050507;
+  --panel:rgba(24,24,28,.62);
+  --panel-strong:rgba(28,28,32,.74);
+  --panel-soft:rgba(255,255,255,.055);
+  --glass-border:rgba(255,255,255,.12);
+  --glass-border-soft:rgba(255,255,255,.08);
+  --glass-highlight:rgba(255,255,255,.075);
+  --text:#f5f5f7;
+  --text-soft:rgba(245,245,247,.88);
+  --muted:rgba(245,245,247,.68);
+  --dim:rgba(245,245,247,.48);
+  --shadow:0 24px 70px rgba(0,0,0,.26);
+  --shadow-soft:0 10px 35px rgba(0,0,0,.18);
+  --radius-xl:28px;
+  --radius-lg:22px;
+  --radius-md:17px;
+  --radius-sm:13px;
+  --accent:#fff;
+  --hover-bg:rgba(255,255,255,.11);
+  --hover-fg:#fff;
+  --hover-border:rgba(255,255,255,.2);
+}html{
+  background:var(--bg);
+  scrollbar-color:rgba(255,255,255,.24) transparent;
+}body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:-.012em;
+  background:
+    radial-gradient(1000px 600px at 50% -10%,rgba(255,255,255,.085),transparent 60%),
+    radial-gradient(800px 500px at 100% 30%,rgba(125,125,255,.055),transparent 65%),
+    radial-gradient(700px 500px at 0% 60%,rgba(0,180,255,.035),transparent 65%),
+    linear-gradient(180deg,#070709 0%,#050507 48%,#040406 100%);
+}body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.35),transparent 65%);
+  opacity:.18;
+}#hero{
+  padding:132px 20px 44px;
+  text-align:center;
+}.eyebrow{
+  letter-spacing:.15em;
+  font-weight:600;
+  opacity:.74;
+}#hero h1{
+  font-weight:700;
+  letter-spacing:-.065em;
+  text-shadow:0 4px 28px rgba(255,255,255,.06);
+}#hero h1 span{
+  background:none!important;
+  -webkit-background-clip:initial!important;
+  background-clip:initial!important;
+  color:#f5f5f7!important;
+}.subtitle{
+  color:rgba(245,245,247,.8);
+  font-weight:500;
+  letter-spacing:-.02em;
+}.hero-philosophy, .desc{
+  color:rgba(245,245,247,.58);
+}.top-area{
+  top:68px;
+  padding:10px 0;
+  background:rgba(15,15,18,.48)!important;
+  border-top:1px solid rgba(255,255,255,.04)!important;
+  border-bottom:1px solid rgba(255,255,255,.075)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.12)!important;
+  backdrop-filter:saturate(180%) blur(26px)!important;
+  -webkit-backdrop-filter:saturate(180%) blur(26px)!important;
+}.sprechen-level-btn, .schreiben-level-btn{
+  padding:9px 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,.055)!important;
+  border:1px solid rgba(255,255,255,.105)!important;
+  color:rgba(245,245,247,.7)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+}.sprechen-level-btn:hover:not(.active), .schreiben-level-btn:hover:not(.active){
+  transform:translateY(-1px);
+  background:rgba(255,255,255,.10)!important;
+  border-color:rgba(255,255,255,.18)!important;
+}.sprechen-level-btn.active, .schreiben-level-btn.active{
+  background:rgba(255,255,255,.93)!important;
+  border-color:rgba(255,255,255,.96)!important;
+  color:#111!important;
+  box-shadow:0 8px 26px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.5);
+}.main{padding-top:24px}.topic-shell{
+  grid-template-columns:300px minmax(0,1fr);
+  gap:18px;
+}.topic-list, .detail{
+  background:linear-gradient(180deg,rgba(255,255,255,.072),rgba(255,255,255,.045))!important;
+  border:1px solid var(--glass-border)!important;
+  border-radius:var(--radius-xl)!important;
+  box-shadow:var(--shadow)!important;
+  backdrop-filter:saturate(160%) blur(26px)!important;
+  -webkit-backdrop-filter:saturate(160%) blur(26px)!important;
+}.topic-list{
+  padding:12px;
+  box-shadow:var(--shadow-soft)!important;
+}.topic-label{
+  padding:8px 10px 12px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--dim);
+}.topic-btn, .a2-nav-card{
+  padding:10px 12px;
+  border-radius:12px;
+  color:rgba(245,245,247,.68)!important;
+  font-weight:500;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease;
+}.topic-btn:hover:not(.active), .a2-nav-card:hover:not(.active){
+  transform:translateX(2px);
+  background:rgba(255,255,255,.085)!important;
+  border-color:rgba(255,255,255,.12)!important;
+}.topic-btn.active, .a2-nav-card.active{
+  background:rgba(255,255,255,.10)!important;
+  border-color:rgba(255,255,255,.15)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}.detail{
+  padding:30px 32px;
+}.detail h2, .instruction-page h2, .sprechen-recorder-title{
+  font-weight:700;
+  letter-spacing:-.045em;
+}.story, .cafe-reading, .lesson-reader{
+  color:rgba(245,245,247,.84);
+}.story p{
+  margin-bottom:18px;
+}.section, .speaking-section, .cafe-block, .instruction-card, .instruction-note, .welcome-box, .welcome-main, .schreiben-guide, .schreiben-exam-part, .listening-card, .lesson-translation, .speaking-meta, .speaking-quote{
+  border:0;
+}.section{
+  margin-top:24px;
+  padding:18px;
+  border:1px solid var(--glass-border-soft)!important;
+  border-radius:var(--radius-lg)!important;
+  background:rgba(255,255,255,.035)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 28px rgba(0,0,0,.08);
+}.section-title{
+  padding-bottom:10px;
+  margin-bottom:12px;
+  border-bottom:1px solid rgba(255,255,255,.075);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:-.02em;
+}.section-note{margin-bottom:12px}.table-wrap{
+  overflow:auto;
+  border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:var(--radius-md)!important;
+  background:rgba(255,255,255,.025)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}.data-table th, .data-table td{
+  border-bottom:1px solid rgba(255,255,255,.07);
+  padding:13px 14px;
+}.data-table th{
+  background:rgba(255,255,255,.055)!important;
+  color:rgba(245,245,247,.62);
+  font-weight:650;
+}.data-table td:first-child{font-weight:600}.vocab-grid{gap:10px}.vocab-item{
+  padding:15px 16px;
+  min-height:62px;
+  border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:var(--radius-md)!important;
+  background:rgba(255,255,255,.042)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.06)!important;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}.vocab-item:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,.09)!important;
+  border-color:rgba(255,255,255,.16)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.14)!important;
+}.qa-list{gap:10px}.qa-bubble{
+  padding:13px 14px;
+  border-radius:var(--radius-md);
+  border:1px solid rgba(255,255,255,.08)!important;
+  background:rgba(255,255,255,.04)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 20px rgba(0,0,0,.06);
+}.qa-answer{
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.055))!important;
+}.qa-bubble:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.15)!important}.cafe-tip, .term-tip{
+  border-radius:12px!important;
+  background:rgba(27,27,31,.84)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.28)!important;
+  backdrop-filter:blur(20px)!important;
+  -webkit-backdrop-filter:blur(20px)!important;
+}.lesson-translation{
+  margin-top:18px;
+  padding:17px 18px;
+  border-radius:var(--radius-md)!important;
+  background:rgba(255,255,255,.035)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}.speaking-section, .schreiben-guide, .schreiben-exam-part, .instruction-card, .instruction-note, .listening-card, .speaking-section{
+  background:rgba(255,255,255,.035)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  border-radius:var(--radius-lg)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 10px 28px rgba(0,0,0,.07);
+}.speaking-section{
+  padding:18px;
+}.speaking-section-title{
+  padding:0 0 12px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}.speaking-meta, .speaking-quote{
+  padding:13px 14px;
+  background:rgba(255,255,255,.045)!important;
+  border-radius:var(--radius-md)!important;
+}.instruction-grid{gap:12px}.instruction-card{padding:16px}.instruction-note{padding:16px}.welcome-box{
+  padding:24px 26px!important;
+  background:rgba(255,255,255,.045)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  border-radius:var(--radius-xl)!important;
+  box-shadow:var(--shadow-soft)!important;
+}.welcome-box .instruction-grid{
+  border-radius:var(--radius-md)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  background:rgba(255,255,255,.025)!important;
+}.welcome-box .instruction-card{padding:15px}.welcome-box .instruction-card + .instruction-card{border-left:1px solid rgba(255,255,255,.07)!important}.exercise-toggle, .schreiben-download, .schreiben-char, .sprechen-secondary-btn, .sprechen-icon-btn, .sprechen-secondary-btn, .sprechen-icon-btn, .listening-play, .sprechen-record-btn{
+  border-radius:12px!important;
+}.schreiben-editor{
+  border:1px solid rgba(255,255,255,.10)!important;
+  border-radius:var(--radius-lg)!important;
+  background:rgba(255,255,255,.04)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}.schreiben-editor:focus{
+  border-color:rgba(255,255,255,.22)!important;
+  box-shadow:0 0 0 4px rgba(255,255,255,.055)!important;
+}.sprechen-recorder-main, .sprechen-recorder-main{
+  padding:20px;
+  background:rgba(255,255,255,.035)!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:var(--radius-xl)!important;
+}.sprechen-record-btn{
+  border-radius:999px!important;
+}.sprechen-secondary-btn, .sprechen-icon-btn, .schreiben-download, .exercise-toggle, .schreiben-char{
+  background:rgba(255,255,255,.045)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  color:var(--text)!important;
+}.sprechen-secondary-btn:hover, .sprechen-icon-btn:hover, .schreiben-download:hover, .exercise-toggle:hover, .schreiben-char:hover{
+  background:rgba(255,255,255,.095)!important;
+  border-color:rgba(255,255,255,.17)!important;
+}.sprechen-audio-wrap, .sprechen-saved-item{
+  background:rgba(255,255,255,.035)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  border-radius:var(--radius-md)!important;
+}.back{
+  padding:7px 10px;
+  margin-left:-10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.06);
+}.back:hover{
+  background:rgba(255,255,255,.09)!important;
+  border-color:rgba(255,255,255,.13)!important;
+  color:#fff!important;
+}.empty{padding:48px 20px}body.light{
+  --bg:#f5f5f7;
+  --text:#1d1d1f;
+  --text-soft:rgba(29,29,31,.88);
+  --muted:rgba(29,29,31,.62);
+  --dim:rgba(29,29,31,.43);
+  --glass-border:rgba(60,60,67,.13);
+  --glass-border-soft:rgba(60,60,67,.08);
+  --shadow:0 24px 70px rgba(25,25,35,.10);
+  --shadow-soft:0 12px 35px rgba(25,25,35,.07);
+  background:
+    radial-gradient(1000px 580px at 50% -10%,rgba(255,255,255,.92),transparent 62%),
+    radial-gradient(700px 450px at 100% 30%,rgba(180,190,255,.18),transparent 70%),
+    radial-gradient(650px 480px at 0% 55%,rgba(160,220,255,.12),transparent 72%),
+    linear-gradient(180deg,#fbfbfd 0%,#f5f5f7 52%,#eef0f3 100%);
+  color:var(--text);
+}body.light::before{
+  background:
+    linear-gradient(rgba(0,0,0,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,0,0,.02) 1px,transparent 1px);
+  opacity:.12;
+}body.light #hero h1 span{color:#1d1d1f!important}body.light .subtitle{color:rgba(29,29,31,.70)}body.light .hero-philosophy, body.light .desc{color:rgba(29,29,31,.54)}body.light .top-area{
+  background:rgba(250,250,252,.46)!important;
+  border-top-color:transparent!important;
+  border-bottom-color:rgba(60,60,67,.08)!important;
+  box-shadow:0 12px 40px rgba(25,25,35,.05)!important;
+  backdrop-filter:saturate(180%) blur(26px)!important;
+  -webkit-backdrop-filter:saturate(180%) blur(26px)!important;
+}body.light .sprechen-level-btn, body.light .schreiben-level-btn{
+  background:rgba(255,255,255,.58)!important;
+  border-color:rgba(60,60,67,.11)!important;
+  color:rgba(29,29,31,.62)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 2px 10px rgba(25,25,35,.035);
+}body.light .sprechen-level-btn:hover:not(.active), body.light .schreiben-level-btn:hover:not(.active){
+  background:rgba(255,255,255,.84)!important;
+  border-color:rgba(60,60,67,.16)!important;
+}body.light .sprechen-level-btn.active, body.light .schreiben-level-btn.active{
+  background:rgba(29,29,31,.94)!important;
+  border-color:rgba(29,29,31,.94)!important;
+  color:#fff!important;
+  box-shadow:0 8px 24px rgba(25,25,35,.13);
+}body.light .topic-list, body.light .detail{
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(250,250,252,.60))!important;
+  border-color:rgba(60,60,67,.12)!important;
+  box-shadow:var(--shadow)!important;
+  backdrop-filter:saturate(170%) blur(26px)!important;
+  -webkit-backdrop-filter:saturate(170%) blur(26px)!important;
+}body.light .topic-btn, body.light .a2-nav-card{color:rgba(29,29,31,.63)!important}body.light .topic-btn:hover:not(.active), body.light .a2-nav-card:hover:not(.active){
+  background:rgba(255,255,255,.78)!important;
+  border-color:rgba(60,60,67,.12)!important;
+}body.light .topic-btn.active, body.light .a2-nav-card.active{
+  background:rgba(29,29,31,.92)!important;
+  border-color:rgba(29,29,31,.92)!important;
+  color:#fff!important;
+}body.light .detail h2, body.light .instruction-page h2, body.light .sprechen-recorder-title{color:#1d1d1f}body.light .story, body.light .cafe-reading, body.light .lesson-reader{color:rgba(29,29,31,.78)}body.light .section, body.light .speaking-section, body.light .schreiben-guide, body.light .schreiben-exam-part, body.light .instruction-card, body.light .instruction-note, body.light .listening-card, body.light .lesson-translation, body.light .speaking-meta, body.light .speaking-quote{
+  background:rgba(255,255,255,.50)!important;
+  border-color:rgba(60,60,67,.10)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.74),0 10px 28px rgba(25,25,35,.04);
+}body.light .section-title, body.light .speaking-section-title{border-bottom-color:rgba(60,60,67,.09)}body.light .table-wrap{
+  border-color:rgba(60,60,67,.10)!important;
+  background:rgba(255,255,255,.40)!important;
+}body.light .data-table th{
+  background:rgba(60,60,67,.045)!important;
+  color:rgba(29,29,31,.56);
+}body.light .data-table td{border-bottom-color:rgba(60,60,67,.075)}body.light .vocab-item{
+  background:rgba(255,255,255,.46)!important;
+  border-color:rgba(60,60,67,.10)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 8px 22px rgba(25,25,35,.045)!important;
+}body.light .vocab-item:hover{
+  background:rgba(255,255,255,.80)!important;
+  border-color:rgba(60,60,67,.15)!important;
+  box-shadow:0 12px 28px rgba(25,25,35,.08)!important;
+}body.light .qa-bubble{
+  background:rgba(255,255,255,.48)!important;
+  border-color:rgba(60,60,67,.09)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 8px 20px rgba(25,25,35,.04);
+}body.light .qa-answer{background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(255,255,255,.54))!important}body.light .welcome-box{
+  background:rgba(255,255,255,.58)!important;
+  border-color:rgba(60,60,67,.11)!important;
+  box-shadow:var(--shadow-soft)!important;
+}body.light .welcome-box .instruction-grid{
+  border-color:rgba(60,60,67,.09)!important;
+  background:rgba(60,60,67,.025)!important;
+}body.light .welcome-box .instruction-card + .instruction-card{border-left-color:rgba(60,60,67,.075)!important}body.light .schreiben-editor{
+  background:rgba(255,255,255,.58)!important;
+  color:#1d1d1f!important;
+  border-color:rgba(60,60,67,.12)!important;
+}body.light .sprechen-recorder-main{
+  background:rgba(255,255,255,.50)!important;
+  border-color:rgba(60,60,67,.10)!important;
+}body.light .sprechen-secondary-btn, body.light .sprechen-icon-btn, body.light .schreiben-download, body.light .exercise-toggle, body.light .schreiben-char{
+  background:rgba(255,255,255,.58)!important;
+  color:#1d1d1f!important;
+  border-color:rgba(60,60,67,.11)!important;
+}body.light .sprechen-secondary-btn:hover, body.light .sprechen-icon-btn:hover, body.light .schreiben-download:hover, body.light .exercise-toggle:hover, body.light .schreiben-char:hover{
+  background:rgba(255,255,255,.86)!important;
+  border-color:rgba(60,60,67,.16)!important;
+}body.light .sprechen-audio-wrap, body.light .sprechen-saved-item{
+  background:rgba(255,255,255,.48)!important;
+  border-color:rgba(60,60,67,.10)!important;
+}body.light .back{
+  background:rgba(255,255,255,.48)!important;
+  border-color:rgba(60,60,67,.08)!important;
+  color:rgba(29,29,31,.62)!important;
+}body.light .back:hover{
+  background:rgba(255,255,255,.82)!important;
+  border-color:rgba(60,60,67,.13)!important;
+  color:#1d1d1f!important;
+}body.light .cafe-tip, body.light .term-tip{
+  background:rgba(255,255,255,.82)!important;
+  color:#1d1d1f!important;
+  border-color:rgba(60,60,67,.12)!important;
+  box-shadow:0 18px 45px rgba(25,25,35,.14)!important;
+}/* Mobile spacing */
+@media(max-width:900px){.detail{padding:24px}.topic-shell{gap:14px}}
+@media(max-width:620px){#hero{padding-top:112px}.detail{padding:18px;border-radius:22px!important}.topic-list{border-radius:22px!important}.section, .speaking-section{padding:15px;border-radius:18px!important}}/* Reduced motion */
+@media(prefers-reduced-motion:reduce){*, *::before, *::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+    scroll-behavior:auto!important;
+  }}

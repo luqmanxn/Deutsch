@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Deutsch lernen mit Berliner Geschichten, echten Alltagssituationen, Wortschatz und Grammatik – vom Ankommen bis zum ersten eigenen Gespräch." />
+    <meta name="theme-color" content="#08090c" />
+    <title>Deutsch lernen · lerne Deutsch zu lieben</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+    <link rel="stylesheet" href="assets/css/fonts.css?v=20261130a" />
+<!-- Stylesheets: preserved home design, then the shared navigation. -->
+    <link rel="stylesheet" href="assets/css/home.css?v=20261129" />
+    <link rel="stylesheet" href="assets/css/global.css?v=20261130t" />
+
+</head>
+<body>
+<!-- theme bootstrap: must run before the page paints (no flash between pages) -->
+<script>
+(function(){try{
+  var K=['site-theme','theme','thema-theme','germanPatternTheme'],v=null,i;
+  for(i=0;i<K.length;i++){var r=localStorage.getItem(K[i]);if(r==='light'||r==='dark'){v=r;break}}
+  if(!v)v='dark';
+  for(i=0;i<K.length;i++){try{localStorage.setItem(K[i],v)}catch(e){}}
+  document.body.classList.toggle('light',v==='light');
+  document.documentElement.style.background=(v==='light')
+    ?'linear-gradient(180deg,#fbfcfe 0%,#f4f6f9 55%,#eef1f5 100%)'
+    :'linear-gradient(180deg,#090a0f 0%,#08090d 55%,#07080b 100%)';
+}catch(e){}})();
+</script>
+
+    <!-- Canvas for background floating particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <script src="assets/js/nav.js?v=20261130r" data-base="./" data-section="home"></script>
+
+    <section id="hero" class="container">
+        <h1 class="sr-only">Deutsch lernen mit Geschichten, Wortschatz und Grammatik</h1>
+        <h2><span>Deutsch</span></h2>
+        <p class="desc">
+            Nichts ist kompliziert, wenn wir von etwas begeistert sind und es lieben. Wenn man etwas lernt und es als schwierig empfindet, bedeutet das, dass man es nur aus einem bestimmten Grund lernt, nicht weil man es liebt oder davon begeistert ist.
+        </p>
+        <div class="cta-buttons">
+            <button class="btn-primary btn-start" id="openStructureModalBtn" type="button">
+                Start Learning
+            </button>
+            <button class="btn-primary" id="openModalBtn" type="button">
+                Instructions
+            </button>
+        </div>
+    </section>
+
+    <div id="structureModal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-card compact-card">
+            <button class="modal-close-icon" id="structureModalCloseIcon" type="button" aria-label="Close modal">&times;</button>
+            <div class="modal-section">
+                <h3 class="modal-title">Platform Structure &amp; Content</h3>
+                <p class="modal-intro">Explore the main sections of the German learning platform.</p>
+                <div class="content-links">
+                    <a href="Thema/" class="content-link-box">
+                        <span class="content-link-title">Thema</span>
+                        <span class="content-link-text">Reading topics, books, stories, essays, and structured German texts.</span>
+                    </a>
+                    <a href="Vokabular/" class="content-link-box">
+                        <span class="content-link-title">Vokabular</span>
+                        <span class="content-link-text">Organized vocabulary, useful word groups, verbs, nouns, adjectives, and patterns.</span>
+                    </a>
+                    <a href="Pattern/" class="content-link-box">
+                        <span class="content-link-title">Pattern</span>
+                        <span class="content-link-text">Grammar, sentence structures, cases, and essential German patterns.</span>
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-gotit" id="structureModalGotItBtn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="instructionsModal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-card compact-card">
+            <button class="modal-close-icon" id="modalCloseIcon" type="button" aria-label="Close modal">&times;</button>
+            
+            <div class="modal-section">
+                <h3 class="modal-title">Instructions</h3>
+                <div class="simple-instructions">
+                    <p><strong>Browser:</strong> Use Microsoft Edge for the most reliable experience.</p>
+                    <p><strong>Audio:</strong> Click a heading to hear the full text. Click a word to hear that word.</p>
+                    <p><strong>Reading:</strong> Read the whole sentence first. Guess the meaning of an unknown word from context, then hover over it to check.</p>
+                    <p><strong>The Trap of Hovering:</strong> Do not hover the moment you see an unknown word. Guess first so your brain works for the meaning instead of relying on the hover.</p>
+                    <p><strong>Content:</strong> Much of the content was created with AI assistance and may contain errors. Report mistakes to <a href="mailto:luqmanxn@proton.me" class="modal-email-link">luqmanxn@proton.me</a>.</p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="modal-btn-gotit" id="modalGotItBtn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Developed with ♥ by Luqman Habib
+    </footer>
+
+<script src="assets/js/home.js"></script>
+    <script src="assets/js/particles.js?v=20261130a"></script>
+<script src="assets/js/theme.js?v=20261130h"></script></body>
+</html>

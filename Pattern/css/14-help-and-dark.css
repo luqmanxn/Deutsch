@@ -1,0 +1,45 @@
+.case-help{
+  margin:0 0 18px;
+  padding:12px 14px;
+  border:1px solid rgba(167,139,250,.22);
+  border-radius:12px;
+  background:rgba(167,139,250,.065);
+}.case-help-title{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#8eb5ff;
+  margin-bottom:4px;
+}.case-help-text{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}body.light .case-help{
+  background:rgba(20,24,35,.035);
+  border-color:rgba(20,24,35,.10);
+}body.light .case-help-title{color:#425466}body.light .case-help-text{color:#53606f}body.light .vocab-item:hover *, body.light .speakable:hover *, body.light .speaker:hover *, body.light .back:hover *, body.light .qa-bubble:hover *, body.light .cafe-exercise-option:hover *, body.light .exercise-toggle:hover *, body.light .sprechen-level-btn:hover:not(.active) *, body.light .schreiben-level-btn:hover:not(.active) *, body.light .topic-card:hover *, body.light .case-block:hover *, body.light .time-block:hover *, body.light .grammar-box:hover *, body.light .inner-card:hover *{
+  color:#171b24 !important;
+}body.light .case-block:hover .case-block-head, body.light .time-block:hover .time-block-head, body.light .grammar-box:hover .grammar-box-head{
+  color:#171b24 !important;
+}body.light .topic-card:hover .cafe-en, body.light .topic-card:hover .qa-en{
+  color:#596576 !important;
+}body.light .branch:hover .branch-sub, body.light .branch:hover .rule-copy, body.light .branch:hover .example .result, body.light .branch:hover .recall-text{
+  color:#53606f !important;
+}body:not(.light){
+  --bg:#000;
+  --panel:#1c1c1e;--panel-strong:#2c2c2e;--panel-soft:rgba(118,118,128,.16);
+  --glass-border:transparent;--glass-border-soft:transparent;--glass-highlight:transparent;
+  --line:rgba(84,84,88,.45);
+  --text:#fff;--text-soft:rgba(235,235,245,.88);--muted:rgba(235,235,245,.6);--dim:rgba(235,235,245,.38);
+  --shadow:none;--shadow-soft:none;
+  --soft-panel:#2c2c2e;--soft-panel-hover:#3a3a3c;
+  --hover-bg:rgba(118,118,128,.3);--hover-fg:#fff;--hover-border:transparent;
+  --ios-blue:#0a84ff;--ios-fill:rgba(118,118,128,.24);--ios-fill-hover:rgba(118,118,128,.36);
+  --ios-spring:cubic-bezier(.32,.72,0,1);
+  background:#000!important;
+}body:not(.light) #hero{background:none!important}body:not(.light) #hero h1, body:not(.light) #hero h1 span{text-shadow:none!important;filter:none!important}body:not(.light) .topic-list, body:not(.light) .detail{background:#1c1c1e!important;border:0!important;border-radius:26px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}body:not(.light) .section{background:transparent!important;border:0!important;box-shadow:none!important}body:not(.light) .section-title{border-bottom-color:rgba(84,84,88,.5)!important}body:not(.light) .vocab-item, body:not(.light) .table-wrap, body:not(.light) .lesson-genre, body:not(.light) .b1-translation-panel, body:not(.light) .speaking-placeholder, body:not(.light) .a2-nav-card{background:#2c2c2e!important;border:0!important;box-shadow:none!important;border-radius:16px!important}body:not(.light) .lesson-genre{border-radius:14px!important}body:not(.light) .data-table th{background:rgba(118,118,128,.16)!important}body:not(.light) .data-table td, body:not(.light) .data-table th{border-bottom-color:rgba(84,84,88,.45)!important}body:not(.light) .reading-question{border-color:rgba(84,84,88,.45)!important}body:not(.light) .schreiben-editor{background:#2c2c2e!important;border:0!important;border-radius:16px!important}body:not(.light) .schreiben-editor:focus{outline:3px solid rgba(10,132,255,.55);outline-offset:0}body:not(.light) .term-tip{background:rgba(44,44,46,.94)!important;border:0!important;box-shadow:0 8px 30px rgba(0,0,0,.5)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}body:not(.light) .sprechen-level-btn{background:var(--ios-fill)!important;border:0!important;box-shadow:none!important;color:rgba(235,235,245,.72)!important}body:not(.light) .sprechen-level-btn:hover:not(.active){background:var(--ios-fill-hover)!important;color:#fff!important}body:not(.light) .sprechen-level-btn.active{background:var(--ios-blue)!important;color:#fff!important}body:not(.light) .topic-btn{background:transparent!important;border:0!important;box-shadow:none!important;color:rgba(235,235,245,.72)!important}body:not(.light) .topic-btn:hover:not(.active){background:rgba(118,118,128,.18)!important;color:#fff!important}body:not(.light) .topic-btn.active{background:rgba(10,132,255,.22)!important;color:#fff!important;font-weight:600}body:not(.light) .topic-label{color:rgba(235,235,245,.38)!important}body:not(.light) .back, body:not(.light) .b1-translation-toggle, body:not(.light) .schreiben-download, body:not(.light) .schreiben-feedback-btn, body:not(.light) .lesson-translate-btn, body:not(.light) .reading-option:not(.correct):not(.wrong){background:var(--ios-fill)!important;border:0!important;box-shadow:none!important;color:#fff!important}body:not(.light) .back:hover, body:not(.light) .b1-translation-toggle:hover, body:not(.light) .schreiben-download:hover, body:not(.light) .schreiben-feedback-btn:hover, body:not(.light) .lesson-translate-btn:hover, body:not(.light) .reading-option:hover:not(:disabled):not(.correct):not(.wrong){background:var(--ios-fill-hover)!important;color:#fff!important}body:not(.light) .reading-option.correct{background:rgba(48,209,88,.18)!important;border:0!important;color:#30d158!important}body:not(.light) .reading-option.wrong{background:rgba(255,69,58,.18)!important;border:0!important;color:#ff453a!important}body:not(.light) .listening-play{background:var(--ios-blue)!important;color:#fff!important;border:0!important}body:not(.light) .a2-nav-card:hover:not(.active){background:#3a3a3c!important}body:not(.light) .a2-nav-card.active{background:rgba(10,132,255,.22)!important}body:not(.light) .vocab-item:hover{background:#3a3a3c!important}body:not(.light) :is(.pill,.sprechen-level-btn,.topic-btn,.back,.b1-translation-toggle,.schreiben-download,.schreiben-feedback-btn,.lesson-translate-btn,.reading-option,.listening-play,.a2-nav-card,.theme-toggle,.vocab-item,.sprechen-record-btn,.sprechen-audio-play){
+  transition:transform .5s var(--ios-spring),background-color .25s ease,color .25s ease,opacity .25s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}body:not(.light) :is(.pill,.sprechen-level-btn,.topic-btn,.back,.b1-translation-toggle,.schreiben-download,.schreiben-feedback-btn,.lesson-translate-btn,.reading-option,.listening-play,.a2-nav-card,.theme-toggle,.vocab-item,.sprechen-record-btn,.sprechen-audio-play):hover{transform:none!important}body:not(.light) :is(.pill,.sprechen-level-btn,.back,.b1-translation-toggle,.schreiben-download,.schreiben-feedback-btn,.lesson-translate-btn,.reading-option,.listening-play,.theme-toggle,.sprechen-record-btn,.sprechen-audio-play):active{transform:scale(.95)!important;transition-duration:.12s,.12s,.12s,.12s!important}body:not(.light) :is(.topic-btn,.a2-nav-card,.vocab-item):active{transform:scale(.98)!important;transition-duration:.12s,.12s,.12s,.12s!important}body:not(.light) :is(button,.topic-btn,.pill):focus-visible{outline:3px solid rgba(10,132,255,.6);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){body:not(.light) *{transition-duration:.01ms!important}}

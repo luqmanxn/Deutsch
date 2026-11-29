@@ -1,0 +1,30 @@
+.case-block, .time-block, .grammar-box, .case-focus-box, .case-ending-box, .case-example-box, .topic-card, .table-wrap{
+  min-width:0 !important;
+  max-width:100% !important;
+  overflow-x:hidden !important;
+  overflow-y:visible !important;
+}.case-table, .time-table, .grammar-table, .case-focus-table, .mini-table, .ending-table, .similar-table, .cinema-table, .bank-table, .verb-table, .verb-cinema-table, .other-guide-table, .adj-reference-table, .cheat-left-table, .cheat-mini-table{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  table-layout:fixed !important;
+}.case-table th, .case-table td, .time-table th, .time-table td, .grammar-table th, .grammar-table td, .case-focus-table th, .case-focus-table td, .mini-table th, .mini-table td, .ending-table th, .ending-table td, .similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .bank-table th, .bank-table td, .verb-table th, .verb-table td, .verb-cinema-table th, .verb-cinema-table td, .other-guide-table th, .other-guide-table td, .adj-reference-table th, .adj-reference-table td, .cheat-left-table th, .cheat-left-table td, .cheat-mini-table th, .cheat-mini-table td{
+  white-space:normal !important;
+  word-break:normal !important;
+  overflow-wrap:break-word !important;
+  hyphens:none !important;
+  padding:9px 9px !important;
+  line-height:1.35 !important;
+  vertical-align:middle !important;
+}.case-table th, .time-table th, .grammar-table th, .case-focus-table th, .mini-table th, .ending-table th, .similar-table th, .cinema-table th, .bank-table th, .verb-table th, .verb-cinema-table th, .other-guide-table th, .adj-reference-table th, .cheat-left-table th, .cheat-mini-table th{
+  overflow-wrap:anywhere !important;
+}/* Slightly tighter fitting on smaller screens. */
+@media(max-width:900px){.case-table th, .case-table td, .time-table th, .time-table td, .grammar-table th, .grammar-table td, .case-focus-table th, .case-focus-table td, .mini-table th, .mini-table td, .ending-table th, .ending-table td, .similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .bank-table th, .bank-table td, .verb-table th, .verb-table td, .verb-cinema-table th, .verb-cinema-table td, .other-guide-table th, .other-guide-table td, .adj-reference-table th, .adj-reference-table td, .cheat-left-table th, .cheat-left-table td, .cheat-mini-table th, .cheat-mini-table td{
+    padding:8px 7px !important;
+    font-size:11.5px !important;
+  }}
+
+@media(max-width:620px){.case-table th, .case-table td, .time-table th, .time-table td, .grammar-table th, .grammar-table td, .case-focus-table th, .case-focus-table td, .mini-table th, .mini-table td, .ending-table th, .ending-table td, .similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .bank-table th, .bank-table td, .verb-table th, .verb-table td, .verb-cinema-table th, .verb-cinema-table td, .other-guide-table th, .other-guide-table td, .adj-reference-table th, .adj-reference-table td, .cheat-left-table th, .cheat-left-table td, .cheat-mini-table th, .cheat-mini-table td{
+    padding:7px 5px !important;
+    font-size:10.5px !important;
+  }}

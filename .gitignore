@@ -1,0 +1,10 @@
+# Local development artefacts — not part of the published site.
+_backup/
+tools/
+.cloud-attachments/
+.freebuff/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini

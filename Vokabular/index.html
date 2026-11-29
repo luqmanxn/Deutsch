@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vokabular · Deutsch lernen</title>
+  <meta name="description" content="German vocabulary reference: nouns, verbs, adjectives, compound words, word endings and B1 word lists with example sentences and audio.">
+    <meta name="theme-color" content="#08090c" />
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=20261130a">
+<!-- Style layers, in cascade order. -->
+  <link rel="stylesheet" href="../assets/css/design-system.css">
+  <link rel="stylesheet" href="css/tables.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/practice.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <link rel="stylesheet" href="css/ios.css">
+  <link rel="stylesheet" href="../assets/css/global.css?v=20261130t">
+</head>
+<body>
+<!-- theme bootstrap: must run before the page paints (no flash between pages) -->
+<script>
+(function(){try{
+  var K=['site-theme','theme','thema-theme','germanPatternTheme'],v=null,i;
+  for(i=0;i<K.length;i++){var r=localStorage.getItem(K[i]);if(r==='light'||r==='dark'){v=r;break}}
+  if(!v)v='dark';
+  for(i=0;i<K.length;i++){try{localStorage.setItem(K[i],v)}catch(e){}}
+  document.body.classList.toggle('light',v==='light');
+  document.documentElement.style.background=(v==='light')
+    ?'linear-gradient(180deg,#fbfcfe 0%,#f4f6f9 55%,#eef1f5 100%)'
+    :'linear-gradient(180deg,#090a0f 0%,#08090d 55%,#07080b 100%)';
+}catch(e){}})();
+</script>
+
+<script src="../assets/js/nav.js?v=20261130r" data-base="../" data-section="vokabular"></script>
+
+<header id="hero">
+    <h1><span>Vokabular</span></h1>
+    <p class="subtitle">Vocabulary, idioms & word lists</p>
+    <p class="desc">Expand your German vocabulary with curated lists categorized by parts of speech, word formations, and popular media.</p>
+
+</header>
+
+<div class="top-area">
+    <div class="container">
+        <div class="level-pills" id="categoryPills">
+            <button class="pill" data-category="b1">B1</button>
+            <button class="pill" data-category="nouns">Nouns</button>
+            <button class="pill" data-category="verbs">Verbs</button>
+            <button class="pill" data-category="adjectives">Adjectives</button>
+            <button class="pill active" data-category="other">Other</button>
+            <button class="pill" data-category="komposita">Komposita</button>
+            <button class="pill" data-category="endings">Endings</button>
+            <button class="pill" data-category="similar">Similar</button>
+            <button class="pill" data-category="cinema">Cinema</button>
+        </div>
+        <button class="search-trigger" id="searchTrigger" type="button" aria-label="Search vocabulary" title="Search vocabulary (Ctrl+K / ⌘K)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        </button>
+    </div>
+</div>
+
+<main class="main container">
+    <div class="topic-shell">
+        <aside class="topic-list" aria-label="Topic navigation">
+            <div class="mobile-topic-close"><button type="button" aria-label="Themen schließen" title="Themen schließen" onclick="toggleMobileTopics(false)">×</button></div>
+            <div class="topic-label" id="topicLabel">Other · Subtopics</div>
+            <div id="topicButtons"></div>
+        </aside>
+        <button type="button" class="mobile-topic-pill" aria-label="Themen öffnen" onclick="toggleMobileTopics(true)">☰ Themen</button>
+
+        <section class="detail" id="detail">
+            <div class="empty">Wähle ein Thema.</div>
+        </section>
+    </div>
+</main>
+
+<footer>Developed with ♥ by Luqman Habib<span id="speechStatus" role="status" aria-live="polite"></span></footer>
+
+<div class="vocab-search-overlay" id="vocabularySearchOverlay" hidden aria-hidden="true">
+    <div class="vocab-search-backdrop" data-vocab-search-close></div>
+    <section class="vocab-search-panel" role="dialog" aria-modal="true" aria-labelledby="vocabSearchDialogTitle">
+        <h2 id="vocabSearchDialogTitle" class="visually-hidden">Search vocabulary</h2>
+        <div class="vocab-search-input-wrap">
+            <svg class="vocab-search-input-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+            <label class="visually-hidden" for="vocabularySearchInput">Search German or English vocabulary</label>
+            <input id="vocabularySearchInput" type="search" placeholder="Search German or English…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vocabularySearchResults" aria-describedby="vocabSearchStatus">
+            <button class="vocab-search-close" type="button" data-vocab-search-close aria-label="Close search" title="Close search">×</button>
+        </div>
+        <div class="vocab-search-status" id="vocabSearchStatus" aria-live="polite">Search German words, English meanings, and example translations.</div>
+        <div class="vocab-search-results" id="vocabularySearchResults" role="listbox" aria-label="Vocabulary search results">
+            <div class="vocab-search-empty">Start typing to search across <strong>all vocabulary sections</strong>.</div>
+        </div>
+        <div class="vocab-search-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open entry</span><span><kbd>Esc</kbd> Close</span><span><kbd>Ctrl</kbd><kbd>K</kbd> Search</span></div>
+    </section>
+</div>
+
+  <script src="js/data/similar-data.js"></script>
+  <script src="js/data/vocabulary-topics.js"></script>
+  <script src="js/data/cinema-data.js"></script>
+  <script src="js/data/endings-data.js"></script>
+  <script src="js/data/imported-vocabulary.js"></script>
+  <script src="js/data/goethe-a1a2.js"></script>
+  <script src="js/data/verb-patterns.js"></script>
+  <script src="js/data/basic-nouns.js"></script>
+  <script src="js/data/komposita-data.js"></script>
+  <script src="js/data/source-pronouns.js"></script>
+  <script src="js/data/b1-vocabulary.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/practice-match.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/search.js"></script>
+    <script src="../assets/js/particles.js?v=20261130a"></script>
+  <script src="../assets/js/theme.js?v=20261130h"></script>
+</body>
+</html>

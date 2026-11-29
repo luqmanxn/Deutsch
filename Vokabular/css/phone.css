@@ -1,0 +1,741 @@
+/* ==========================================================================
+   phone.css — phone-only overrides (max-width media queries).
+   Everything here is applied after the desktop layers, so a narrow screen
+   always gets the newest phone treatment while desktop keeps its layout.
+   ========================================================================== */
+
+/* The topics drawer controls only exist while the shell is stacked. */
+@media(min-width:901px){.mobile-topic-pill, .mobile-topic-close{display:none}}
+
+@media(max-width:900px){.topic-shell{grid-template-columns:1fr}.topic-list{position:static}.detail{padding:22px}.vocab-grid{grid-template-columns:1fr}.data-table{min-width:500px}}
+
+@media(max-width:700px){.qa-row{grid-template-columns:1fr}}
+
+@media(max-width:620px){.container{width:calc(100% - 18px)}#hero{padding:92px 12px 24px}#hero h1{white-space:nowrap;font-size:42px}.detail h2{font-size:26px}.story{font-size:14px}.detail{padding:17px;border-radius:14px}.topic-list{padding:9px;border-radius:14px}.story p{margin:0 0 14px;padding:0}.qa-list{gap:7px}.qa-row{gap:7px}.qa-bubble{padding:10px 11px}}
+
+@media(max-width:700px){.ending-table{min-width:650px}.ending-title{font-size:26px}}
+
+@media(max-width:700px){.similar-table{min-width:720px}.similar-topic-title{font-size:26px}}
+
+@media(max-width:700px){.cinema-table{min-width:720px}}
+
+@media(max-width:700px){.bank-table{min-width:680px}}/* from verb-patterns-css */
+@media(max-width:700px){.verb-table{min-width:820px}.verb-pattern-title{font-size:16px}}/* from verb-cinema-style */
+@media(max-width:760px){.verb-row-top{grid-template-columns:32px 1fr}.verb-meaning{grid-column:2}.verb-forms{font-size:12px}}/* from adjective-reference-css */
+@media(max-width:700px){.adj-reference-table{min-width:560px}.comparison-item{align-items:flex-start;flex-direction:column;gap:4px}.comparison-item span{text-align:left}.adj-declension-narrow{max-width:none}}/* from table-fit-and-verb-layout */
+@media (max-width: 900px){.detail{ overflow-x: hidden; }.data-table th, .data-table td, .ending-table th, .ending-table td, .similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .bank-table th, .bank-table td, .verb-table th, .verb-table td{ padding: 10px 9px; font-size: 12px; }.verb-cinema-table td:first-child{ font-size: 11.5px; }}/* from table-fit-and-verb-layout */
+@media (max-width: 700px){.verb-cinema-table th:nth-child(1), .verb-cinema-table td:nth-child(1){ width: 43%; }.verb-cinema-table th:nth-child(2), .verb-cinema-table td:nth-child(2){ width: 17%; }.verb-cinema-table th:nth-child(3), .verb-cinema-table td:nth-child(3){ width: 35%; }.verb-cinema-table th:nth-child(4), .verb-cinema-table td:nth-child(4){ width: 5%; }.verb-cinema-table td:first-child{ font-size: 10.8px; }}/* from other-guide-css */
+@media(max-width:800px){.other-guide-cards{grid-template-columns:1fr}.other-guide-table th, .other-guide-table td{padding:10px 9px;font-size:12px}}/* from goethe-a1a2-fit-css */
+@media(max-width:700px){.goethe-a1a2-host .cinema-table th, .goethe-a1a2-host .cinema-table td{font-size:11.5px;padding:9px 8px}.goethe-a1a2-host .cinema-table th:nth-child(1), .goethe-a1a2-host .cinema-table td:nth-child(1){width:28%}.goethe-a1a2-host .cinema-table th:nth-child(2), .goethe-a1a2-host .cinema-table td:nth-child(2){width:23%}.goethe-a1a2-host .cinema-table th:nth-child(3), .goethe-a1a2-host .cinema-table td:nth-child(3){width:44%}}/* from verb-cinema-layout-fix */
+@media(max-width:860px){.verb-rowbox{grid-template-columns:1fr 180px}.verb-forms{grid-column:1;grid-row:1}.verb-meaning{grid-column:2;grid-row:1;border-right:0}.verb-example-line{grid-column:1 / -1;grid-row:2;border-top:1px solid rgba(255,255,255,.08)}body.light .verb-example-line{border-top-color:rgba(20,24,35,.08)}}/* from verb-cinema-layout-fix */
+@media(max-width:560px){.verb-rowbox{grid-template-columns:1fr}.verb-forms{grid-column:1;grid-row:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}.verb-meaning{grid-column:1;grid-row:2;border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}.verb-example-line{grid-column:1;grid-row:3;border-top:0}body.light .verb-forms, body.light .verb-meaning{border-bottom-color:rgba(20,24,35,.08)}}/* from unified-similar-system */
+@media(max-width:900px){.similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .ending-table th, .ending-table td, .bank-table th, .bank-table td, .verb-cinema-table th, .verb-cinema-table td, .other-guide-table th, .other-guide-table td{padding:10px 9px;font-size:12px;}.similar-example-translation, .cinema-translation, .ending-translation, .bank-table .bank-translation, .verb-example-en{font-size:11px;}}/* from unified-similar-system */
+@media(max-width:700px){.similar-topic-title, .ending-title, .detail h2{font-size:26px;}.similar-table, .cinema-table, .ending-table, .bank-table, .verb-cinema-table, .other-guide-table{table-layout:auto;}.similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .verb-cinema-table td:first-child{white-space:nowrap;}}/* from final-layout-system */
+@media(max-width:900px){.detail{padding:22px;}.similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .ending-table th, .ending-table td, .bank-table th, .bank-table td, .verb-table th, .verb-table td, .verb-cinema-table th, .verb-cinema-table td, .other-guide-table th, .other-guide-table td{padding:10px 9px;font-size:12px;}.similar-example-translation, .cinema-translation, .ending-translation, .bank-table .bank-translation, .verb-example-en{font-size:11px;}}/* from final-layout-system */
+@media(max-width:700px){.detail{padding:17px;}.similar-table, .cinema-table, .ending-table, .bank-table, .verb-table, .verb-cinema-table, .other-guide-table, .adj-reference-table{table-layout:fixed;}.similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .verb-cinema-table td:first-child, .goethe-a1a2-host .cinema-table td:first-child{white-space:nowrap;}}/* from final-unified-fixes */
+@media(max-width:700px){.similar-table, .cinema-table, .ending-table, .bank-table, .verb-cinema-table, .goethe-a1a2-host .cinema-table{ table-layout:fixed !important; }.similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .ending-table th, .ending-table td, .bank-table th, .bank-table td, .verb-cinema-table th, .verb-cinema-table td{ padding:9px 8px; font-size:11.5px; }.similar-table th:last-child, .similar-table td:last-child, .cinema-table th:last-child, .cinema-table td:last-child, .ending-table th:last-child, .ending-table td:last-child, .bank-table th:last-child, .bank-table td:last-child, .verb-cinema-table th:last-child, .verb-cinema-table td:last-child{ width:48px !important; min-width:48px !important; max-width:48px !important; }}/* from verb-pattern-final-fix */
+@media(max-width:900px){.verb-cinema-table th:nth-child(1), .verb-cinema-table td:nth-child(1){width:42% !important;}.verb-cinema-table th:nth-child(2), .verb-cinema-table td:nth-child(2){width:17% !important;}.verb-cinema-table th:nth-child(3), .verb-cinema-table td:nth-child(3){width:36% !important;}}/* from verb-pattern-final-fix */
+@media(max-width:700px){.verb-cinema-table th:nth-child(1), .verb-cinema-table td:nth-child(1){width:40% !important;}.verb-cinema-table th:nth-child(2), .verb-cinema-table td:nth-child(2){width:18% !important;}.verb-cinema-table th:nth-child(3), .verb-cinema-table td:nth-child(3){width:auto !important;}.verb-cinema-table .verb-forms{gap:5px;}}/* from komposita-final-style */
+@media(max-width:700px){.komposita-title{font-size:26px;}.komposita-table th, .komposita-table td{padding:9px 8px;font-size:11.5px;}.komposita-words-table th:nth-child(1), .komposita-words-table td:nth-child(1){width:31%;}.komposita-words-table th:nth-child(2), .komposita-words-table td:nth-child(2){width:20%;}.komposita-words-table th:nth-child(3), .komposita-words-table td:nth-child(3){width:auto;}.komposita-words-table th:last-child, .komposita-words-table td:last-child{width:48px;min-width:48px;max-width:48px;}}/* from question-reference-css */
+@media(max-width:900px){.question-direction-grid{grid-template-columns:1fr}.question-reference-table th, .question-reference-table td{padding:10px 9px;font-size:12px}.question-reference-wrap{overflow:hidden}.question-reference-table{table-layout:auto}.question-reference-table th, .question-reference-table td{overflow-wrap:normal;word-break:normal}}
+
+@media(max-width:900px){.topic-shell{grid-template-columns:1fr}.topic-list{position:static}.detail{padding:22px}.vocab-grid{grid-template-columns:1fr}.data-table{min-width:500px}}
+
+@media(max-width:700px){.qa-row{grid-template-columns:1fr}}
+
+@media(max-width:620px){.container{width:calc(100% - 18px)}#hero{padding:92px 12px 24px}#hero h1{white-space:nowrap;font-size:42px}.detail h2{font-size:26px}.story{font-size:14px}.detail{padding:17px;border-radius:14px}.topic-list{padding:9px;border-radius:14px}.story p{margin:0 0 14px;padding:0}.qa-list{gap:7px}.qa-row{gap:7px}.qa-bubble{padding:10px 11px}}
+
+@media(max-width:700px){.cafe-exercises{grid-template-columns:1fr}}
+
+@media(max-width:620px){.cafe-reading{font-size:14px;line-height:1.78}.cafe-tip{left:50%;transform:translate(-50%,4px);min-width:160px;max-width:260px}.cafe-hl:hover .cafe-tip{transform:translate(-50%,0)}}
+
+@media(max-width:620px){.dialogue-table th, .dialogue-table td{font-size:11px;padding:9px 7px}.dialogue-table .cafe-hl{white-space:normal}}
+
+@media(max-width:700px){.sprechen-recorder-card{padding:18px}.sprechen-recorder-top{flex-direction:column}.sprechen-record-btn{width:100%}.sprechen-saved-item{align-items:flex-start;flex-direction:column}.sprechen-saved-actions{width:100%}}
+
+@media(max-width:700px){.schreiben-exam-grid{grid-template-columns:1fr}}
+
+@media(max-width:850px){.welcome-box .instruction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-box .instruction-card + .instruction-card{border-left:0}.welcome-box .instruction-card:nth-child(n+3){border-top:1px solid var(--line)}.welcome-box .instruction-card:nth-child(even){border-left:1px solid var(--line)}}
+
+@media(max-width:700px){.lesson-guide-steps{grid-template-columns:1fr}.lesson-guide-step + .lesson-guide-step{border-left:0;border-top:1px solid var(--line)}.welcome-box .instruction-grid{grid-template-columns:1fr}.welcome-box .instruction-card + .instruction-card{border-left:0;border-top:1px solid var(--line)}}
+
+@media(max-width:700px){.instruction-grid{grid-template-columns:1fr}}
+
+@media(max-width:700px){.sprechen-check-head{align-items:flex-start;flex-direction:column}.sprechen-check-head .sprechen-secondary-btn{width:100%}.listening-card-top{align-items:flex-start}}
+
+@media(max-width:700px){body.light .top-area{padding:8px 0!important}}/* from b1-content-reference-style */
+@media(max-width:700px){.b1-table{min-width:720px}.b1-table-wrap{overflow-x:auto}.b1-content-title{font-size:27px}}/* from thema-master-design-sync */
+@media(max-width:900px){.topic-shell{grid-template-columns:1fr}.topic-list{position:static}.detail{padding:22px}}/* from thema-master-design-sync */
+@media(max-width:620px){.container{width:calc(100% - 18px)}#hero{padding:92px 12px 24px}#hero h1{font-size:42px}.detail h2{font-size:26px}.detail{padding:17px;border-radius:14px}}/* from match-the-words-phone-final — layout rules shared with the rest of the page */
+@media (max-width: 700px){.container{width:calc(100% - 16px) !important;}#hero{padding:86px 10px 22px !important;}#hero h1{font-size:40px !important;}.top-area{padding:7px 0 !important;}.main{padding:14px 0 40px !important;}.detail{padding:17px !important;}}/* from match-the-words-phone-final — layout rules shared with the rest of the page */
+@media (max-width: 560px){.topic-list{max-height:none !important;}.topic-btn{padding:9px 10px !important;}}/* from vokabular-final-mobile-only */
+@media (max-width:700px){.top-area{position:relative!important;top:auto!important;padding:8px 0!important;}.container{width:calc(100% - 24px)!important;max-width:none!important;}#hero{padding:72px 10px 20px!important;}#hero h1{font-size:40px!important;}.subtitle{font-size:15px!important;}.desc{max-width:100%!important;font-size:12px!important;line-height:1.62!important;}.main{padding:10px 0 44px!important;}.topic-shell{display:block!important;position:relative!important;min-width:0!important;}.topic-list{
+    position:relative!important;top:auto!important;width:100%!important;max-width:none!important;
+    max-height:20vh!important;overflow-y:auto!important;overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+    scrollbar-width:thin!important;
+    padding:0 6px 6px!important;margin-bottom:8px!important;
+    box-shadow:none!important;
+    background:rgba(17,19,26,.72)!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }.mobile-topic-close{
+    position:sticky!important;top:0!important;z-index:20!important;
+    display:flex!important;width:100%!important;height:31px!important;
+    margin:0!important;padding:4px 4px 0 0!important;
+    justify-content:flex-end!important;align-items:flex-start!important;
+    background:inherit!important;pointer-events:none!important;
+  }.mobile-topic-close button{
+    position:sticky!important;top:4px!important;right:4px!important;
+    margin:0 0 0 auto!important;width:23px!important;height:23px!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    padding:0!important;border:1px solid var(--line)!important;border-radius:50%!important;
+    background:rgba(255,255,255,.06)!important;color:var(--text)!important;
+    font-size:16px!important;line-height:1!important;box-shadow:none!important;
+    pointer-events:auto!important;
+  }.topic-label{padding:0 7px 5px!important;font-size:9px!important;position:static!important;}#topicButtons{display:block!important;max-height:none!important;overflow:visible!important;padding:0 1px 2px!important;}.topic-btn{
+    display:block!important;width:100%!important;max-width:none!important;
+    margin:2px 0!important;padding:8px 10px!important;font-size:11px!important;
+    line-height:1.35!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }.mobile-topic-pill{
+    display:none!important;width:max-content!important;max-width:100%!important;
+    margin:0 auto 10px!important;padding:7px 13px!important;
+    border:1px solid var(--line)!important;border-radius:999px!important;
+    background:rgba(17,19,26,.72)!important;color:var(--text)!important;
+    font-size:11px!important;font-weight:700!important;box-shadow:none!important;
+  }.topic-shell.mobile-topics-collapsed .topic-list{display:none!important;}.topic-shell.mobile-topics-collapsed .mobile-topic-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;}.detail{
+    width:100%!important;max-width:none!important;
+    padding:15px 12px!important;margin:0!important;border-radius:16px!important;
+    overflow-x:hidden!important;
+  }.detail h2{font-size:26px!important;line-height:1.12!important;margin-bottom:14px!important;}.story{font-size:14px!important;line-height:1.78!important;}.vocab-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:0!important;border:1px solid var(--line)!important;border-radius:12px!important;
+    overflow:hidden!important;background:rgba(0,0,0,.04)!important;box-shadow:none!important;
+  }.vocab-item{
+    min-width:0!important;margin:0!important;padding:11px 10px!important;
+    border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  }.vocab-item:nth-child(odd){border-right:1px solid var(--line)!important;}.vocab-item:nth-child(n+3){border-top:1px solid var(--line)!important;}.vocab-de{font-size:12.5px!important;line-height:1.42!important;white-space:normal!important;overflow-wrap:anywhere!important;}.vocab-en{font-size:11.5px!important;line-height:1.45!important;}.cinema-table, .similar-table, .ending-table, .bank-table, .verb-cinema-table, .b1-table, .practice-reference-table{
+    display:block!important;width:100%!important;min-width:0!important;table-layout:auto!important;
+  }.cinema-table thead, .similar-table thead, .ending-table thead, .bank-table thead, .verb-cinema-table thead, .b1-table thead, .practice-reference-table thead{
+    display:none!important;
+  }.cinema-table tbody, .similar-table tbody, .ending-table tbody, .bank-table tbody, .verb-cinema-table tbody, .b1-table tbody, .practice-reference-table tbody{
+    display:block!important;width:100%!important;
+  }.cinema-table tr, .similar-table tr, .ending-table tr, .bank-table tr, .verb-cinema-table tr, .b1-table tr, .practice-reference-table tr{
+    display:grid!important;width:100%!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px!important;
+    column-gap:10px!important;row-gap:0!important;
+    border-bottom:1px solid rgba(255,255,255,.08)!important;
+    padding:0!important;position:relative!important;
+  }.cinema-table tr:last-child, .similar-table tr:last-child, .ending-table tr:last-child, .bank-table tr:last-child, .verb-cinema-table tr:last-child, .b1-table tr:last-child, .practice-reference-table tr:last-child{border-bottom:0!important;}.cinema-table td, .similar-table td, .ending-table td, .bank-table td, .verb-cinema-table td, .b1-table td, .practice-reference-table td{
+    display:block!important;width:auto!important;min-width:0!important;
+    padding:11px 10px!important;border:0!important;overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;
+    line-height:1.5!important;font-size:12.5px!important;
+  }.cinema-table td:nth-child(1), .similar-table td:nth-child(1), .ending-table td:nth-child(1), .bank-table td:nth-child(1), .verb-cinema-table td:nth-child(1), .b1-table td:nth-child(1), .practice-reference-table td:nth-child(1){grid-column:1;grid-row:1;padding-right:2px!important;}.cinema-table td:nth-child(2), .similar-table td:nth-child(2), .ending-table td:nth-child(2), .bank-table td:nth-child(2), .verb-cinema-table td:nth-child(2), .b1-table td:nth-child(2), .practice-reference-table td:nth-child(2){grid-column:2;grid-row:1;padding-left:2px!important;color:var(--muted)!important;}.cinema-table td:nth-child(3), .similar-table td:nth-child(3), .ending-table td:nth-child(3), .bank-table td:nth-child(3), .verb-cinema-table td:nth-child(3), .b1-table td:nth-child(3), .practice-reference-table td:nth-child(3){grid-column:1 / 4;grid-row:2;padding-top:0!important;font-size:14.5px!important;line-height:1.58!important;color:var(--text-soft)!important;}.cinema-table td:nth-child(4), .similar-table td:nth-child(4), .ending-table td:nth-child(4), .bank-table td:nth-child(4), .verb-cinema-table td:nth-child(4), .b1-table td:nth-child(4), .practice-reference-table td:nth-child(4){grid-column:3;grid-row:1 / span 2;padding:10px 7px!important;display:flex!important;align-items:flex-start!important;justify-content:flex-end!important;}.cinema-speaker, .similar-speaker, .ending-speaker, .b1-audio{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;border-radius:9px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;float:none!important;margin:0!important;position:static!important;}.cinema-translation, .similar-example-translation, .ending-translation, .bank-table .bank-translation, .verb-example-en, .b1-translation, .practice-table-translation{display:block!important;margin-top:4px!important;font-size:11.5px!important;line-height:1.48!important;color:var(--muted)!important;}.komposita-table, .question-reference-table, .other-guide-table, .adj-reference-table{
+    width:100%!important;min-width:0!important;table-layout:auto!important;
+  }.komposita-table-wrap, .question-reference-wrap, .other-guide-table-wrap, .adj-reference-wrap{overflow-x:hidden!important;}.practice-wrap{width:100%!important;max-width:none!important;}.practice-stage{grid-template-columns:1fr 1fr!important;gap:8px!important;}.practice-card{width:100%!important;min-width:0!important;max-width:none!important;min-height:44px!important;height:44px!important;padding:0 8px!important;border-radius:9999px!important;}.practice-card span{font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}.practice-col:first-child .practice-card span{font-size:12px!important;}body.light .topic-list{background:rgba(255,255,255,.94)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}body.light .mobile-topic-close{background:rgba(255,255,255,.96)!important;}body.light .mobile-topic-pill{background:rgba(255,255,255,.94)!important;}}/* from vokabular-final-mobile-only */
+@media (max-width:430px){.practice-stage{grid-template-columns:1fr!important;}.practice-card{min-height:42px!important;height:42px!important;}}/* from universal-was-apple-vocab-final */
+@media(max-width:700px){.similar-table-wrap, .cinema-table-wrap, .ending-table-wrap, .bank-table-wrap, .komposita-table-wrap, .practice-reference-table-wrap, .b1-table-wrap, .other-guide-table-wrap, .adj-reference-wrap{border-radius:16px!important;}.similar-table, .cinema-table, .ending-table, .bank-table, .verb-cinema-table, .b1-table, .practice-reference-table, .komposita-words-table{display:block!important;}.similar-table thead, .cinema-table thead, .ending-table thead, .bank-table thead, .verb-cinema-table thead, .b1-table thead, .practice-reference-table thead, .komposita-words-table thead{display:none!important;}.similar-table tbody, .cinema-table tbody, .ending-table tbody, .bank-table tbody, .verb-cinema-table tbody, .b1-table tbody, .practice-reference-table tbody, .komposita-words-table tbody{display:block!important;width:100%!important;}.similar-table tr, .cinema-table tr, .ending-table tr, .bank-table tr, .verb-cinema-table tr, .b1-table tr, .practice-reference-table tr, .komposita-words-table tr{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px!important;
+    column-gap:9px!important;
+    width:100%!important;
+    border-bottom:1px solid var(--entry-line)!important;
+  }body:not(.light) .similar-table tr, body:not(.light) .cinema-table tr, body:not(.light) .ending-table tr, body:not(.light) .bank-table tr, body:not(.light) .verb-cinema-table tr, body:not(.light) .b1-table tr, body:not(.light) .practice-reference-table tr, body:not(.light) .komposita-words-table tr{
+    border-bottom-color:var(--entry-dark-line)!important;
+  }.similar-table tr:last-child, .cinema-table tr:last-child, .ending-table tr:last-child, .bank-table tr:last-child, .verb-cinema-table tr:last-child, .b1-table tr:last-child, .practice-reference-table tr:last-child, .komposita-words-table tr:last-child{border-bottom:0!important;}.similar-table td, .cinema-table td, .ending-table td, .bank-table td, .verb-cinema-table td, .b1-table td, .practice-reference-table td, .komposita-words-table td{
+    width:auto!important;
+    min-width:0!important;
+    padding:10px 8px!important;
+    border:0!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+    white-space:normal!important;
+  }.similar-table td:nth-child(1), .cinema-table td:nth-child(1), .ending-table td:nth-child(1), .bank-table td:nth-child(1), .verb-cinema-table td:nth-child(1), .b1-table td:nth-child(1), .practice-reference-table td:nth-child(1), .komposita-words-table td:nth-child(1){grid-column:1;grid-row:1;}.similar-table td:nth-child(2), .cinema-table td:nth-child(2), .ending-table td:nth-child(2), .bank-table td:nth-child(2), .verb-cinema-table td:nth-child(2), .b1-table td:nth-child(2), .practice-reference-table td:nth-child(2), .komposita-words-table td:nth-child(2){grid-column:2;grid-row:1;}.similar-table td:nth-child(3), .cinema-table td:nth-child(3), .ending-table td:nth-child(3), .bank-table td:nth-child(3), .verb-cinema-table td:nth-child(3), .b1-table td:nth-child(3), .practice-reference-table td:nth-child(3), .komposita-words-table td:nth-child(3){grid-column:1 / 4;grid-row:2;padding-top:1px!important;}.similar-table td:nth-child(4), .cinema-table td:nth-child(4), .ending-table td:nth-child(4), .bank-table td:nth-child(4), .verb-cinema-table td:nth-child(4), .b1-table td:nth-child(4), .practice-reference-table td:nth-child(4), .komposita-words-table td:nth-child(4){grid-column:3;grid-row:1 / span 2;display:flex!important;align-items:flex-start!important;justify-content:center!important;padding:10px 3px!important;}.similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .verb-cinema-table td:first-child, .b1-table td:first-child, .practice-reference-table td:first-child, .komposita-words-table td:first-child{
+    font-size:14px!important;
+    font-weight:750!important;
+    line-height:1.42!important;
+  }.similar-table td:nth-child(2), .cinema-table td:nth-child(2), .ending-table td:nth-child(2), .bank-table td:nth-child(2), .verb-cinema-table td:nth-child(2), .b1-table td:nth-child(2), .practice-reference-table td:nth-child(2), .komposita-words-table td:nth-child(2){
+    font-size:11.2px!important;
+    line-height:1.44!important;
+  }.similar-table td:nth-child(3), .cinema-table td:nth-child(3), .ending-table td:nth-child(3), .bank-table td:nth-child(3), .verb-cinema-table td:nth-child(3), .b1-table td:nth-child(3), .practice-reference-table td:nth-child(3), .komposita-words-table td:nth-child(3){
+    font-size:13px!important;
+    line-height:1.52!important;
+  }.similar-example-translation, .cinema-translation, .ending-translation, .bank-table .bank-translation, .verb-example-en, .b1-translation, .practice-table-translation, .komposita-example-en{
+    font-size:10.7px!important;
+    line-height:1.42!important;
+  }.similar-speaker, .cinema-speaker, .ending-speaker, .b1-audio, .verb-cinema-table button:not(.vocabulary-word-button), .komposita-speaker{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;}.vocab-item{padding:12px 11px!important;}.vocab-de{font-size:14px!important;font-weight:750!important;line-height:1.42!important;}.vocab-en{font-size:11px!important;line-height:1.43!important;opacity:.82!important;}.practice-message{font-size:12px!important;line-height:1.55!important;}.practice-table-sentence{font-size:14px!important;line-height:1.58!important;font-weight:500!important;}.practice-table-translation{font-size:10.7px!important;line-height:1.42!important;}}/* from vocabulary-global-search-style */
+@media(max-width:700px){.search-trigger{width:34px;height:34px}.search-trigger svg{width:15px;height:15px}.vocab-search-overlay{padding:8vh 12px 12px}.vocab-search-panel{max-height:83vh;border-radius:20px}.vocab-search-input-wrap{padding:13px 14px}.vocab-search-result{padding:10px 15px}.vocab-search-result-de{font-size:14px}.vocab-search-footer{justify-content:space-around;gap:7px;padding:9px 10px}}/* from vocabulary-global-search-style */
+@media(max-width:420px){.search-trigger{width:32px;height:32px}.vocab-search-overlay{padding:6vh 8px 8px}}/* from practice-match-style */
+@media(max-width:720px){.practice-stage{grid-template-columns:1fr}.practice-footer, .practice-head, .practice-vocab-head{align-items:flex-start;flex-direction:column}.practice-actions{width:100%}.practice-next, .practice-reveal{flex:1}.practice-title, .practice-vocab-title{font-size:27px}}/* from practice-single-surface-pill-final */
+@media(max-width:720px){.practice-wrap{padding:22px !important;border-radius:20px !important}.practice-stage{gap:16px !important}}/* from practice-single-surface-pill-final */
+@media(max-width:520px){.practice-wrap{padding:18px !important;border-radius:18px !important}.practice-card{min-height:46px !important;padding:11px 17px !important}}/* from practice-pill-spacing-final */
+@media(max-width:720px){.detail:has(.practice-wrap){padding:5px !important}.practice-wrap{padding:26px 18px 22px;border-radius:20px;gap:18px}.practice-stage{gap:22px;padding:4px 2px}.practice-card-list{gap:8px}.practice-card{padding:8px 14px;min-height:40px}.practice-card span, .practice-col:first-child .practice-card span{font-size:12px}}/* from practice-uniform-pill-buttons-final */
+@media(max-width:720px){.practice-card-list{gap:10px !important}.practice-card{
+    flex-basis:200px !important;
+    width:200px !important;
+    min-width:200px !important;
+    max-width:200px !important;
+    height:46px !important;
+    min-height:46px !important;
+    max-height:46px !important;
+  }}/* from practice-uniform-pill-buttons-final */
+@media(max-width:480px){.practice-card{
+    flex-basis:170px !important;
+    width:170px !important;
+    min-width:170px !important;
+    max-width:170px !important;
+    height:44px !important;
+    min-height:44px !important;
+    max-height:44px !important;
+  }}/* from practice-final-pill-geometry */
+@media(max-width:900px){.practice-wrap{padding:38px 30px 34px !important}.practice-stage{column-gap:34px !important}.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{
+    flex-basis:260px !important;width:260px !important;min-width:260px !important;max-width:260px !important
+  }}/* from practice-final-pill-geometry */
+@media(max-width:720px){.practice-wrap{padding:30px 20px 26px !important;border-radius:22px !important}.practice-stage{grid-template-columns:1fr !important;gap:24px !important;padding:0 0 18px !important}.practice-head{align-items:flex-start !important}.practice-score{padding-bottom:0 !important}}/* from practice-final-pill-geometry */
+@media(max-width:480px){.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{
+    flex-basis:230px !important;width:230px !important;min-width:230px !important;max-width:230px !important;height:48px !important;min-height:48px !important;max-height:48px !important
+  }.practice-card span{font-size:13px !important}.practice-col:first-child .practice-card span{font-size:14px !important}}/* from match-words-final-pill-override */
+@media(max-width:900px){.practice-wrap{padding:44px 32px 36px !important}.practice-stage{column-gap:36px !important}.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{width:280px !important;min-width:280px !important;max-width:280px !important}}/* from match-words-final-pill-override */
+@media(max-width:720px){.practice-stage{grid-template-columns:1fr !important;gap:28px !important}.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{width:min(320px,100%) !important;min-width:min(320px,100%) !important;max-width:min(320px,100%) !important}}/* from match-words-final-pill-override */
+@media(max-width:520px){.practice-wrap{padding:34px 18px 28px !important;border-radius:22px !important}.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{width:100% !important;min-width:100% !important;max-width:100% !important}}/* from practice-pill-and-sentence-final */
+@media(max-width:900px){.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{width:280px !important;min-width:280px !important;max-width:280px !important}}/* from practice-pill-and-sentence-final */
+@media(max-width:720px){.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{width:min(320px,100%) !important;min-width:min(320px,100%) !important;max-width:min(320px,100%) !important}}/* from practice-pill-and-sentence-final */
+@media(max-width:520px){.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{width:100% !important;min-width:100% !important;max-width:100% !important}}/* from match-words-phone-side-by-side-final */
+@media (max-width:720px){.practice-wrap{
+    padding:28px 10px 24px !important;
+    border-radius:20px !important;
+    overflow:hidden !important;
+  }.practice-stage{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    column-gap:10px !important;
+    row-gap:0 !important;
+    padding:4px 0 24px !important;
+    width:100% !important;
+  }.practice-col{
+    min-width:0 !important;
+    width:100% !important;
+  }.practice-card-list{
+    width:100% !important;
+    gap:10px !important;
+    align-items:center !important;
+  }.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    height:48px !important;
+    min-height:48px !important;
+    max-height:48px !important;
+    padding:0 8px !important;
+  }.practice-col:first-child .practice-card span{
+    font-size:13px !important;
+  }.practice-col:nth-child(2) .practice-card span{
+    font-size:12px !important;
+  }.practice-card span{
+    text-overflow:ellipsis !important;
+    white-space:nowrap !important;
+  }}/* from match-words-phone-side-by-side-final */
+@media (max-width:380px){.practice-wrap{padding-left:7px !important;padding-right:7px !important}.practice-stage{column-gap:8px !important}.practice-card-list{gap:8px !important}.practice-card, .practice-card:hover:not(.is-selected), .practice-card.is-selected, .practice-card.is-matched{
+    height:46px !important;
+    min-height:46px !important;
+    max-height:46px !important;
+    padding:0 6px !important;
+  }.practice-col:first-child .practice-card span{font-size:12px !important}.practice-col:nth-child(2) .practice-card span{font-size:11.5px !important}}/* from match-words-size-reduction-final */
+@media(max-width:720px){.detail:has(.practice-wrap) .practice-wrap{padding:22px 8px 20px !important;border-radius:20px !important;}.detail:has(.practice-wrap) .practice-title{font-size:24px !important;}.detail:has(.practice-wrap) .practice-stage{column-gap:8px !important;padding:0 0 14px !important;}.detail:has(.practice-wrap) .practice-card-list{gap:7px !important;}.detail:has(.practice-wrap) .practice-card, .detail:has(.practice-wrap) .practice-card:hover:not(.is-selected), .detail:has(.practice-wrap) .practice-card.is-selected, .detail:has(.practice-wrap) .practice-card.is-matched{
+    width:100% !important;min-width:0 !important;max-width:100% !important;height:42px !important;min-height:42px !important;max-height:42px !important;padding:0 6px !important;
+  }.detail:has(.practice-wrap) .practice-card span{font-size:11px !important;}.detail:has(.practice-wrap) .practice-col:first-child .practice-card span{font-size:12px !important;}.detail:has(.practice-wrap) .practice-footer{padding-top:12px !important;}}/* from match-words-size-reduction-final */
+@media(max-width:380px){.detail:has(.practice-wrap) .practice-wrap{padding-left:6px !important;padding-right:6px !important;}.detail:has(.practice-wrap) .practice-stage{column-gap:6px !important;}.detail:has(.practice-wrap) .practice-card-list{gap:6px !important;}.detail:has(.practice-wrap) .practice-card span{font-size:10.5px !important;}.detail:has(.practice-wrap) .practice-col:first-child .practice-card span{font-size:11.5px !important;}}/* from phone-table-and-active-sentence-final */
+@media (max-width: 700px){.practice-reference-table-wrap{
+    overflow:visible !important;
+    border-radius:16px !important;
+  }.practice-reference-table, .practice-reference-table tbody, .practice-reference-table tr, .practice-reference-table td{
+    display:block !important;
+  }.practice-reference-table thead{
+    display:none !important;
+  }.practice-reference-table tbody tr{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px !important;
+    grid-template-areas:
+      "word meaning audio"
+      "sentence sentence sentence" !important;
+    gap:0 !important;
+    padding:12px 12px !important;
+    border-bottom:1px solid var(--line) !important;
+  }.practice-reference-table tbody tr:last-child{border-bottom:0 !important;}.practice-reference-table td{
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    border:0 !important;
+    padding:4px 6px !important;
+    white-space:normal !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+    vertical-align:middle !important;
+  }.practice-reference-table td:nth-child(1){grid-area:word;}.practice-reference-table td:nth-child(2){grid-area:meaning;color:var(--muted) !important;}.practice-reference-table td:nth-child(3){
+    grid-area:sentence;
+    padding-top:9px !important;
+  }.practice-reference-table td:nth-child(4){
+    grid-area:audio;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    padding:0 2px !important;
+  }.practice-reference-table .practice-table-word{
+    white-space:nowrap !important;
+    font-weight:700 !important;
+    font-size:13px !important;
+  }.practice-reference-table .practice-table-sentence{
+    font-size:14.5px !important;
+    line-height:1.6 !important;
+    color:var(--text-soft) !important;
+  }.practice-reference-table .practice-table-translation{
+    display:block !important;
+    margin-top:5px !important;
+    font-size:11.5px !important;
+    line-height:1.45 !important;
+    color:var(--muted) !important;
+  }.practice-reference-table .practice-detail-audio{
+    width:32px !important;
+    height:32px !important;
+    min-width:32px !important;
+    border-radius:9px !important;
+  }}/* from phone-table-and-active-sentence-final */
+@media (max-width:700px){.practice-message-active{
+    font-size:13px !important;
+    line-height:1.55 !important;
+    padding:2px 4px !important;
+  }}/* from final-phone-readability-entry-borders */
+@media (max-width:700px){.practice-message-active{font-size:15.5px !important;line-height:1.62 !important;padding:5px 6px !important;}body.light .vocab-item, body.light .comparison-item, body.light .other-guide-card, body.light .verb-rowbox, body.light .practice-card{border-color:rgba(20,24,35,.10) !important;}body.light .practice-reference-table tbody tr, body.light .similar-table tbody tr, body.light .cinema-table tbody tr, body.light .ending-table tbody tr, body.light .bank-table tbody tr, body.light .verb-cinema-table tbody tr, body.light .other-guide-table tbody tr, body.light .adj-reference-table tbody tr{border-bottom:1px solid rgba(20,24,35,.085) !important;}body.light .practice-reference-table tbody tr:last-child, body.light .similar-table tbody tr:last-child, body.light .cinema-table tbody tr:last-child, body.light .ending-table tbody tr:last-child, body.light .bank-table tbody tr:last-child, body.light .verb-cinema-table tbody tr:last-child, body.light .other-guide-table tbody tr:last-child, body.light .adj-reference-table tbody tr:last-child{border-bottom-color:transparent !important;}}/* from apple-typography-mobile-final */
+@media (max-width:700px){.vocab-item{
+    padding:13px 14px !important;
+    min-height:58px !important;
+  }.vocab-de{
+    font-size:15px !important;
+    line-height:1.32 !important;
+    font-weight:700 !important;
+    letter-spacing:-.012em !important;
+    color:var(--text) !important;
+  }.vocab-en{
+    margin-top:4px !important;
+    font-size:11.5px !important;
+    line-height:1.42 !important;
+    font-weight:400 !important;
+    color:var(--muted) !important;
+    opacity:.72 !important;
+    letter-spacing:0 !important;
+  }.similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .practice-reference-table td:first-child, .goethe-a1a2-host .cinema-table td:first-child, .data-table td:first-child{
+    font-size:14px !important;
+    line-height:1.38 !important;
+    font-weight:700 !important;
+    color:var(--text) !important;
+  }.similar-table td:nth-child(2), .cinema-table td:nth-child(2), .ending-table td:nth-child(2), .bank-table td:nth-child(2), .practice-reference-table td:nth-child(2), .goethe-a1a2-host .cinema-table td:nth-child(2), .data-table td:nth-child(2){
+    font-size:11.75px !important;
+    line-height:1.42 !important;
+    font-weight:400 !important;
+    color:var(--muted) !important;
+    opacity:.74 !important;
+  }.similar-table td:nth-child(3), .cinema-table td:nth-child(3), .ending-table td:nth-child(3), .bank-table td:nth-child(3), .practice-reference-table td:nth-child(3), .goethe-a1a2-host .cinema-table td:nth-child(3), .data-table td:nth-child(3){
+    font-size:13.5px !important;
+    line-height:1.56 !important;
+    font-weight:400 !important;
+    color:var(--text-soft) !important;
+  }.similar-table td:nth-child(3) .similar-example-translation, .cinema-table td:nth-child(3) .cinema-translation, .ending-table td:nth-child(3) .ending-translation, .bank-table td:nth-child(3) .bank-translation, .practice-reference-table td:nth-child(3) .practice-table-translation, .data-table td:nth-child(3) .translation, .data-table td:nth-child(3) .english, .data-table td:nth-child(3) .en{
+    display:block !important;
+    margin-top:5px !important;
+    font-size:11.25px !important;
+    line-height:1.48 !important;
+    font-weight:400 !important;
+    color:var(--muted) !important;
+    opacity:.72 !important;
+  }.practice-table-word{
+    font-size:14px !important;
+    line-height:1.34 !important;
+    font-weight:700 !important;
+    color:var(--text) !important;
+  }.practice-reference-table td:nth-child(2){
+    font-size:11.75px !important;
+    color:var(--muted) !important;
+    opacity:.74 !important;
+  }.practice-table-sentence{
+    font-size:14.5px !important;
+    line-height:1.62 !important;
+    font-weight:400 !important;
+    color:var(--text-soft) !important;
+  }.practice-table-translation{
+    font-size:11.25px !important;
+    line-height:1.48 !important;
+    font-weight:400 !important;
+    color:var(--muted) !important;
+    opacity:.72 !important;
+  }.verb-forms{
+    font-size:14px !important;
+    line-height:1.48 !important;
+    font-weight:700 !important;
+    color:var(--text) !important;
+  }.verb-forms .verb-sep{font-weight:400 !important;color:var(--dim) !important;}.verb-meaning{
+    font-size:11.75px !important;
+    line-height:1.45 !important;
+    color:var(--muted) !important;
+    opacity:.74 !important;
+  }.verb-example-de{
+    font-size:13.5px !important;
+    line-height:1.56 !important;
+    font-weight:400 !important;
+    color:var(--text-soft) !important;
+  }.verb-example-en{
+    font-size:11.25px !important;
+    line-height:1.48 !important;
+    font-weight:400 !important;
+    color:var(--muted) !important;
+    opacity:.72 !important;
+  }.other-guide-table td:first-child{font-size:14px !important;font-weight:700 !important;}.other-guide-table td:last-child{font-size:13.25px !important;font-weight:400 !important;color:var(--text-soft) !important;}.other-guide-card-title{font-size:13px !important;font-weight:700 !important;}.other-guide-card-sub{font-size:11.5px !important;color:var(--muted) !important;opacity:.72 !important;}.similar-no, .cinema-no, .ending-root, .cinema-opposite, .verb-opposite, .lesson-vocab-note, .section-note{
+    font-size:10.5px !important;
+    opacity:.62 !important;
+  }}/* from apple-was-unified-typography-final */
+@media(max-width:700px){.vocab-item{padding:13px 14px!important}.vocab-de{font-size:15px!important;font-weight:750!important}.vocab-en{font-size:11.5px!important;opacity:.78!important}.similar-table td, .cinema-table td, .ending-table td, .bank-table td, .verb-cinema-table td, .other-guide-table td, .practice-reference-table td, .data-table td, .adj-reference-table td{line-height:1.5}.similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .practice-reference-table td:first-child, .data-table td:first-child, .adj-reference-table tbody td:first-child, .adj-reference-table tbody th:first-child, .verb-forms, .verb-form, .other-guide-table td:first-child{font-weight:700!important}}/* from final-apple-vocab-typography */
+@media(max-width:700px){.similar-table td:nth-child(3), .cinema-table td:nth-child(3), .ending-table td:nth-child(3), .bank-table td:nth-child(3), .verb-cinema-table td:nth-child(3), .b1-table td:nth-child(3), .practice-reference-table td:nth-child(3), .komposita-words-table td:nth-child(3){
+    font-size:13px!important;
+    line-height:1.52!important;
+  }.similar-example-translation, .cinema-translation, .ending-translation, .bank-table .bank-translation, .verb-example-en, .komposita-example-en, .b1-translation, .practice-table-translation, .vocab-en{font-size:10.8px!important;line-height:1.42!important}.vocab-de{font-size:14px!important;font-weight:750!important}.komposita-words-table{display:block!important;width:100%!important;min-width:0!important}.komposita-words-table thead{display:none!important}.komposita-words-table tbody{display:block!important;width:100%!important}.komposita-words-table tr{
+    display:grid!important;width:100%!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px!important;
+    column-gap:8px!important;row-gap:0!important;
+    border-bottom:1px solid rgba(255,255,255,.085)!important;
+    padding:0!important;
+  }.komposita-words-table tr:last-child{border-bottom:0!important}.komposita-words-table td{
+    display:block!important;width:auto!important;min-width:0!important;
+    padding:10px 8px!important;border:0!important;white-space:normal!important;
+    overflow-wrap:anywhere!important;word-break:normal!important;
+  }.komposita-words-table td:nth-child(1){grid-column:1;grid-row:1;padding-right:2px!important;white-space:normal!important}.komposita-words-table td:nth-child(2){grid-column:2;grid-row:1;padding-left:2px!important;white-space:normal!important}.komposita-words-table td:nth-child(3){grid-column:1 / 4;grid-row:2;padding-top:0!important}.komposita-words-table td:nth-child(4){grid-column:3;grid-row:1 / span 2;padding:10px 5px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important}.komposita-speaker{width:32px!important;height:32px!important;min-width:32px!important}.komposita-build-table{display:block!important;width:100%!important;min-width:0!important}.komposita-build-table thead{display:none!important}.komposita-build-table tbody{display:block!important}.komposita-build-table tr{display:grid!important;grid-template-columns:1fr 1fr!important;border-bottom:1px solid rgba(255,255,255,.085)!important}.komposita-build-table tr:last-child{border-bottom:0!important}.komposita-build-table td{display:block!important;min-width:0!important;padding:9px 8px!important;border:0!important;overflow-wrap:anywhere!important}.komposita-build-table td:nth-child(1){grid-column:1;grid-row:1;font-weight:750!important}.komposita-build-table td:nth-child(2){grid-column:2;grid-row:1}.komposita-build-table td:nth-child(3){grid-column:1;grid-row:2;color:var(--muted)!important}.komposita-build-table td:nth-child(4){grid-column:2;grid-row:2;color:var(--text-soft)!important}.verb-cinema-table{display:block!important;width:100%!important;min-width:0!important}.verb-cinema-table thead{display:none!important}.verb-cinema-table tbody{display:block!important;width:100%!important}.verb-cinema-table tr{
+    display:grid!important;width:100%!important;
+    grid-template-columns:minmax(0,1fr) 38px!important;
+    column-gap:8px!important;row-gap:0!important;
+    border-bottom:1px solid rgba(255,255,255,.085)!important;
+  }.verb-cinema-table tr:last-child{border-bottom:0!important}.verb-cinema-table td{
+    display:block!important;width:auto!important;min-width:0!important;
+    padding:10px 8px!important;border:0!important;overflow-wrap:anywhere!important;
+  }.verb-cinema-table td:nth-child(1){grid-column:1;grid-row:1;padding-right:0!important;white-space:normal!important}.verb-cinema-table td:nth-child(2){grid-column:1;grid-row:2;padding-top:0!important}.verb-cinema-table td:nth-child(3){grid-column:1;grid-row:3;padding-top:0!important;font-size:13px!important;line-height:1.52!important}.verb-cinema-table td:nth-child(4){grid-column:2;grid-row:1 / span 3;padding:10px 2px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important}.verb-cinema-table .verb-forms{font-size:14px!important;line-height:1.45!important;gap:5px!important;white-space:normal!important}.verb-cinema-table .verb-form, .verb-cinema-table .verb-forms strong, .verb-cinema-table .verb-perfekt strong{white-space:normal!important}.verb-cinema-table .verb-meaning{font-size:10.8px!important;line-height:1.42!important}.verb-cinema-table .verb-example-en{font-size:10.8px!important}.verb-cinema-table .cinema-speaker{width:32px!important;height:32px!important;min-width:32px!important}}/* from final-german-entry-emphasis */
+@media(max-width:700px){.vocab-de, .similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .b1-table td:first-child, .practice-reference-table td:first-child, .goethe-a1a2-host .cinema-table td:first-child, .adj-reference-table tbody td:first-child, .other-guide-table td:first-child, .comparison-item strong{font-weight:750!important;}.komposita-words-table td:first-child{font-weight:400!important;}.komposita-words-table td:first-child .komposita-root{font-weight:800!important;}.verb-cinema-table td:first-child, .verb-cinema-table .verb-forms, .verb-cinema-table .verb-form, .verb-cinema-table .verb-perfekt{font-weight:400!important;}.verb-cinema-table .verb-forms strong, .verb-cinema-table .verb-form strong, .verb-cinema-table .verb-perfekt strong{font-weight:800!important;}}/* from universal-german-vocabulary-final-fix */
+@media (max-width:700px){.vocab-de, .similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .b1-table td:first-child, .practice-reference-table td:first-child, .data-table td:first-child, .goethe-a1a2-host .cinema-table td:first-child, .adj-reference-table tbody td:first-child, .other-guide-table td:first-child, .komposita-words-table td:first-child, .verb-cinema-table td:first-child{
+    word-break:keep-all !important;
+    overflow-wrap:normal !important;
+    hyphens:none !important;
+  }.vocab-de, .similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .b1-table td:first-child, .practice-reference-table td:first-child, .data-table td:first-child, .goethe-a1a2-host .cinema-table td:first-child, .adj-reference-table tbody td:first-child, .other-guide-table td:first-child, .komposita-words-table td:first-child, .verb-cinema-table td:first-child{
+    font-size:13.5px !important;
+    letter-spacing:-.018em !important;
+  }}/* from vokabular-requested-fixes */
+@media (max-width:700px){.similar-table-wrap, .cinema-table-wrap, .ending-table-wrap, .bank-table-wrap, .table-wrap, .verb-table-wrap{
+    overflow-x:auto !important;
+    overflow-y:visible !important;
+    -webkit-overflow-scrolling:touch;
+  }.similar-table, .cinema-table, .ending-table, .bank-table, .data-table, .b1-table, .practice-reference-table, .verb-cinema-table, .komposita-words-table{
+    width:max-content !important;
+    min-width:100% !important;
+    max-width:none !important;
+    table-layout:auto !important;
+  }.similar-table tr, .cinema-table tr, .ending-table tr, .bank-table tr, .data-table tr, .b1-table tr, .practice-reference-table tr, .verb-cinema-table tr, .komposita-words-table tr{
+    display:grid !important;
+    grid-template-columns:max-content max-content 36px !important;
+    column-gap:14px !important;
+    row-gap:0 !important;
+    width:max-content !important;
+    min-width:100% !important;
+  }.similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .data-table td:first-child, .b1-table td:first-child, .practice-reference-table td:first-child, .verb-cinema-table td:first-child, .komposita-words-table td:first-child{
+    grid-column:1 !important;
+    grid-row:1 !important;
+    width:max-content !important;
+    min-width:max-content !important;
+    max-width:none !important;
+    white-space:nowrap !important;
+    overflow:visible !important;
+    text-overflow:clip !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+    hyphens:none !important;
+  }.similar-table td:nth-child(2), .cinema-table td:nth-child(2), .ending-table td:nth-child(2), .bank-table td:nth-child(2), .data-table td:nth-child(2), .b1-table td:nth-child(2), .practice-reference-table td:nth-child(2), .verb-cinema-table td:nth-child(2), .komposita-words-table td:nth-child(2){
+    grid-column:2 !important;
+    grid-row:1 !important;
+    width:max-content !important;
+    min-width:max-content !important;
+    max-width:none !important;
+    white-space:nowrap !important;
+    overflow:visible !important;
+    text-overflow:clip !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+    hyphens:none !important;
+    padding-left:0 !important;
+  }.similar-table td:nth-child(3), .cinema-table td:nth-child(3), .ending-table td:nth-child(3), .bank-table td:nth-child(3), .data-table td:nth-child(3), .b1-table td:nth-child(3), .practice-reference-table td:nth-child(3), .verb-cinema-table td:nth-child(3), .komposita-words-table td:nth-child(3){
+    grid-column:1 / -1 !important;
+    grid-row:2 !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+    hyphens:none !important;
+    padding-top:3px !important;
+  }.similar-table td:nth-child(4), .cinema-table td:nth-child(4), .ending-table td:nth-child(4), .bank-table td:nth-child(4), .data-table td:nth-child(4), .b1-table td:nth-child(4), .practice-reference-table td:nth-child(4), .verb-cinema-table td:nth-child(4), .komposita-words-table td:nth-child(4){
+    grid-column:3 !important;
+    grid-row:1 / span 2 !important;
+    width:36px !important;
+    min-width:36px !important;
+    max-width:36px !important;
+    display:flex !important;
+    align-items:flex-start !important;
+    justify-content:flex-end !important;
+    padding:8px 0 0 !important;
+  }.similar-table td:nth-child(2), .cinema-table td:nth-child(2), .ending-table td:nth-child(2), .bank-table td:nth-child(2), .data-table td:nth-child(2), .b1-table td:nth-child(2), .practice-reference-table td:nth-child(2){
+    padding-left:0 !important;
+  }.verb-cinema-table .verb-forms, .verb-cinema-table .verb-form, .verb-cinema-table .verb-perfekt{
+    font-size:13px !important;
+    font-weight:400 !important;
+    white-space:nowrap !important;
+    overflow:visible !important;
+    text-overflow:clip !important;
+  }.verb-cinema-table .verb-forms strong, .verb-cinema-table .verb-form strong, .verb-cinema-table .verb-perfekt strong{font-weight:800 !important;}.komposita-words-table tbody td:first-child, .komposita-build-table tbody td:first-child{
+    font-size:13px !important;
+    font-weight:400 !important;
+    white-space:nowrap !important;
+  }}/* from final-clean-vocab-mobile-fix */
+@media (max-width:700px){.detail, .detail .table-wrap, .detail .ending-table-wrap, .detail .similar-table-wrap, .detail .cinema-table-wrap, .detail .bank-table-wrap, .detail .verb-table-wrap, .detail .komposita-table-wrap, .detail .practice-reference-table-wrap{
+    overflow-x:hidden !important;
+    max-width:100% !important;
+  }.detail .similar-table, .detail .cinema-table, .detail .ending-table, .detail .bank-table, .detail .data-table, .detail .b1-table, .detail .practice-reference-table, .detail .komposita-words-table, .detail .verb-cinema-table{
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    table-layout:auto !important;
+  }.detail .similar-table thead, .detail .cinema-table thead, .detail .ending-table thead, .detail .bank-table thead, .detail .data-table thead, .detail .b1-table thead, .detail .practice-reference-table thead, .detail .komposita-words-table thead, .detail .verb-cinema-table thead{display:none !important;}.detail .similar-table tbody, .detail .cinema-table tbody, .detail .ending-table tbody, .detail .bank-table tbody, .detail .data-table tbody, .detail .b1-table tbody, .detail .practice-reference-table tbody, .detail .komposita-words-table tbody, .detail .verb-cinema-table tbody{display:block !important; width:100% !important;}.detail .similar-table tr, .detail .cinema-table tr, .detail .ending-table tr, .detail .bank-table tr, .detail .data-table tr, .detail .b1-table tr, .detail .practice-reference-table tr, .detail .komposita-words-table tr, .detail .verb-cinema-table tr{
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    margin:0 !important;
+    padding:0 !important;
+    border-bottom:1px solid rgba(255,255,255,.08) !important;
+  }.detail .similar-table tr:last-child, .detail .cinema-table tr:last-child, .detail .ending-table tr:last-child, .detail .bank-table tr:last-child, .detail .data-table tr:last-child, .detail .b1-table tr:last-child, .detail .practice-reference-table tr:last-child, .detail .komposita-words-table tr:last-child, .detail .verb-cinema-table tr:last-child{border-bottom:0 !important;}.detail .similar-table td:first-child, .detail .cinema-table td:first-child, .detail .ending-table td:first-child, .detail .bank-table td:first-child, .detail .data-table td:first-child, .detail .b1-table td:first-child, .detail .practice-reference-table td:first-child, .detail .komposita-words-table td:first-child, .detail .verb-cinema-table td:first-child, .detail .similar-table td:nth-child(2), .detail .cinema-table td:nth-child(2), .detail .ending-table td:nth-child(2), .detail .bank-table td:nth-child(2), .detail .data-table td:nth-child(2), .detail .b1-table td:nth-child(2), .detail .practice-reference-table td:nth-child(2), .detail .komposita-words-table td:nth-child(2), .detail .verb-cinema-table td:nth-child(2){
+    display:inline-block !important;
+    vertical-align:top !important;
+    width:auto !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    white-space:nowrap !important;
+    word-break:keep-all !important;
+    overflow-wrap:normal !important;
+    hyphens:none !important;
+    padding:10px 0 0 !important;
+    border:0 !important;
+  }.detail .similar-table td:first-child, .detail .cinema-table td:first-child, .detail .ending-table td:first-child, .detail .bank-table td:first-child, .detail .data-table td:first-child, .detail .b1-table td:first-child, .detail .practice-reference-table td:first-child, .detail .komposita-words-table td:first-child, .detail .verb-cinema-table td:first-child{
+    margin-right:14px !important;
+  }.detail .similar-table td:nth-child(2), .detail .cinema-table td:nth-child(2), .detail .ending-table td:nth-child(2), .detail .bank-table td:nth-child(2), .detail .data-table td:nth-child(2), .detail .b1-table td:nth-child(2), .detail .practice-reference-table td:nth-child(2), .detail .komposita-words-table td:nth-child(2), .detail .verb-cinema-table td:nth-child(2){
+    color:var(--muted) !important;
+  }.detail .similar-table td:nth-child(3), .detail .cinema-table td:nth-child(3), .detail .ending-table td:nth-child(3), .detail .bank-table td:nth-child(3), .detail .data-table td:nth-child(3), .detail .b1-table td:nth-child(3), .detail .practice-reference-table td:nth-child(3), .detail .komposita-words-table td:nth-child(3), .detail .verb-cinema-table td:nth-child(3){
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    padding:5px 0 11px !important;
+    border:0 !important;
+    white-space:normal !important;
+    word-break:normal !important;
+    overflow-wrap:normal !important;
+    hyphens:none !important;
+  }.detail .similar-table td:nth-child(4), .detail .cinema-table td:nth-child(4), .detail .ending-table td:nth-child(4), .detail .bank-table td:nth-child(4), .detail .data-table td:nth-child(4), .detail .b1-table td:nth-child(4), .detail .practice-reference-table td:nth-child(4), .detail .komposita-words-table td:nth-child(4), .detail .verb-cinema-table td:nth-child(4){display:none !important;}.detail .ending-table td:first-child, .detail .ending-table td:first-child *, .detail .komposita-words-table td:first-child, .detail .komposita-words-table td:first-child *{
+    font-weight:400 !important;
+    font-size:13px !important;
+  }.detail .ending-table td:first-child strong, .detail .komposita-words-table td:first-child .komposita-root{font-weight:800 !important;}.detail .verb-cinema-table td:first-child, .detail .verb-cinema-table .verb-forms, .detail .verb-cinema-table .verb-form, .detail .verb-cinema-table .verb-perfekt{font-weight:400 !important;font-size:13px !important;}.detail .verb-cinema-table .verb-forms strong, .detail .verb-cinema-table .verb-form strong, .detail .verb-cinema-table .verb-perfekt strong{font-weight:800 !important;}.mobile-speak-word{cursor:pointer !important;}.mobile-speak-word:active{opacity:.72;}.practice-card{touch-action:manipulation;}}/* from phone-content-comfort-fix */
+/* Final phone breathing room: keep the content surface comfortably away from the screen edges. */
+
+/* from phone-content-comfort-fix */
+@media (max-width:700px){.detail .similar-table, .detail .cinema-table, .detail .ending-table, .detail .bank-table, .detail .data-table, .detail .b1-table, .detail .practice-reference-table, .detail .komposita-words-table, .detail .verb-cinema-table{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }.detail .similar-table tbody, .detail .cinema-table tbody, .detail .ending-table tbody, .detail .bank-table tbody, .detail .data-table tbody, .detail .b1-table tbody, .detail .practice-reference-table tbody, .detail .komposita-words-table tbody, .detail .verb-cinema-table tbody{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+  }.detail .similar-table tr, .detail .cinema-table tr, .detail .ending-table tr, .detail .bank-table tr, .detail .data-table tr, .detail .b1-table tr, .detail .practice-reference-table tr, .detail .komposita-words-table tr, .detail .verb-cinema-table tr{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:baseline!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow:visible!important;
+    padding:0!important;
+    margin:0!important;
+  }.detail .similar-table td:first-child, .detail .cinema-table td:first-child, .detail .ending-table td:first-child, .detail .bank-table td:first-child, .detail .data-table td:first-child, .detail .b1-table td:first-child, .detail .practice-reference-table td:first-child, .detail .komposita-words-table td:first-child, .detail .verb-cinema-table td:first-child, .detail .similar-table td:nth-child(2), .detail .cinema-table td:nth-child(2), .detail .ending-table td:nth-child(2), .detail .bank-table td:nth-child(2), .detail .data-table td:nth-child(2), .detail .b1-table td:nth-child(2), .detail .practice-reference-table td:nth-child(2), .detail .komposita-words-table td:nth-child(2), .detail .verb-cinema-table td:nth-child(2){
+    display:block!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    padding:12px 0 0!important;
+    margin:0!important;
+    border:0!important;
+    vertical-align:baseline!important;
+    white-space:nowrap!important;
+    word-break:keep-all!important;
+    overflow-wrap:normal!important;
+    hyphens:none!important;
+  }.detail .similar-table td:first-child, .detail .cinema-table td:first-child, .detail .ending-table td:first-child, .detail .bank-table td:first-child, .detail .data-table td:first-child, .detail .b1-table td:first-child, .detail .practice-reference-table td:first-child, .detail .komposita-words-table td:first-child, .detail .verb-cinema-table td:first-child{
+    margin-right:18px!important;
+  }.detail .similar-table td:nth-child(2), .detail .cinema-table td:nth-child(2), .detail .ending-table td:nth-child(2), .detail .bank-table td:nth-child(2), .detail .data-table td:nth-child(2), .detail .b1-table td:nth-child(2), .detail .practice-reference-table td:nth-child(2), .detail .komposita-words-table td:nth-child(2), .detail .verb-cinema-table td:nth-child(2){
+    margin-right:0!important;
+  }.detail .similar-table td:nth-child(3), .detail .cinema-table td:nth-child(3), .detail .ending-table td:nth-child(3), .detail .bank-table td:nth-child(3), .detail .data-table td:nth-child(3), .detail .b1-table td:nth-child(3), .detail .practice-reference-table td:nth-child(3), .detail .komposita-words-table td:nth-child(3), .detail .verb-cinema-table td:nth-child(3){
+    display:block!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    padding:6px 0 13px!important;
+    margin:0!important;
+    border:0!important;
+    white-space:normal!important;
+    word-break:normal!important;
+    overflow-wrap:normal!important;
+    hyphens:none!important;
+  }.detail, .detail .table-wrap, .detail .ending-table-wrap, .detail .similar-table-wrap, .detail .cinema-table-wrap, .detail .bank-table-wrap, .detail .verb-table-wrap, .detail .komposita-table-wrap, .detail .practice-reference-table-wrap{
+    width:100%!important;
+    max-width:100%!important;
+    overflow-x:hidden!important;
+    overflow-y:visible!important;
+  }}/* from phone-content-comfort-fix */
+@media (max-width:390px){.detail .similar-table td:first-child, .detail .cinema-table td:first-child, .detail .ending-table td:first-child, .detail .bank-table td:first-child, .detail .data-table td:first-child, .detail .b1-table td:first-child, .detail .practice-reference-table td:first-child, .detail .komposita-words-table td:first-child, .detail .verb-cinema-table td:first-child{margin-right:14px!important;}}/* from phone-content-comfort-fix */
+@media (max-width:700px){.detail{
+    width:calc(100% - 20px)!important;
+    max-width:calc(100% - 20px)!important;
+    margin-left:10px!important;
+    margin-right:10px!important;
+  }}/* from phone-table-inner-inset-fix */
+@media (max-width:700px){.detail .similar-table tr, .detail .cinema-table tr, .detail .ending-table tr, .detail .bank-table tr, .detail .data-table tr, .detail .b1-table tr, .detail .practice-reference-table tr, .detail .komposita-words-table tr, .detail .verb-cinema-table tr{
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }}/* from phone-table-inner-inset-fix */
+@media (max-width:390px){.detail .similar-table tr, .detail .cinema-table tr, .detail .ending-table tr, .detail .bank-table tr, .detail .data-table tr, .detail .b1-table tr, .detail .practice-reference-table tr, .detail .komposita-words-table tr, .detail .verb-cinema-table tr{
+    padding-left:12px!important;
+    padding-right:12px!important;
+  }}/* from learning-usability */
+@media(max-width:700px){.container{width:min(560px,calc(100% - 24px))!important;margin-left:auto!important;margin-right:auto!important}.top-area .container{display:flex!important;align-items:center!important;gap:8px!important}.search-trigger{position:static!important;transform:none!important;flex:0 0 40px!important}.detail{width:100%!important;max-width:100%!important;margin:0!important;overflow:visible!important;padding:18px!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table:not(.question-structure-table)){display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table:not(.question-structure-table)) tbody{display:block!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table:not(.question-structure-table)) thead{display:none!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table:not(.question-structure-table)) tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;gap:0 10px!important;width:100%!important;max-width:100%!important;padding:14px!important;overflow:visible!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table:not(.question-structure-table)) td{grid-column:1!important;display:block!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important;min-width:0!important;width:100%!important;max-width:100%!important;padding:0!important;margin:0!important;border:0!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table:not(.question-structure-table)) td:first-child{grid-row:1!important;align-self:start!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table:not(.question-structure-table)) td:nth-child(2){grid-row:2!important;padding-top:4px!important;align-self:start!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table:not(.question-structure-table)) td:nth-child(3){grid-column:1/-1!important;grid-row:3!important;padding-top:12px!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table:not(.question-structure-table)) td:nth-child(4){display:block!important;grid-column:2!important;grid-row:1/3!important;width:44px!important}.detail td button:not(.vocabulary-word-button){width:36px!important;min-width:36px!important;height:36px!important;border-radius:50%!important;padding:0!important;margin-left:8px!important;font-size:14px!important;display:inline-flex!important;align-items:center;justify-content:center}.detail table td:nth-child(3){font-size:14px!important;line-height:1.65!important}.detail :is(.practice-table-sentence,.b1-sentence,.komposita-example-de,.question-example-de){font-size:14px!important;line-height:1.65!important}.detail :is(.practice-table-translation,.b1-translation,.komposita-example-en,.similar-example-translation,.cinema-translation,.ending-translation,.question-example-en){font-size:12px!important;line-height:1.6!important;margin-top:6px!important}.practice-message{font-size:13px!important;line-height:1.6!important;white-space:pre-line!important;overflow-wrap:anywhere!important}.detail :is(.table-wrap,.ending-table-wrap,.similar-table-wrap,.cinema-table-wrap,.bank-table-wrap,.verb-table-wrap,.komposita-table-wrap,.practice-reference-table-wrap,.adj-reference-wrap,.question-structure-wrap){overflow-x:auto!important;max-width:100%!important;width:100%!important}.detail table:is(.similar-table,.cinema-table,.ending-table,.bank-table,.data-table,.b1-table,.practice-reference-table,.komposita-words-table,.verb-cinema-table,.question-reference-table) td *{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}.detail :is(.vocabulary-word-button,.verb-forms,.verb-form,.verb-perfekt,.ending-root,.komposita-root,.question-word-de,.question-word-en){white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}.detail h2{overflow-wrap:anywhere!important}.practice-footer{align-items:flex-start;flex-wrap:wrap}.practice-stage{gap:10px}.practice-card{padding:12px 10px!important;min-height:60px!important}.practice-card span{overflow-wrap:anywhere;white-space:normal!important}}
+
+@media(max-width:700px){.detail .verb-cinema-table .verb-forms > span{
+    flex:0 0 auto;
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+  }.detail .verb-cinema-table .verb-form, .detail .verb-cinema-table .verb-perfekt, .detail .verb-cinema-table .verb-form strong, .detail .verb-cinema-table .verb-perfekt strong{
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+  }.detail .komposita-build-table td{
+    width:auto!important;
+    max-width:none!important;
+    white-space:normal!important;
+    overflow-wrap:break-word!important;
+  }}/* Search sheet on phones: keep it to the field and the results, drop the
+   keyboard hints (there is no keyboard), and tuck the capsule closer to the
+   edges. The ID prefix outranks the theme layer's class rules. */
+@media(max-width:700px){#vocabularySearchOverlay .vocab-search-footer{display:none}#vocabularySearchOverlay .vocab-search-input-wrap{margin:10px 10px 2px;min-height:44px;padding:0 4px 0 13px}#vocabularySearchOverlay .vocab-search-status{padding:2px 20px 6px}#vocabularySearchOverlay .vocab-search-results{padding:0 6px 6px}#vocabularySearchOverlay .vocab-search-panel{border-radius:22px}}/* Phones and tablets in portrait or landscape (everything the stacked shell
+   covers, up to 900px): the vocabulary fills the screen.
+   The content panel grows into the space between the pills and the footer
+   instead of stopping half way down and leaving a dark band, and its content is
+   centred inside that space while there is room to spare. On a long topic the
+   panel simply grows with its content and the page scrolls as before. */
+@media (max-width: 900px){html, body{ min-height: 100%; }body{
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }.main{
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 10px 0 12px !important;
+  }.main > .topic-shell{
+    display: flex !important;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 8px;
+    width: 100%;
+  }.main > .topic-shell > .mobile-topic-pill{ flex: 0 0 auto; }.main > .topic-shell > .detail{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 auto;
+  }.topic-shell.mobile-topics-collapsed .topic-list{ display: none !important; }.topic-shell.mobile-topics-collapsed .mobile-topic-pill{
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(17, 19, 26, .72);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: none;
+  }body.light .topic-shell.mobile-topics-collapsed .mobile-topic-pill{
+    background: rgba(255, 255, 255, .94);
+  }.main > .topic-shell .topic-list .mobile-topic-close{
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
+    display: flex !important;
+    width: 100% !important;
+    height: 31px !important;
+    margin: 0 !important;
+    padding: 4px 4px 0 0 !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    background: inherit !important;
+    pointer-events: none !important;
+  }.main > .topic-shell .topic-list .mobile-topic-close button{
+    position: sticky !important;
+    top: 4px !important;
+    right: 4px !important;
+    margin: 0 0 0 auto !important;
+    width: 23px !important;
+    height: 23px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, .06) !important;
+    color: var(--text) !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    pointer-events: auto !important;
+  }.topic-shell:not(.mobile-topics-collapsed) .topic-list{
+    position: fixed !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 62svh !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+    padding: 8px 8px 10px !important;
+    border-radius: 18px !important;
+    border: 1px solid var(--line) !important;
+    background: rgba(11, 13, 18, .98) !important;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, .6) !important;
+    z-index: 150 !important;
+  }body.light .topic-shell:not(.mobile-topics-collapsed) .topic-list{
+    background: rgba(255, 255, 255, .99) !important;
+  }.main > .topic-shell:not(.mobile-topics-collapsed)::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    background: rgba(0, 0, 0, .45);
+  }body.light .main > .topic-shell:not(.mobile-topics-collapsed)::before{
+    background: rgba(15, 20, 30, .22);
+  }}

@@ -1,0 +1,263 @@
+.data-table td:first-child, .ending-table td:first-child, .similar-table td:first-child, .cinema-table td:first-child, .bank-table td:first-child, .verb-cinema-table td:first-child, .adj-reference-table tbody td:first-child, .vocab-de, .comparison-item strong, .other-guide-table td:first-child{
+  font-weight: 400 !important;
+  color: var(--text) !important;
+  opacity: 1 !important;
+}.ending-table td:first-child strong, .similar-table td:first-child strong, .cinema-table td:first-child strong, .bank-table td:first-child strong, .verb-cinema-table td:first-child strong, .verb-form strong, .verb-forms strong, .verb-perfekt strong, .vocab-de strong, .comparison-item strong, .adj-reference-table tbody td:first-child strong, .other-guide-table td:first-child strong{
+  font-weight: 400 !important;
+  color: inherit !important;
+  opacity: 1 !important;
+}.ending-root, .ending-en, .ending-translation, .cinema-opposite, .cinema-translation, .similar-example-translation, .bank-table .bank-translation, .verb-opposite, .verb-example-en{
+  font-weight: 400 !important;
+}.ending-table td:first-child strong, .ending-table td:first-child strong::selection{
+  font-weight:800 !important;
+  color:var(--text) !important;
+}.verb-form strong, .verb-forms strong, .verb-perfekt strong{
+  font-weight:800 !important;
+  color:var(--text) !important;
+}body.light .ending-table td:first-child strong, body.light .verb-form strong, body.light .verb-forms strong, body.light .verb-perfekt strong{
+  color:#171b24 !important;
+}.verb-form strong, .verb-forms strong, .verb-perfekt strong, .ending-table td:first-child strong{
+  font-weight: 800 !important;
+  color: var(--text) !important;
+  opacity: 1 !important;
+}body.light .verb-form strong, body.light .verb-forms strong, body.light .verb-perfekt strong, body.light .ending-table td:first-child strong{
+  color: #171b24 !important;
+}.term-link, .term-link:hover, .term-link:focus, .term-link:focus-visible, .speakable, .b1-word, .practice-table-word{
+  border-bottom:0!important;
+  text-decoration:none!important;
+}.verb-forms, .verb-form, .verb-perfekt{font-weight:400 !important;}.verb-forms strong, .verb-form strong, .verb-perfekt strong{font-weight:800 !important;color:inherit !important;opacity:1 !important;}.ending-table td:first-child{font-weight:400 !important;}.ending-table td:first-child strong{font-weight:800 !important;color:inherit !important;opacity:1 !important;}.verb-forms, .verb-form, .verb-perfekt{font-weight:400 !important;}.verb-forms strong, .verb-form strong, .verb-perfekt strong{font-weight:800 !important;}.verb-forms .verb-form > strong:first-child, .verb-forms .verb-perfekt > strong:not(:first-child), .verb-cinema-table .verb-forms .verb-form > strong:first-child, .verb-cinema-table .verb-forms .verb-perfekt > strong:not(:first-child){
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}.verb-forms .verb-form > strong:last-child, .verb-forms .verb-perfekt > strong:last-child{
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}.b1-word, .b1-word:hover, .practice-table-word, .practice-table-word:hover{text-decoration:none!important;border-bottom:0!important;}.b1-word, .b1-word:hover, .practice-table-word, .practice-table-word:hover{text-decoration:none!important;border-bottom:0!important;}.b1-word, .b1-word:hover, .practice-table-word, .practice-table-word:hover, .speakable, .speakable:hover, .practice-card{text-decoration:none!important;border-bottom:0!important}.practice-card{transition:transform .12s ease,background .12s ease,border-color .12s ease,opacity .12s ease!important}:root{
+  --entry-de:#17181c;
+  --entry-body:#333946;
+  --entry-meaning:#667184;
+  --entry-en:#7b8492;
+  --entry-meta:#9098a5;
+  --entry-line:rgba(20,24,35,.10);
+  --entry-dark-line:rgba(255,255,255,.09);
+}body:not(.light){
+  --entry-de:rgba(248,248,251,.96);
+  --entry-body:rgba(248,248,251,.84);
+  --entry-meaning:rgba(248,248,251,.60);
+  --entry-en:rgba(248,248,251,.44);
+  --entry-meta:rgba(248,248,251,.42);
+}.vocab-de, .similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .verb-cinema-table td:first-child, .komposita-words-table td:first-child, .b1-table td:first-child, .practice-reference-table td:first-child{
+  color:var(--entry-de)!important;
+  font-weight:750!important;
+  letter-spacing:-.018em!important;
+}.similar-table td:nth-child(2), .cinema-table td:nth-child(2), .ending-table td:nth-child(2), .bank-table td:nth-child(2), .verb-cinema-table td:nth-child(2), .komposita-words-table td:nth-child(2), .b1-table td:nth-child(2), .practice-reference-table td:nth-child(2), .vocab-en{
+  color:var(--entry-meaning)!important;
+  font-weight:400!important;
+}.similar-table td:nth-child(3), .cinema-table td:nth-child(3), .ending-table td:nth-child(3), .bank-table td:nth-child(3), .verb-cinema-table td:nth-child(3), .komposita-words-table td:nth-child(3), .b1-table td:nth-child(3), .practice-reference-table td:nth-child(3), .verb-example-de, .komposita-example-de{
+  color:var(--entry-body)!important;
+  font-weight:400!important;
+}.similar-example-translation, .cinema-translation, .ending-translation, .bank-table .bank-translation, .verb-example-en, .komposita-example-en, .b1-translation, .practice-table-translation, .question-card-translation{
+  color:var(--entry-en)!important;
+  font-weight:400!important;
+}.similar-table, .cinema-table, .ending-table, .bank-table, .komposita-table, .practice-reference-table, .b1-table, .other-guide-table, .adj-reference-table{
+  width:100%!important;
+  max-width:100%!important;
+  border-collapse:collapse!important;
+  table-layout:fixed!important;
+}.similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .ending-table th, .ending-table td, .bank-table th, .bank-table td, .komposita-table th, .komposita-table td, .practice-reference-table th, .practice-reference-table td, .b1-table th, .b1-table td, .other-guide-table th, .other-guide-table td, .adj-reference-table th, .adj-reference-table td{
+  border-bottom:1px solid var(--entry-line);
+  vertical-align:top!important;
+  text-align:left!important;
+}.similar-table tr:last-child td, .cinema-table tr:last-child td, .ending-table tr:last-child td, .bank-table tr:last-child td, .komposita-table tr:last-child td, .practice-reference-table tr:last-child td, .b1-table tr:last-child td, .other-guide-table tr:last-child td, .adj-reference-table tr:last-child td{border-bottom:0!important;}.similar-table th:nth-child(1), .similar-table td:nth-child(1), .cinema-table th:nth-child(1), .cinema-table td:nth-child(1), .ending-table th:nth-child(1), .ending-table td:nth-child(1), .bank-table th:nth-child(1), .bank-table td:nth-child(1), .verb-cinema-table th:nth-child(1), .verb-cinema-table td:nth-child(1), .b1-table th:nth-child(1), .b1-table td:nth-child(1), .practice-reference-table th:nth-child(1), .practice-reference-table td:nth-child(1){width:31%!important;}.similar-table th:nth-child(2), .similar-table td:nth-child(2), .cinema-table th:nth-child(2), .cinema-table td:nth-child(2), .ending-table th:nth-child(2), .ending-table td:nth-child(2), .bank-table th:nth-child(2), .bank-table td:nth-child(2), .verb-cinema-table th:nth-child(2), .verb-cinema-table td:nth-child(2), .b1-table th:nth-child(2), .b1-table td:nth-child(2), .practice-reference-table th:nth-child(2), .practice-reference-table td:nth-child(2){width:17%!important;}.similar-table th:nth-child(3), .similar-table td:nth-child(3), .cinema-table th:nth-child(3), .cinema-table td:nth-child(3), .ending-table th:nth-child(3), .ending-table td:nth-child(3), .bank-table th:nth-child(3), .bank-table td:nth-child(3), .verb-cinema-table th:nth-child(3), .verb-cinema-table td:nth-child(3), .b1-table th:nth-child(3), .b1-table td:nth-child(3), .practice-reference-table th:nth-child(3), .practice-reference-table td:nth-child(3){width:auto!important;}.similar-table th:nth-child(4), .similar-table td:nth-child(4), .cinema-table th:nth-child(4), .cinema-table td:nth-child(4), .ending-table th:nth-child(4), .ending-table td:nth-child(4), .bank-table th:nth-child(4), .bank-table td:nth-child(4), .verb-cinema-table th:nth-child(4), .verb-cinema-table td:nth-child(4), .b1-table th:nth-child(4), .b1-table td:nth-child(4), .practice-reference-table th:nth-child(4), .practice-reference-table td:nth-child(4){width:48px!important;}.similar-table td:last-child, .cinema-table td:last-child, .ending-table td:last-child, .bank-table td:last-child, .verb-cinema-table td:last-child, .b1-table td:last-child, .practice-reference-table td:last-child{
+  width:48px!important;
+  text-align:center!important;
+  vertical-align:top!important;
+  padding:10px 7px!important;
+  overflow:visible!important;
+}.similar-speaker, .cinema-speaker, .ending-speaker, .b1-audio, .verb-cinema-table button:not(.vocabulary-word-button){
+  position:static!important;
+  float:none!important;
+  margin:0 auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+}.vocab-de{font-size:15px;line-height:1.42;}.vocab-en{font-size:11.5px;line-height:1.45;}.verb-forms, .verb-form, .verb-form strong, .verb-perfekt strong{
+  color:var(--entry-de)!important;
+  font-weight:750!important;
+}.verb-meaning{color:var(--entry-meaning)!important;font-weight:400!important;}.verb-example-de{color:var(--entry-body)!important;font-weight:400!important;}.verb-example-en{color:var(--entry-en)!important;font-weight:400!important;}.b1-word, .b1-word:hover, .practice-table-word, .practice-table-word:hover, .speakable, .speakable:hover{text-decoration:none!important;border-bottom:0!important}.b1-translation{display:block;margin-top:4px;color:var(--muted);font-size:11.5px;line-height:1.45}.b1-muted{color:var(--dim);font-size:11.5px}.b1-content .b1-table th:nth-child(1){width:28%}.b1-content .b1-table th:nth-child(2){width:24%}.b1-content .b1-table th:nth-child(3){width:43%}.b1-content .b1-table th:nth-child(4){width:5%}body.light .b1-translation{color:#5d6777}:root{
+  --was-term:#f5f5f7;
+  --was-body:rgba(245,245,247,.88);
+  --was-meaning:rgba(245,245,247,.60);
+  --was-translation:rgba(245,245,247,.48);
+  --was-meta:rgba(245,245,247,.40);
+  --was-row-line:rgba(255,255,255,.085);
+  --was-row-fill:rgba(255,255,255,.028);
+}body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
+  letter-spacing:-.012em;
+}.vocab-item, .comparison-item, .other-guide-card, .verb-rowbox{
+  border-radius:14px;
+  box-shadow:none;
+}.vocab-item{
+  padding:15px 16px;
+  background:var(--was-row-fill);
+}.vocab-de{
+  color:var(--was-term);
+  font-size:14px;
+  line-height:1.35;
+  font-weight:750;
+  letter-spacing:-.012em;
+}.vocab-en{
+  color:var(--was-meaning);
+  font-size:11.5px;
+  line-height:1.45;
+  font-weight:400;
+  opacity:1;
+}.similar-table, .cinema-table, .ending-table, .bank-table, .verb-cinema-table, .other-guide-table, .practice-reference-table, .data-table, .adj-reference-table{
+  font-family:inherit;
+}.similar-table th, .cinema-table th, .ending-table th, .bank-table th, .verb-cinema-table th, .other-guide-table th, .practice-reference-table th, .data-table th, .adj-reference-table thead th{
+  font-weight:650;
+  font-size:10.5px;
+  letter-spacing:.065em;
+  color:var(--was-meaning);
+}.similar-table td, .cinema-table td, .ending-table td, .bank-table td, .verb-cinema-table td, .other-guide-table td, .practice-reference-table td, .data-table td, .adj-reference-table td{
+  font-size:13px;
+  line-height:1.52;
+  color:var(--was-body);
+}.similar-table tbody tr, .cinema-table tbody tr, .ending-table tbody tr, .bank-table tbody tr, .verb-cinema-table tbody tr, .other-guide-table tbody tr, .practice-reference-table tbody tr, .data-table tbody tr, .adj-reference-table tbody tr{
+  border-bottom:1px solid var(--was-row-line);
+}.similar-table tbody tr:last-child, .cinema-table tbody tr:last-child, .ending-table tbody tr:last-child, .bank-table tbody tr:last-child, .verb-cinema-table tbody tr:last-child, .other-guide-table tbody tr:last-child, .practice-reference-table tbody tr:last-child, .data-table tbody tr:last-child, .adj-reference-table tbody tr:last-child{border-bottom:0}.similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .practice-reference-table td:first-child, .data-table td:first-child, .adj-reference-table tbody td:first-child, .adj-reference-table tbody th:first-child, .verb-forms, .verb-form, .verb-form strong, .verb-perfekt strong, .other-guide-table td:first-child, .comparison-item strong{
+  color:var(--was-term);
+  font-weight:700;
+}.similar-table td:nth-child(2), .cinema-table td:nth-child(2), .ending-table td:nth-child(2), .bank-table td:nth-child(2), .practice-reference-table td:nth-child(2), .data-table td:nth-child(2), .verb-meaning, .comparison-item span, .other-guide-card-sub{
+  color:var(--was-meaning);
+  font-weight:400;
+}.similar-table td:nth-child(3), .cinema-table td:nth-child(3), .ending-table td:nth-child(3), .bank-table td:nth-child(3), .practice-reference-table td:nth-child(3), .data-table td:nth-child(3), .verb-example-de, .other-guide-table td:last-child{
+  color:var(--was-body);
+  font-weight:400;
+}.similar-example-translation, .cinema-translation, .ending-translation, .bank-table .bank-translation, .practice-table-translation, .practice-table-sentence + *, .verb-example-en, .data-table td .translation, .data-table td .english, .data-table td .en, .comparison-item span, .question-card-translation{
+  color:var(--was-translation);
+  font-size:11.5px;
+  line-height:1.46;
+  font-weight:400;
+}.similar-no, .cinema-no, .ending-root, .cinema-opposite, .verb-opposite, .other-guide-footnote, .adj-reference-foot{
+  color:var(--was-meta);
+  font-size:10.5px;
+  line-height:1.4;
+  font-weight:400;
+}.verb-rowbox{
+  background:var(--was-row-fill);
+  border:1px solid var(--was-row-line);
+}.verb-forms{font-weight:700;letter-spacing:-.012em}.verb-forms .verb-sep{color:var(--was-meta);font-weight:400}.verb-example-de{font-size:13px;line-height:1.52}.verb-example-en{font-size:11.5px;line-height:1.46;color:var(--was-translation)}.other-guide-card-title{
+  font-size:13px;
+  font-weight:750;
+  letter-spacing:-.01em;
+}.other-guide-card-sub{font-size:11.5px;line-height:1.45}.section-title, .verb-pattern-title, .ending-title, .similar-topic-title, .important-title{
+  font-weight:700;
+  letter-spacing:-.028em;
+}.section-note, .verb-pattern-note, .ending-note, .similar-topic-note, .verb-patterns-intro{
+  color:var(--was-meaning);
+  font-weight:400;
+}body.light{
+  --was-term:#171b24;
+  --was-body:#343b49;
+  --was-meaning:#5e6878;
+  --was-translation:#70798a;
+  --was-meta:#8a92a0;
+  --was-row-line:rgba(20,24,35,.095);
+  --was-row-fill:rgba(20,24,35,.018);
+}body.light .vocab-item, body.light .comparison-item, body.light .other-guide-card, body.light .verb-rowbox{
+  background:var(--was-row-fill)!important;
+  border-color:var(--was-row-line)!important;
+  box-shadow:none!important;
+}body.light .similar-table tbody tr, body.light .cinema-table tbody tr, body.light .ending-table tbody tr, body.light .bank-table tbody tr, body.light .verb-cinema-table tbody tr, body.light .other-guide-table tbody tr, body.light .practice-reference-table tbody tr, body.light .data-table tbody tr, body.light .adj-reference-table tbody tr{
+  border-bottom-color:var(--was-row-line)!important;
+}body.light .similar-table td:first-child, body.light .cinema-table td:first-child, body.light .ending-table td:first-child, body.light .bank-table td:first-child, body.light .practice-reference-table td:first-child, body.light .data-table td:first-child, body.light .adj-reference-table tbody td:first-child, body.light .adj-reference-table tbody th:first-child, body.light .verb-forms, body.light .verb-form, body.light .verb-form strong, body.light .verb-perfekt strong, body.light .other-guide-table td:first-child, body.light .comparison-item strong, body.light .vocab-de{
+  color:var(--was-term)!important;
+}body.light .similar-table td:nth-child(2), body.light .cinema-table td:nth-child(2), body.light .ending-table td:nth-child(2), body.light .bank-table td:nth-child(2), body.light .practice-reference-table td:nth-child(2), body.light .data-table td:nth-child(2), body.light .verb-meaning, body.light .comparison-item span, body.light .other-guide-card-sub, body.light .vocab-en{
+  color:var(--was-meaning)!important;
+}body.light .similar-table td:nth-child(3), body.light .cinema-table td:nth-child(3), body.light .ending-table td:nth-child(3), body.light .bank-table td:nth-child(3), body.light .practice-reference-table td:nth-child(3), body.light .data-table td:nth-child(3), body.light .verb-example-de, body.light .other-guide-table td:last-child{
+  color:var(--was-body)!important;
+}body.light .similar-example-translation, body.light .cinema-translation, body.light .ending-translation, body.light .bank-table .bank-translation, body.light .practice-table-translation, body.light .verb-example-en, body.light .question-card-translation{
+  color:var(--was-translation)!important;
+}.vocab-de, .similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .verb-cinema-table td:first-child, .komposita-words-table td:first-child, .b1-table td:first-child{
+  font-weight:750;
+  letter-spacing:-.018em;
+  color:var(--text);
+}.vocab-en, .similar-table td:nth-child(2), .cinema-table td:nth-child(2), .ending-table td:nth-child(2), .bank-table td:nth-child(2), .verb-cinema-table td:nth-child(2), .komposita-words-table td:nth-child(2), .b1-table td:nth-child(2){
+  color:rgba(245,245,247,.58);
+  font-weight:400;
+}.similar-table td:nth-child(3), .cinema-table td:nth-child(3), .ending-table td:nth-child(3), .bank-table td:nth-child(3), .verb-cinema-table td:nth-child(3), .komposita-words-table td:nth-child(3), .b1-table td:nth-child(3), .verb-example-de, .komposita-example-de{
+  color:rgba(245,245,247,.78);
+  font-weight:400;
+}.similar-example-translation, .cinema-translation, .ending-translation, .bank-table .bank-translation, .verb-example-en, .komposita-example-en, .b1-translation, .practice-table-translation, .vocab-en{
+  color:rgba(245,245,247,.44);
+  font-weight:400;
+}body.light .vocab-de, body.light .similar-table td:first-child, body.light .cinema-table td:first-child, body.light .ending-table td:first-child, body.light .bank-table td:first-child, body.light .verb-cinema-table td:first-child, body.light .komposita-words-table td:first-child, body.light .b1-table td:first-child{color:#171b24!important}body.light .vocab-en, body.light .similar-table td:nth-child(2), body.light .cinema-table td:nth-child(2), body.light .ending-table td:nth-child(2), body.light .bank-table td:nth-child(2), body.light .verb-cinema-table td:nth-child(2), body.light .komposita-words-table td:nth-child(2), body.light .b1-table td:nth-child(2){color:#657084!important}body.light .similar-table td:nth-child(3), body.light .cinema-table td:nth-child(3), body.light .ending-table td:nth-child(3), body.light .bank-table td:nth-child(3), body.light .verb-cinema-table td:nth-child(3), body.light .komposita-words-table td:nth-child(3), body.light .b1-table td:nth-child(3), body.light .verb-example-de, body.light .komposita-example-de{color:#3d4655!important}body.light .similar-example-translation, body.light .cinema-translation, body.light .ending-translation, body.light .bank-table .bank-translation, body.light .verb-example-en, body.light .komposita-example-en, body.light .b1-translation, body.light .practice-table-translation{color:#7a8495!important}.vocab-de, .similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .b1-table td:first-child, .practice-reference-table td:first-child, .goethe-a1a2-host .cinema-table td:first-child, .adj-reference-table tbody td:first-child, .other-guide-table td:first-child, .comparison-item strong{
+  font-weight:750!important;
+  color:var(--text)!important;
+}.komposita-words-table td:first-child{
+  font-weight:400!important;
+  color:var(--text)!important;
+}.komposita-words-table td:first-child .komposita-root{
+  font-weight:800!important;
+  color:inherit!important;
+}.verb-cinema-table td:first-child, .verb-cinema-table .verb-forms, .verb-cinema-table .verb-form, .verb-cinema-table .verb-perfekt{
+  font-weight:400!important;
+  color:var(--text)!important;
+}.verb-cinema-table .verb-forms strong, .verb-cinema-table .verb-form strong, .verb-cinema-table .verb-perfekt strong{
+  font-weight:800!important;
+  color:inherit!important;
+}body.light .vocab-de, body.light .similar-table td:first-child, body.light .cinema-table td:first-child, body.light .ending-table td:first-child, body.light .bank-table td:first-child, body.light .b1-table td:first-child, body.light .practice-reference-table td:first-child, body.light .goethe-a1a2-host .cinema-table td:first-child, body.light .adj-reference-table tbody td:first-child, body.light .other-guide-table td:first-child, body.light .comparison-item strong{
+  color:#171b24!important;
+}body.light .komposita-words-table td:first-child, body.light .verb-cinema-table td:first-child, body.light .verb-cinema-table .verb-forms, body.light .verb-cinema-table .verb-form, body.light .verb-cinema-table .verb-perfekt{
+  color:#171b24!important;
+}.vocab-de, .similar-table td:first-child, .cinema-table td:first-child, .ending-table td:first-child, .bank-table td:first-child, .b1-table td:first-child, .practice-reference-table td:first-child, .data-table td:first-child, .goethe-a1a2-host .cinema-table td:first-child, .adj-reference-table tbody td:first-child, .other-guide-table td:first-child{
+  font-weight:750 !important;
+  color:var(--text) !important;
+}.komposita-words-table td:first-child{
+  font-weight:400 !important;
+  color:var(--text) !important;
+}.komposita-words-table td:first-child .komposita-root{
+  font-weight:800 !important;
+}.verb-cinema-table td:first-child, .verb-cinema-table .verb-forms, .verb-cinema-table .verb-form, .verb-cinema-table .verb-perfekt{
+  font-weight:400 !important;
+  color:var(--text) !important;
+}.verb-cinema-table .verb-forms strong, .verb-cinema-table .verb-form strong, .verb-cinema-table .verb-perfekt strong{
+  font-weight:800 !important;
+}body.light .vocab-de, body.light .similar-table td:first-child, body.light .cinema-table td:first-child, body.light .ending-table td:first-child, body.light .bank-table td:first-child, body.light .b1-table td:first-child, body.light .practice-reference-table td:first-child, body.light .goethe-a1a2-host .cinema-table td:first-child, body.light .adj-reference-table tbody td:first-child, body.light .other-guide-table td:first-child{
+  color:#171b24 !important;
+}body.light .komposita-words-table td:first-child, body.light .verb-cinema-table td:first-child, body.light .verb-cinema-table .verb-forms, body.light .verb-cinema-table .verb-form, body.light .verb-cinema-table .verb-perfekt{
+  color:#171b24 !important;
+}.detail table:not(.verb-table):not(.verb-cinema-table):not(.komposita-words-table):not(.komposita-build-table):not(.ending-table) tbody td:first-child, .vocab-item .vocab-de{
+  font-weight:700 !important;
+  color:var(--text) !important;
+}.ending-table tbody td:first-child, .ending-table tbody td:first-child *{
+  font-weight:400 !important;
+}.ending-table tbody td:first-child strong, .ending-table tbody td:first-child strong *{
+  font-weight:800 !important;
+}.komposita-words-table tbody td:first-child, .komposita-build-table tbody td:first-child{
+  font-weight:400 !important;
+  font-size:13px !important;
+  color:var(--text) !important;
+}.komposita-words-table tbody td:first-child .komposita-root{
+  font-weight:400 !important;
+}.verb-cinema-table .verb-forms, .verb-cinema-table .verb-form, .verb-cinema-table .verb-perfekt, .verb-cinema-table tbody td:first-child{
+  font-weight:400 !important;
+  font-size:13px !important;
+  color:var(--text) !important;
+}.verb-cinema-table .verb-forms strong, .verb-cinema-table .verb-form strong, .verb-cinema-table .verb-perfekt strong{
+  font-weight:800 !important;
+}.detail table:not(.verb-table):not(.verb-cinema-table):not(.komposita-words-table):not(.komposita-build-table):not(.ending-table) tbody td:first-child, .vocab-item .vocab-de, .b1-table tbody td:first-child, .practice-reference-table tbody td:first-child{
+  font-weight:700 !important;
+}.ending-table tbody td:first-child, .ending-table tbody td:first-child *, .komposita-words-table tbody td:first-child, .komposita-words-table tbody td:first-child *{
+  font-size:13px !important;
+  font-weight:400 !important;
+  color:var(--text) !important;
+}.ending-table tbody td:first-child strong, .komposita-words-table tbody td:first-child .komposita-root{
+  font-weight:800 !important;
+}.verb-cinema-table tbody td:first-child, .verb-cinema-table .verb-forms, .verb-cinema-table .verb-form, .verb-cinema-table .verb-perfekt{
+  font-size:13px !important;
+  font-weight:400 !important;
+  color:var(--text) !important;
+}.verb-cinema-table .verb-forms strong, .verb-cinema-table .verb-form strong, .verb-cinema-table .verb-perfekt strong{font-weight:800 !important;}

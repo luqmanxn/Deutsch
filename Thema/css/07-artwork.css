@@ -1,0 +1,178 @@
+.verstehen-story-art img, .cafe-chapter-art img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 18%;}.verstehen-story-art, .cafe-chapter-art{margin:0 0 20px;border:1px solid var(--glass-border-soft);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.028);box-shadow:0 16px 40px rgba(0,0,0,.12);}.verstehen-story-art-credit, .cafe-chapter-art-credit{padding:8px 12px;font-size:10px;color:var(--dim);line-height:1.45;}.verstehen-story-art-credit a, .cafe-chapter-art-credit a{color:inherit;text-decoration:none;}.verstehen-story-art-credit a:hover, .cafe-chapter-art-credit a:hover{text-decoration:underline;}
+@media(max-width:620px){.verstehen-story-art, .cafe-chapter-art{height:220px!important;border-radius:14px;margin-bottom:16px}.verstehen-story-art img, .cafe-chapter-art img{max-height:none}.verstehen-story-art-credit, .cafe-chapter-art-credit{font-size:9.5px;padding:7px 10px}}.verstehen-story-art{width:100%;margin:0 0 22px;border-radius:18px;overflow:hidden;border:1px solid var(--glass-border-soft,rgba(255,255,255,.08));background:rgba(255,255,255,.035);box-shadow:0 18px 42px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.04)}.verstehen-story-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;background:transparent}.verstehen-story-art-credit{padding:6px 10px 7px;text-align:right;font-size:9px;line-height:1.2;color:var(--dim);background:rgba(0,0,0,.08)}.verstehen-story-art-credit a{color:inherit;text-decoration:none}.verstehen-story-art-credit a:hover{text-decoration:underline}body.light .verstehen-story-art{background:#fff;border-color:rgba(20,24,35,.10);box-shadow:0 14px 34px rgba(25,35,55,.08)}body.light .verstehen-story-art-credit{background:rgba(20,24,35,.025);color:#7b8492}
+@media(max-width:620px){.verstehen-story-art{margin:0 -1px 18px;border-radius:14px}.verstehen-story-art img{height:320px}.verstehen-story-art-credit{font-size:8.5px}}.verstehen-story-art, .cafe-chapter-art{
+  width:100%!important;
+  max-width:820px!important;
+  height:clamp(190px,26vw,320px)!important;
+  margin:0 auto 20px!important;
+  border:1px solid var(--glass-border-soft,rgba(255,255,255,.08))!important;
+  border-radius:18px!important;
+  overflow:hidden!important;
+  background:rgba(255,255,255,.028)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.12)!important;
+}.verstehen-story-art img, .cafe-chapter-art img{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center 18%!important;
+  margin:0!important;
+  background:transparent!important;
+}.verstehen-story-art-credit, .cafe-chapter-art-credit{display:none!important;}
+@media(max-width:900px){.verstehen-story-art, .cafe-chapter-art{max-width:760px!important;}}
+@media(max-width:620px){.verstehen-story-art, .cafe-chapter-art{max-width:100%!important;margin-bottom:16px!important;border-radius:14px!important;}}.lesson-genre{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin:0 0 16px;padding:10px 12px;
+  border:1px solid rgba(255,255,255,.10);border-radius:12px;
+  background:rgba(255,255,255,.035);color:var(--muted);
+  font-size:12px;line-height:1.5;
+}.lesson-genre-kicker{
+  flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.14em;
+  color:var(--dim);
+}.reading-check{margin-top:24px}.reading-question{
+  padding:14px 0;border-top:1px solid rgba(255,255,255,.08);
+}.reading-question:first-of-type{border-top:0;padding-top:4px}.reading-question-title{
+  margin:0 0 10px;color:var(--text);font-size:13px;
+  font-weight:700;line-height:1.6;
+}.reading-options{display:grid;gap:7px}.reading-option{
+  width:100%;text-align:left;padding:10px 12px;
+  border:1px solid var(--line);border-radius:10px;
+  background:rgba(255,255,255,.025);color:var(--text-soft);
+  font:inherit;font-size:12px;line-height:1.55;
+  cursor:pointer;transition:background .18s,border-color .18s;
+}.reading-option:hover:not(:disabled){
+  background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.22);
+}.reading-option:disabled{cursor:default;opacity:1}.reading-option.correct{
+  background:rgba(34,197,94,.13);border-color:rgba(34,197,94,.42);color:var(--text);
+}.reading-option.wrong{
+  background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.34);color:var(--text);
+}.reading-feedback{min-height:18px;margin-top:8px;color:var(--muted);font-size:11px;line-height:1.5}.reading-explanation{
+  margin-top:6px;padding:9px 11px;border-radius:9px;
+  background:rgba(255,255,255,.045);color:var(--muted);
+  font-size:11px;line-height:1.6;
+}.reading-explanation[hidden]{display:none}body.light .lesson-genre{background:#fafbfc;border-color:rgba(20,24,35,.10);color:#5f6979}body.light .lesson-genre-kicker{color:#7b8492}body.light .reading-question{border-top-color:rgba(20,24,35,.10)}body.light .reading-question-title{color:#171b24}body.light .reading-option{background:#fff;color:#303846;border-color:rgba(20,24,35,.12)}body.light .reading-option:hover:not(:disabled){background:#f1f3f5;border-color:rgba(20,24,35,.22)}body.light .reading-option.correct{background:rgba(34,197,94,.11);border-color:rgba(34,197,94,.40);color:#171b24}body.light .reading-option.wrong{background:rgba(239,68,68,.09);border-color:rgba(239,68,68,.32);color:#171b24}body.light .reading-feedback, body.light .reading-explanation{color:#5f6979}body.light .reading-explanation{background:#f5f6f8}
+@media(max-width:620px){.lesson-genre{font-size:11px;padding:9px 10px}.reading-option{font-size:12px;padding:10px}}.verstehen-story-art{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:820px!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 auto 22px!important;
+  padding:10px!important;
+  overflow:hidden!important;
+  border-radius:18px!important;
+  background:rgba(255,255,255,.035)!important;
+}.verstehen-story-art img{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:400px!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  margin:0 auto!important;
+}
+@media(max-width:620px){.verstehen-story-art{padding:7px!important;margin-bottom:17px!important;border-radius:14px!important;}.verstehen-story-art img{max-height:300px!important;}}.b1-reading-flow{max-width:78ch;line-height:1.9!important;}.b1-reading-flow p{margin:0 0 1.15em!important;line-height:1.9!important;}.b1-reading-flow .b1-reading-subheading{
+  margin:1.65em 0 .65em!important;
+  color:var(--text)!important;
+  font-size:1.04em!important;
+  line-height:1.4!important;
+  font-weight:750!important;
+  letter-spacing:-.018em!important;
+}.b1-reading-flow .b1-reading-subheading:first-child{margin-top:.15em!important;}
+@media(max-width:700px){.b1-reading-flow{line-height:1.82!important;}.b1-reading-flow p{line-height:1.82!important;margin-bottom:1.05em!important;}}.verstehen-story-art, .cafe-chapter-art{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:820px !important;
+  height:auto !important;
+  min-height:0 !important;
+  aspect-ratio:16 / 9 !important;
+  margin:0 auto 22px !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border:1px solid var(--glass-border-soft, rgba(255,255,255,.10)) !important;
+  border-radius:18px !important;
+  background:#111318 !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.12) !important;
+}.verstehen-story-art img, .cafe-chapter-art img{
+  display:block !important;
+  flex:0 0 auto !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  background:transparent !important;
+}body.light .verstehen-story-art, body.light .cafe-chapter-art{
+  background:#f0f1f3 !important;
+  border-color:rgba(20,24,35,.12) !important;
+}
+@media(max-width:620px){.verstehen-story-art, .cafe-chapter-art{
+    width:100% !important;
+    max-width:100% !important;
+    aspect-ratio:16 / 9 !important;
+    height:auto !important;
+    min-height:0 !important;
+    margin:0 auto 17px !important;
+    padding:0 !important;
+    border-radius:14px !important;
+  }.verstehen-story-art img, .cafe-chapter-art img{
+    width:100% !important;
+    height:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+  }}.verstehen-story-art, .cafe-chapter-art{
+  display:block !important;
+  width:100% !important;
+  max-width:820px !important;
+  aspect-ratio:16 / 9 !important;
+  height:auto !important;
+  min-height:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+}.verstehen-story-art img, .cafe-chapter-art img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+  aspect-ratio:auto !important;
+}
+@media(max-width:620px){.verstehen-story-art, .cafe-chapter-art{
+    width:100% !important;
+    max-width:100% !important;
+    aspect-ratio:16 / 9 !important;
+    height:auto !important;
+    min-height:0 !important;
+    padding:0 !important;
+  }.verstehen-story-art img, .cafe-chapter-art img{
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:cover !important;
+    object-position:center center !important;
+  }}
