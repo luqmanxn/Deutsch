@@ -2,8 +2,8 @@
  DEUTSCH LERNEN  -  DEVELOPER HANDOVER NOTES
 ================================================================================
 Project : Deutsch lernen (static learning site: Home, Thema, Vokabular, Pattern)
-Repo    : https://github.com/luqmanxn/deutsch
-Live    : https://luqmanxn.github.io/deutsch/
+Repo    : https://github.com/luqmanxn/Deutsch
+Live    : https://luqmanxn.github.io/Deutsch/
 Stack   : Plain HTML + CSS + vanilla JS. No framework, no build step, no npm.
 Updated : 2026-11-29
 
@@ -11,7 +11,7 @@ Updated : 2026-11-29
 1. HOW TO RUN AND DEPLOY
 --------------------------------------------------------------------------------
 Local preview:
-    cd deutsch
+    cd Deutsch
     python -m http.server 8765
     open http://127.0.0.1:8765/
 
@@ -236,5 +236,5 @@ Each item lists: what / why it matters / how to fix it / effort.
 --------------------------------------------------------------------------------
 6. CONTACT / CREDITS
 --------------------------------------------------------------------------------
-Developed with love by Luqman Habib.   Repository: luqmanxn/deutsch
+Developed with love by Luqman Habib.   Repository: luqmanxn/Deutsch
 ================================================================================
