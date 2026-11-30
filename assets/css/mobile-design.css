@@ -56,6 +56,11 @@
     padding:20px 18px!important;border:1px solid var(--line)!important;border-radius:20px!important;
     background:var(--panel)!important;box-shadow:none!important;
   }
+  /* the practice view brings its own panels — no card inside a card */
+  body .main>.topic-shell>.detail:has(.mw){
+    padding:0!important;border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+  }
   body .detail .section,
   body .detail .lesson-reader-shell,
   body .detail .speaking-section{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
