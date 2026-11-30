@@ -40,7 +40,8 @@ if('speechSynthesis' in window){
     getGermanVoice('B');
   });
 }
-const STUDENT_SPEECH_RATE=.80;   // 80 % speed: a little slower and clearer
+const STUDENT_SPEECH_RATE=.80;   // 80 % speed: single words and short dialogue lines
+const READING_SPEECH_RATE=.74;   // whole sentences and paragraphs: a little slower and calmer
 function speakWithRole(text,role){
   const textValue=speechCleanText(text);
   if(!textValue || !('speechSynthesis' in window)) return;
@@ -97,7 +98,8 @@ function speak(text){
     synth.cancel();
     const u=new SpeechSynthesisUtterance(textValue);
     u.lang='de-DE';
-    u.rate=STUDENT_SPEECH_RATE;
+    // A whole paragraph read through this fallback also gets the calmer narration speed.
+    u.rate=(textValue.split(/\s+/).length>8?READING_SPEECH_RATE:STUDENT_SPEECH_RATE);
     u.pitch=1;
     const voices=synth.getVoices ? synth.getVoices() : [];
     const deVoice=getGermanVoice('A') || voices.find(v=>/^de(-|_)/i.test(v.lang)) || voices.find(v=>/german|deutsch/i.test(v.name||''));
@@ -155,9 +157,12 @@ const TTSReader=(function(){
 
   // ---------- tuning ----------
   const GAP_BETWEEN_ITEMS=220;     // ms pause between paragraphs / table cells
+  const GAP_AFTER_SENTENCE=360;    // ms breath at the end of a sentence inside a paragraph
+  const GAP_BETWEEN_CLAUSES=120;   // ms pause after a comma or a cut inside a long sentence
+  const RATE=READING_SPEECH_RATE;  // narration runs slower than the single-word sounds
   const START_DELAY=60;            // ms after cancel() before speak() (Chrome drops speak() right after cancel())
   const PROBE_MS=650;              // no boundary event this long after start => voice has none
-  const DEFAULT_UNIT_MS=186;       // estimated ms per "syllable unit" before calibration (speech rate 0.80)
+  const DEFAULT_UNIT_MS=201;       // estimated ms per "syllable unit" before calibration (speech rate 0.74)
   const MAX_WORDS_SENTENCE=28, MAX_WORDS_CLAUSE=14;
   const ITEM_SKIP='.term-tip,.qa-en,.speaking-english,.lesson-vocab-note,.lesson-translation-title,.transcript-toggle,.listening-en,.dialogue-translation';
   const BLOCK_TAGS=new Set(['P','DIV','LI','UL','OL','TR','TD','TH','TABLE','TBODY','THEAD','SECTION','ARTICLE','BR','H1','H2','H3','H4','H5','H6','BLOCKQUOTE','FIGURE','FIGCAPTION']);
@@ -364,18 +369,21 @@ const TTSReader=(function(){
     const it=getItem(i); if(!it) return null;
     const s0=it.words[wi][0];
     const sents=sentenceBounds(it);
-    let e=it.text.length;
-    for(const b of sents){ if(b[1]>s0){e=b[1];break;} }
+    let e=it.text.length, sentEnd=it.text.length;
+    for(const b of sents){ if(b[1]>s0){e=b[1];sentEnd=b[1];break;} }
     e=Math.max(e,it.words[wi][1]);
+    sentEnd=Math.max(sentEnd,it.words[wi][1]);
     if(mode==='clause') e=clauseEnd(it,s0,e);
+    let sentenceDone=e>=sentEnd;   // true only when the whole sentence was spoken in one piece
     // hard cap on length (keeps estimation drift small and avoids very long utterances)
     const cap=mode==='clause'?MAX_WORDS_CLAUSE:MAX_WORDS_SENTENCE;
     let wj=wi; while(wj+1<it.words.length && it.words[wj+1][1]<=e) wj++;
     if(wj-wi+1>cap){
       wj=wi+cap-1;
       e=it.words[wj][1]+(/[,;:–—.!?]/.test(it.text[it.words[wj][1]]||'')?1:0);
+      sentenceDone=false;
     }
-    return {i,s:s0,e,w0:wi,w1:wj};
+    return {i,s:s0,e,w0:wi,w1:wj,sentenceDone};
   }
   function speechText(it,s,e){ return it.text.slice(s,e).replace(PICTO_RE,' '); }
 
@@ -397,7 +405,7 @@ const TTSReader=(function(){
     return {cum,total:acc};
   }
   const voiceKey=v=>v?(v.voiceURI||v.name||'voice'):'default';
-  const unitFor=key=>{const u=store.units[key+'|'+STUDENT_SPEECH_RATE]; return (u>=60&&u<=600)?u:DEFAULT_UNIT_MS;};
+  const unitFor=key=>{const u=store.units[key+'|'+RATE]; return (u>=60&&u<=600)?u:DEFAULT_UNIT_MS;};
   function startEstimator(){
     if(est||!seg||!seg.t0||state!=='playing') return;
     est={plan:buildPlan(seg),k:0,timer:setInterval(tick,40)};
@@ -417,7 +425,7 @@ const TTSReader=(function(){
     if(plan.total<4||dur<250) return;
     const observed=Math.min(600,Math.max(60,dur/plan.total));
     const old=unitFor(seg.key);
-    store.units[seg.key+'|'+STUDENT_SPEECH_RATE]=Math.round(old*0.5+observed*0.5);
+    store.units[seg.key+'|'+RATE]=Math.round(old*0.5+observed*0.5);
     saveStore();
   }
 
@@ -488,7 +496,7 @@ const TTSReader=(function(){
     seg=sg; gapNext=null; boundarySeen=false; lastEventAt=sg.created;
     moveTo(i,sg.w0);
     const u=new SpeechSynthesisUtterance(speechText(it,sg.s,sg.e));
-    u.lang='de-DE'; u.rate=STUDENT_SPEECH_RATE; u.volume=1; u.pitch=it.desc.pitch||1;
+    u.lang='de-DE'; u.rate=RATE; u.volume=1; u.pitch=it.desc.pitch||1;
     if(v) u.voice=v;
     sg.expectedMs=buildPlan(sg).total*unitFor(key);
     u.onstart=()=>{
@@ -538,8 +546,9 @@ const TTSReader=(function(){
     else{const n=locate(seg.i+1,0); next=n?{i:n.i,wi:n.wi,same:false}:null;}
     if(!next){finish();return;}
     gapNext=next;
-    if(next.same) speakSegment(next.i,next.wi,sess);
-    else gapTimer=setTimeout(()=>speakSegment(next.i,next.wi,sess),GAP_BETWEEN_ITEMS);
+    // A finished sentence gets a short breath, the next clause of a long sentence only a tiny one.
+    const pause=next.same?(seg.sentenceDone?GAP_AFTER_SENTENCE:GAP_BETWEEN_CLAUSES):GAP_BETWEEN_ITEMS;
+    gapTimer=setTimeout(()=>speakSegment(next.i,next.wi,sess),pause);
   }
 
   function finish(){
