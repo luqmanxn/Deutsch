@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Phone design — clean, calm, Apple-like
+   --------------------------------------------------------------------------
+   Loaded last on Thema, Vokabular and Pattern. One rhythm for phones:
+     16px gutters · 20px cards · hairline borders · no glows or heavy shadows
+     44px tap targets · tight display type · 16px reading text
+   Everything is driven by the page tokens (--panel, --line, --text, --muted),
+   so dark and light mode follow automatically.
+   ========================================================================== */
+@media (max-width:700px){
+  /* ---- spacing rhythm ---- */
+  body .container{width:calc(100% - 32px)!important;max-width:none!important}
+  body .main{padding:8px 0 40px!important}
+  body .top-area{padding:8px 0!important;border-top:0!important}
+
+  /* ---- masthead: smaller, tighter, quieter ---- */
+  body #hero{padding:48px 4px 12px!important;text-align:center!important}
+  body #hero h1{font-size:30px!important;line-height:1.05!important;letter-spacing:-.03em!important;margin:0 0 6px!important}
+  body #hero .subtitle{font-size:14.5px!important;line-height:1.4!important;color:var(--muted)!important;margin:0!important}
+  body #hero .hero-philosophy,
+  body #hero .desc{max-width:36em!important;margin:8px auto 0!important;font-size:12.5px!important;line-height:1.55!important;color:var(--dim)!important}
+
+  /* ---- pills: one calm, centred group with real radius and one accent ---- */
+  body :is(.level-pills,#categoryPills){gap:7px!important;justify-content:center!important;flex-wrap:wrap!important;padding:0!important;margin:0!important}
+  body :is(.level-pills,#categoryPills) .pill{flex:0 0 auto!important}
+  /* no search control in the row: keep one calm row and let it scroll sideways */
+  body #categoryPills:not(:has(~ .search-trigger)){
+    flex-wrap:nowrap!important;justify-content:flex-start!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    padding:2px 2px 4px!important;
+    scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+  }
+  body #categoryPills:not(:has(~ .search-trigger))::-webkit-scrollbar{display:none!important}
+  body .top-area .search-trigger{width:34px!important;min-width:34px!important;height:34px!important;border-radius:999px!important}
+  body :is(.level-pills,#categoryPills) .pill{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    height:34px!important;padding:0 13px!important;margin:0!important;
+    border:1px solid transparent!important;border-radius:999px!important;
+    background:var(--soft-panel)!important;color:var(--text-soft)!important;
+    font-size:12.5px!important;font-weight:600!important;letter-spacing:0!important;
+    box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  body :is(.level-pills,#categoryPills) .pill.active{
+    background:var(--ios-blue,#0a84ff)!important;color:#fff!important;border-color:transparent!important;
+  }
+
+  /* ---- content cards: flat panels with hairlines ---- */
+  body .main>.topic-shell>.detail{
+    padding:20px 18px!important;border:1px solid var(--line)!important;border-radius:20px!important;
+    background:var(--panel)!important;box-shadow:none!important;
+  }
+  body .detail .section,
+  body .detail .lesson-reader-shell,
+  body .detail .speaking-section{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+
+  /* ---- type: tight display, comfortable reading ---- */
+  body .detail h2{font-size:26px!important;line-height:1.15!important;letter-spacing:-.02em!important;margin:0 0 12px!important}
+  body .detail h3{font-size:19px!important;line-height:1.3!important;letter-spacing:-.01em!important;margin:22px 0 8px!important}
+  body .detail h4{font-size:16px!important;line-height:1.35!important;letter-spacing:0!important}
+  body .detail p,
+  body .detail li{font-size:16px!important;line-height:1.62!important}
+  body .detail .section-title,
+  body .detail .speaking-section-title,
+  body .detail .lesson-translation-title{font-size:11px!important;letter-spacing:.08em!important;color:var(--muted)!important}
+
+  /* ---- rows and cards inside the content: 44px targets, hairline dividers ---- */
+  body .detail .table-wrap,
+  body .detail .bank-table-wrap,
+  body .detail .similar-table-wrap,
+  body .detail .cinema-table-wrap,
+  body .detail .ending-table-wrap,
+  body .detail .komposita-table-wrap,
+  body .detail .verb-table-wrap,
+  body .detail .adj-reference-wrap{border-radius:16px!important;border:1px solid var(--line)!important;background:transparent!important}
+  body .detail .vocab-grid{border-radius:16px!important}
+  body .detail .vocab-de{font-size:15px!important;line-height:1.4!important}
+  body .detail .vocab-en{font-size:13px!important;line-height:1.45!important;color:var(--muted)!important}
+  body .detail .back,
+  body .detail .lesson-translate-btn{min-height:36px!important;border-radius:999px!important}
+
+  /* ---- footer ---- */
+  body footer{padding:28px 16px 36px!important;font-size:12px!important;color:var(--dim)!important}
+}
