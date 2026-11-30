@@ -1,0 +1,115 @@
+/* ==========================================================================
+   One mobile subtopic menu for Thema, Vokabular and Pattern
+   --------------------------------------------------------------------------
+   Loaded last on all three pages and deliberately one class more specific than
+   the page-local mobile rules, so this file is the single definition of the
+   phone / small-tablet menu.
+
+     closed  -> one full-width button, the content starts right below it
+     open    -> the list is a sheet over the page, opened from the bottom
+     close   -> a full-width bar at the top of the sheet, not a small capsule
+
+   Markup on every page:
+     .main > .topic-shell
+       > .topic-list                 (the sheet)
+           > .mobile-topic-close > button      "Schließen  ×"
+           > .topic-label
+           > #topicButtons / #patternTopics
+       > .mobile-topic-pill          "☰ Themen" (the closed state)
+       > .detail
+   ========================================================================== */
+
+/* both controls only exist in the stacked (mobile) layout */
+.mobile-topic-pill, .mobile-topic-close{display:none}
+
+@media (max-width:900px){
+  /* ---------- closed state ---------- */
+  .main>.topic-shell{display:block!important;position:relative!important;min-width:0!important;gap:0!important}
+  .main>.topic-shell>.topic-list{display:none!important}
+  .main>.topic-shell.mobile-topics-collapsed>.topic-list{display:none!important}
+
+  .main>.topic-shell>.mobile-topic-pill{
+    display:none!important;
+    width:100%!important;max-width:none!important;height:42px!important;
+    margin:0 0 10px!important;padding:0 16px!important;
+    align-items:center!important;justify-content:center!important;gap:8px!important;
+    border:1px solid var(--line)!important;border-radius:12px!important;
+    background:rgba(17,19,26,.72)!important;color:var(--text)!important;
+    font-size:12.5px!important;font-weight:700!important;letter-spacing:.01em!important;
+    box-shadow:none!important;text-align:center!important;
+  }
+  .main>.topic-shell.mobile-topics-collapsed>.mobile-topic-pill{display:flex!important}
+  body.light .main>.topic-shell>.mobile-topic-pill{background:rgba(255,255,255,.94)!important;border-color:rgba(20,24,35,.12)!important}
+
+  /* the content is never pushed down or centred in the leftover space */
+  .main>.topic-shell>.detail{
+    display:block!important;justify-content:flex-start!important;flex:0 0 auto!important;
+    width:100%!important;max-width:none!important;margin:0!important;
+  }
+
+  /* ---------- open state: a sheet over the page ---------- */
+  .main>.topic-shell:not(.mobile-topics-collapsed)::before{
+    content:""!important;position:fixed!important;inset:0!important;z-index:140!important;
+    background:rgba(0,0,0,.45)!important;
+  }
+  body.light .main>.topic-shell:not(.mobile-topics-collapsed)::before{background:rgba(15,20,30,.22)!important}
+
+  .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list{
+    display:flex!important;flex-direction:column!important;
+    position:fixed!important;left:8px!important;right:8px!important;bottom:8px!important;top:auto!important;
+    width:auto!important;max-width:none!important;
+    max-height:62vh!important;
+    max-height:min(62vh,62svh)!important;
+    min-height:0!important;height:auto!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+    scrollbar-width:thin!important;
+    margin:0!important;padding:8px!important;
+    border:1px solid var(--line)!important;border-radius:18px!important;
+    background:var(--panel,#11131a)!important;   /* opaque: nothing shows through the sheet */
+    box-shadow:0 26px 60px rgba(0,0,0,.6)!important;
+    z-index:150!important;
+  }
+  body.light .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list{
+    border-color:rgba(20,24,35,.12)!important;
+    box-shadow:0 26px 60px rgba(20,30,45,.22)!important;
+  }
+
+  /* ---------- the close control: one full-width bar ---------- */
+  .main>.topic-shell>.topic-list>.mobile-topic-close{
+    display:block!important;position:sticky!important;top:0!important;z-index:3!important;
+    flex:0 0 auto!important;width:100%!important;height:auto!important;
+    margin:0 0 8px!important;padding:0!important;
+    background:inherit!important;justify-content:flex-start!important;
+    align-items:stretch!important;pointer-events:auto!important;
+  }
+  .main>.topic-shell>.topic-list>.mobile-topic-close>button{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    position:static!important;top:auto!important;right:auto!important;bottom:auto!important;
+    width:100%!important;min-width:0!important;height:40px!important;
+    margin:0!important;padding:0 14px!important;
+    border:1px solid var(--line)!important;border-radius:12px!important;
+    background:rgba(255,255,255,.06)!important;color:var(--text)!important;
+    font-size:12.5px!important;font-weight:700!important;line-height:1!important;
+    letter-spacing:.01em!important;box-shadow:none!important;pointer-events:auto!important;
+  }
+  .main>.topic-shell>.topic-list>.mobile-topic-close>button>span:last-child{
+    font-size:18px!important;font-weight:400!important;line-height:1!important;color:var(--muted)!important;
+  }
+  body.light .main>.topic-shell>.topic-list>.mobile-topic-close>button{
+    background:rgba(20,24,35,.05)!important;border-color:rgba(20,24,35,.12)!important;color:#171b24!important;
+  }
+
+  /* ---------- the list inside the sheet ---------- */
+  .main>.topic-shell>.topic-list>.topic-label{
+    position:static!important;top:auto!important;
+    margin:0!important;padding:2px 8px 8px!important;
+    background:transparent!important;
+  }
+  .main>.topic-shell>.topic-list>#topicButtons, .main>.topic-shell>.topic-list>#patternTopics{
+    display:block!important;max-height:none!important;overflow:visible!important;padding:0!important;
+  }
+  .main>.topic-shell>.topic-list .topic-btn{
+    display:block!important;width:100%!important;max-width:none!important;margin:2px 0!important;
+  }
+}

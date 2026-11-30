@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/phone.css">
   <link rel="stylesheet" href="css/ios.css">
   <link rel="stylesheet" href="../assets/css/global.css?v=20261130t">
+  <link rel="stylesheet" href="../assets/css/mobile-menu.css?v=20261130c">
 </head>
 <body>
 <!-- theme bootstrap: must run before the page paints (no flash between pages) -->
@@ -65,11 +66,11 @@
 <main class="main container">
     <div class="topic-shell">
         <aside class="topic-list" aria-label="Topic navigation">
-            <div class="mobile-topic-close"><button type="button" aria-label="Themen schließen" title="Themen schließen" onclick="toggleMobileTopics(false)">×</button></div>
+            <div class="mobile-topic-close"><button type="button" aria-label="Themen schließen" title="Themen schließen" onclick="toggleMobileTopics(false)"><span>Schließen</span><span aria-hidden="true">×</span></button></div>
             <div class="topic-label" id="topicLabel">Other · Subtopics</div>
             <div id="topicButtons"></div>
         </aside>
-        <button type="button" class="mobile-topic-pill" aria-label="Themen öffnen" onclick="toggleMobileTopics(true)">☰ Themen</button>
+        <button type="button" class="mobile-topic-pill" aria-label="Themen öffnen" aria-controls="topicButtons" aria-expanded="false" onclick="toggleMobileTopics(true)"><span aria-hidden="true">☰</span> Themen</button>
 
         <section class="detail" id="detail">
             <div class="empty">Wähle ein Thema.</div>
@@ -115,5 +116,6 @@
   <script src="js/search.js"></script> -->
   <!-- <script src="../assets/js/particles.js?v=20261130a"></script> -->
   <script src="../assets/js/theme.js?v=20261130h"></script>
+  <script src="../assets/js/mobile-menu.js?v=20261130b"></script>
 </body>
 </html>

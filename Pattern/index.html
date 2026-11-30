@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="css/13-nav-exact.css" />
 <link rel="stylesheet" href="css/14-help-and-dark.css" />
 <link rel="stylesheet" href="../assets/css/global.css?v=20261130t" />
+<link rel="stylesheet" href="../assets/css/mobile-menu.css?v=20261130c" />
 
 </head>
 <body>
@@ -65,9 +66,12 @@
 <main class="main container" id="main-content">
   <div class="topic-shell pattern-shell">
     <aside class="topic-list pattern-list" aria-label="Pattern subtopic navigation">
+      <div class="mobile-topic-close"><button type="button" aria-label="Themen schließen" title="Themen schließen" onclick="toggleMobileTopics(false)"><span>Schließen</span><span aria-hidden="true">×</span></button></div>
       <div class="topic-label pattern-label" id="patternLabel">Grammatik · Unterthemen</div>
       <div id="patternTopics"></div>
     </aside>
+
+    <button type="button" class="mobile-topic-pill" aria-label="Themen öffnen" aria-controls="patternTopics" aria-expanded="false" onclick="toggleMobileTopics(true)"><span aria-hidden="true">☰</span> Themen</button>
 
     <section class="detail" id="detail" tabindex="-1" aria-live="polite" aria-label="Grammar content">
       <div class="detail-head">
@@ -105,6 +109,7 @@
 <!-- startup: theme, search listener, first render -->
 <script src="js/core/state.js?v=20261129"></script>
     <!-- <script src="../assets/js/particles.js?v=20261130a"></script> -->
-<script src="../assets/js/theme.js?v=20261130h"></script></body>
+<script src="../assets/js/theme.js?v=20261130h"></script>
+<script src="../assets/js/mobile-menu.js?v=20261130b"></script></body>
 </html>
 

@@ -91,7 +91,6 @@ function openVocabTopic(i){
 }
 
 function renderWelcome(){
-  document.querySelector('.topic-shell')?.classList.remove('mobile-topics-collapsed');
   $('#topicLabel').textContent='Heute';
   $('#topicButtons').innerHTML='<div class="empty">Wähle oben einen Bereich.</div>';
   document.querySelector('.topic-shell')?.classList.add('welcome-only');

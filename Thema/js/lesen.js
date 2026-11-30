@@ -402,7 +402,6 @@ let lessonBook=-1;
 
 function showLessonBooks(){
   lessonBook=-1;
-  document.querySelector('.topic-shell')?.classList.remove('mobile-topics-collapsed');
   renderTopics();
   $('#detail').innerHTML=`<div class="lesson-guide"><div class="lesson-guide-title">Click on a book to read.</div><div class="lesson-vocab-note" style="margin:8px 0 0"></div></div>`;
 }
@@ -429,7 +428,6 @@ function lessonBookData(i){
 function openLessonBook(i){
   lessonBook=i;
   current=0;
-  document.querySelector('.topic-shell')?.classList.remove('mobile-topics-collapsed');
   renderTopics();
   openTopic(0);
 }
