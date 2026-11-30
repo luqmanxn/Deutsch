@@ -51,6 +51,10 @@
     background:#007aff!important;color:#fff!important;
   }
 
+  /* overflow-x:hidden makes the body a scroll container and silently kills
+     position:sticky inside it (the Themen button stops following the reader) */
+  body{overflow-x:clip!important}
+
   /* ---- content cards: flat panels with hairlines ---- */
   body .main>.topic-shell>.detail{
     padding:20px 18px!important;border:1px solid var(--line)!important;border-radius:20px!important;
