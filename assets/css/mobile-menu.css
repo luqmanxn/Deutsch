@@ -58,15 +58,17 @@
 
   .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list{
     display:flex!important;flex-direction:column!important;
-    position:fixed!important;left:12px!important;right:12px!important;bottom:12px!important;top:auto!important;
+    /* centred on screen, not stuck to the bottom */
+    position:fixed!important;left:12px!important;right:12px!important;top:0!important;bottom:0!important;
+    margin:auto!important;
     width:auto!important;max-width:none!important;
     max-height:70vh!important;
     max-height:min(70vh,70svh)!important;
-    min-height:0!important;height:auto!important;
+    min-height:0!important;height:max-content!important;
     overflow-y:auto!important;overflow-x:hidden!important;
     overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
     scrollbar-width:none!important;
-    margin:0!important;padding:10px!important;
+    padding:10px!important;
     border:1px solid var(--line)!important;border-radius:26px!important;
     background:var(--panel,#11131a)!important;   /* opaque: nothing shows through the sheet */
     box-shadow:0 22px 48px rgba(0,0,0,.45)!important;
@@ -86,29 +88,26 @@
     box-shadow:0 26px 60px rgba(20,30,45,.22)!important;
   }
 
-  /* ---------- the close control: one full-width bar ---------- */
+  /* ---------- the close control: a small × in the corner ---------- */
   .main>.topic-shell>.topic-list>.mobile-topic-close{
-    display:block!important;position:sticky!important;top:0!important;z-index:3!important;
-    flex:0 0 auto!important;width:100%!important;height:auto!important;
-    margin:0 0 8px!important;padding:0!important;
-    background:inherit!important;justify-content:flex-start!important;
-    align-items:stretch!important;pointer-events:auto!important;
+    display:flex!important;align-items:center!important;justify-content:flex-end!important;
+    position:sticky!important;top:0!important;z-index:4!important;
+    flex:0 0 auto!important;width:100%!important;height:34px!important;
+    margin:0 0 2px!important;padding:0!important;
+    background:inherit!important;pointer-events:none!important;
   }
   .main>.topic-shell>.topic-list>.mobile-topic-close>button{
-    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
     position:static!important;top:auto!important;right:auto!important;bottom:auto!important;
-    width:100%!important;min-width:0!important;height:44px!important;
-    margin:0!important;padding:0 18px!important;
-    border:1px solid var(--line)!important;border-radius:14px!important;
-    background:rgba(255,255,255,.06)!important;color:var(--text)!important;
-    font-size:15px!important;font-weight:600!important;line-height:1!important;
-    letter-spacing:0!important;box-shadow:none!important;pointer-events:auto!important;
-  }
-  .main>.topic-shell>.topic-list>.mobile-topic-close>button>span:last-child{
-    font-size:18px!important;font-weight:400!important;line-height:1!important;color:var(--muted)!important;
+    width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;
+    margin:0!important;padding:0!important;
+    border:1px solid var(--line)!important;border-radius:999px!important;
+    background:var(--soft-panel)!important;color:var(--text)!important;
+    font-size:17px!important;font-weight:400!important;line-height:1!important;
+    box-shadow:none!important;pointer-events:auto!important;
   }
   body.light .main>.topic-shell>.topic-list>.mobile-topic-close>button{
-    background:rgba(20,24,35,.05)!important;border-color:rgba(20,24,35,.12)!important;color:#171b24!important;
+    background:rgba(118,118,128,.14)!important;border-color:transparent!important;color:#1d1d1f!important;
   }
 
   /* ---------- the list inside the sheet ---------- */

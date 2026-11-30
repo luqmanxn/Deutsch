@@ -23,14 +23,14 @@
   /* ---- pills: one calm, centred group with real radius and one accent ---- */
   body :is(.level-pills,#categoryPills){gap:7px!important;justify-content:center!important;flex-wrap:wrap!important;padding:0!important;margin:0!important}
   body :is(.level-pills,#categoryPills) .pill{flex:0 0 auto!important}
-  /* no search control in the row: keep one calm row and let it scroll sideways */
-  body #categoryPills:not(:has(~ .search-trigger)){
+  /* one calm, swipeable row of chips on every page */
+  body :is(#categoryPills,.level-pills){
     flex-wrap:nowrap!important;justify-content:flex-start!important;
     overflow-x:auto!important;overflow-y:hidden!important;
     padding:2px 2px 4px!important;
     scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
   }
-  body #categoryPills:not(:has(~ .search-trigger))::-webkit-scrollbar{display:none!important}
+  body :is(#categoryPills,.level-pills)::-webkit-scrollbar{display:none!important}
   body .top-area .search-trigger{width:34px!important;min-width:34px!important;height:34px!important;border-radius:999px!important}
   body :is(.level-pills,#categoryPills) .pill{
     display:inline-flex!important;align-items:center!important;justify-content:center!important;
