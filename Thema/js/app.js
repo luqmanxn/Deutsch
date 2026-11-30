@@ -65,7 +65,19 @@ function toggleMobileTopics(open){
 function detailScrollTop(){
   const d=document.querySelector('.detail');
   if(!d) return 0;
-  return Math.max(0, Math.round(d.getBoundingClientRect().top + window.scrollY - 80));
+  const top=Math.round(d.getBoundingClientRect().top + window.scrollY);
+  // On a phone the navigation is fixed and the Themen button sits directly
+  // above the content: scroll past both, so the button is not left buried
+  // under the bar where it cannot be tapped.
+  let reserve=80;
+  if(window.matchMedia&&window.matchMedia('(max-width:900px)').matches){
+    const nav=document.querySelector('#site-nav')||document.querySelector('nav');
+    const pill=document.querySelector('.mobile-topic-pill');
+    const navH=nav?nav.getBoundingClientRect().height:0;
+    const pillH=pill&&pill.getClientRects().length?pill.getBoundingClientRect().height+12:0;
+    reserve=Math.max(80,Math.round(navH+8+pillH));
+  }
+  return Math.max(0, top-reserve);
 }
 
 function renderTopics(){
@@ -146,7 +158,8 @@ if(level==='lesen'){
   const book=lessonBookData(lessonBook);
   renderTopics();
   const detailEl=$('#detail');const topicsEl=$('.topic-list');
-  {const rendered=book.type==='cafe'?renderCafeTopic(i):book.type==='frankfurt'?renderFrankfurtTopic(i):book.type==='elvis'?renderElvisTopic(i):book.type==='rotewolf'?renderRoteWolfTopic(i):renderNewBookTopic(lessonBook,i);detailEl.innerHTML=rendered.includes('lesson-reader-shell')?rendered:wrapExistingLessonTranslation(lessonBook,i,rendered);}
+  {const rendered=book.type==='cafe'?renderCafeTopic(i):book.type==='frankfurt'?renderFrankfurtTopic(i):book.type==='elvis'?renderElvisTopic(i):book.type==='rotewolf'?renderRoteWolfTopic(i):renderNewBookTopic(lessonBook,i);detailEl.innerHTML=(typeof lessonChapterNav==='function'?lessonChapterNav():'')+(rendered.includes('lesson-reader-shell')?rendered:wrapExistingLessonTranslation(lessonBook,i,rendered));}
+  if(typeof centerActiveChapterChip==='function') centerActiveChapterChip();
   void detailEl.offsetWidth; void topicsEl.offsetWidth;window.scrollTo({top:detailScrollTop(),behavior:'smooth'});return;
 }
 if(level==='frankfurt'){renderTopics();const detailEl=$('#detail');const topicsEl=$('.topic-list');detailEl.innerHTML=renderFrankfurtTopic(i);void detailEl.offsetWidth; void topicsEl.offsetWidth;window.scrollTo({top:detailScrollTop(),behavior:'smooth'});return;}if(level==='sprechen'){renderSpeakingPanel();window.scrollTo({top:detailScrollTop(),behavior:'smooth'});return;}if(level==='cafe'){renderTopics();const detailEl=$('#detail');const topicsEl=$('.topic-list');detailEl.innerHTML=renderCafeTopic(i);void detailEl.offsetWidth; void topicsEl.offsetWidth;window.scrollTo({top:detailScrollTop(),behavior:'smooth'});return;}const t=(DATA[level]||[])[i];const detailEl=$('#detail');const topicsEl=$('.topic-list');renderTopics();if(!t){detailEl.innerHTML='<div class="empty">Noch keine Themen verfügbar.</div>';}else{const fullStory=t.story.join(' ');const highlightPlan=buildHighlightPlan(t.story,t.vocab,level==='simple'?20:10,level==='simple'?(SIMPLE_EXTRA_HIGHLIGHTS[i]||[]):[]);const highlightState={used:new Set(),count:0,limit:level==='simple'?18:10};detailEl.innerHTML=`<h2 class="story-heading" onclick='speak(${JSON.stringify(fullStory)})' title="Gesamten Text anhören">${esc(normalizeTopicTitle(t.title,true))}</h2><div class="story">${t.story.map(p=>`<p>${renderHighlightedText(p,highlightPlan,highlightState)}</p>`).join('')}</div><div class="section translation-section"><div class="section-title">🌍 Übersetzung</div>${renderTable(t.translation,'translation')}</div><div class="section vocab-section"><div class="section-title">📚 Wortschatz</div>${renderVocab(t.vocab)}</div>${t.grammar?`<div class="section"><div class="section-title">🧠 Grammatik</div><div class="section-note"><strong>${esc(t.grammar.title)}</strong><br>${esc(t.grammar.text)}<br><br>${t.grammar.examples.map(x=>'• '+esc(x)).join('<br>')}</div></div>`:''}${renderCultureNote(t.title)}<div class="section retelling-section"><div class="section-title">🗣️ Nacherzählung</div>${renderTable(t.speaking,'speak')}</div>${t.listening?`<div class="section"><div class="section-title">🎧 Hörverstehen</div>${renderListening(t.listening)}</div>`:''}`;}focusDetail();window.scrollTo({top:detailScrollTop(),behavior:'smooth'});}

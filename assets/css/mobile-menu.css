@@ -39,11 +39,6 @@
     box-shadow:none!important;text-align:center!important;
   }
   .main>.topic-shell.mobile-topics-collapsed>.mobile-topic-pill{display:flex!important}
-  /* a reader scrolled deep into a chapter must still reach the menu: the
-     fixed navigation otherwise covers the button and swallows the tap */
-  .main>.topic-shell.mobile-topics-collapsed>.mobile-topic-pill{
-    position:sticky!important;top:66px!important;z-index:95!important;
-  }
   /* the welcome screen has no subtopics to choose */
   .main>.topic-shell.welcome-only>.mobile-topic-pill{display:none!important}
   body.light .main>.topic-shell>.mobile-topic-pill{background:rgba(118,118,128,.14)!important;color:#1d1d1f!important}

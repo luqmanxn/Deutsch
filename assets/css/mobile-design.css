@@ -51,9 +51,36 @@
     background:#007aff!important;color:#fff!important;
   }
 
-  /* overflow-x:hidden makes the body a scroll container and silently kills
-     position:sticky inside it (the Themen button stops following the reader) */
-  body{overflow-x:clip!important}
+  /* the navigation is fixed, so scrolled text ran visibly through the logo on a
+     phone; it needs its own translucent bar there */
+  #site-nav{
+    background:rgba(10,10,12,.74)!important;
+    -webkit-backdrop-filter:saturate(180%) blur(18px)!important;
+    backdrop-filter:saturate(180%) blur(18px)!important;
+  }
+  body.light #site-nav{background:rgba(255,255,255,.78)!important}
+
+  /* ---- chapter switch inside a book: one nowrap capsule row ---- */
+  body .detail>.chapter-strip{
+    display:flex!important;align-items:center!important;gap:8px!important;
+    width:100%!important;max-width:100%!important;margin:0 0 14px!important;
+    padding:0 0 6px!important;overflow-x:auto!important;overflow-y:hidden!important;
+    flex-wrap:nowrap!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  body .detail>.chapter-strip::-webkit-scrollbar{display:none}
+  body .detail>.chapter-strip>.chapter-chip{
+    flex:0 0 auto!important;display:block!important;
+    max-width:min(300px,76vw)!important;overflow:hidden!important;
+    text-overflow:ellipsis!important;line-height:32px!important;
+    height:32px!important;padding:0 14px!important;margin:0!important;
+    border:0!important;border-radius:999px!important;
+    background:rgba(118,118,128,.22)!important;color:inherit!important;
+    font:inherit!important;font-size:13.5px!important;font-weight:500!important;
+    white-space:nowrap!important;text-align:center!important;box-shadow:none!important;
+  }
+  body .detail>.chapter-strip>.chapter-chip.active{background:#0a84ff!important;color:#fff!important}
+  body.light .detail>.chapter-strip>.chapter-chip{background:rgba(118,118,128,.14)!important;color:#1d1d1f!important}
+  body.light .detail>.chapter-strip>.chapter-chip.active{background:#007aff!important;color:#fff!important}
 
   /* ---- content cards: flat panels with hairlines ---- */
   body .main>.topic-shell>.detail{

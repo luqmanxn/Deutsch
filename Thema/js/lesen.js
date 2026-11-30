@@ -411,6 +411,34 @@ function openPhoneTopics(){
   }
 }
 
+/* Phones: the chapter list sits behind the Themen button, and that button is
+   covered by the fixed navigation once a chapter is scrolled. Repeat the
+   chapters as a horizontal capsule row at the top of every chapter, so any
+   chapter is always one tap away. */
+function lessonChapterNav(){
+  if(!window.matchMedia('(max-width:700px)').matches) return '';
+  const list=document.querySelector('#topicButtons');
+  if(!list) return '';
+  const items=[...list.querySelectorAll('.topic-btn')].filter(b=>!/B\u00fccher/.test(b.textContent));
+  if(items.length<2) return '';
+  return '<div class="chapter-strip">'+items.map(b=>{
+    const onclick=b.getAttribute('onclick')||'';
+    const active=b.classList.contains('active')?' active':'';
+    return `<button type="button" class="chapter-chip${active}" onclick="${onclick}">${esc(b.textContent.trim())}</button>`;
+  }).join('')+'</div>';
+}
+
+/* keep the chapter you are reading visible in that row */
+function centerActiveChapterChip(){
+  const strip=document.querySelector('.detail > .chapter-strip');
+  if(!strip) return;
+  const chip=strip.querySelector('.chapter-chip.active');
+  if(!chip) return;
+  const sr=strip.getBoundingClientRect(),cr=chip.getBoundingClientRect();
+  // a title longer than the row starts at the left edge, otherwise centre it
+  strip.scrollLeft += Math.round(cr.left-sr.left-(cr.width>sr.width?4:(sr.width-cr.width)/2));
+}
+
 function showLessonBooks(){
   lessonBook=-1;
   renderTopics();
