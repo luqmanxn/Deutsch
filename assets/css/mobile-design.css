@@ -41,7 +41,14 @@
     box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
   body :is(.level-pills,#categoryPills) .pill.active{
-    background:var(--ios-blue,#0a84ff)!important;color:#fff!important;border-color:transparent!important;
+    background:#0a84ff!important;color:#fff!important;border-color:transparent!important;
+  }
+  /* light mode: the same soft grey fill on every page, not white outlines */
+  body.light :is(#categoryPills,.level-pills) .pill{
+    background:rgba(118,118,128,.14)!important;border-color:transparent!important;color:#1d1d1f!important;
+  }
+  body.light :is(#categoryPills,.level-pills) .pill.active{
+    background:#007aff!important;color:#fff!important;
   }
 
   /* ---- content cards: flat panels with hairlines ---- */
