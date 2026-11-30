@@ -400,10 +400,22 @@ function renderFrankfurtTopic(i){
 
 let lessonBook=-1;
 
+/* On a phone the book list lives in the Themen sheet, so show it there
+   instead of pointing at a list that is closed. */
+function openPhoneTopics(){
+  const shell=document.querySelector('.topic-shell');
+  if(!shell) return;
+  shell.classList.remove('welcome-only');
+  if(window.matchMedia('(max-width:900px)').matches && typeof toggleMobileTopics==='function'){
+    setTimeout(()=>toggleMobileTopics(true),30);
+  }
+}
+
 function showLessonBooks(){
   lessonBook=-1;
   renderTopics();
   $('#detail').innerHTML=`<div class="lesson-guide"><div class="lesson-guide-title">Click on a book to read.</div><div class="lesson-vocab-note" style="margin:8px 0 0"></div></div>`;
+  openPhoneTopics();
 }
 
 function decorateBookSectionTitle(bookIndex,i,title){
