@@ -161,7 +161,6 @@ const TTSReader=(function(){
   const GAP_BETWEEN_CLAUSES=120;   // ms pause after a comma or a cut inside a long sentence
   const RATE=READING_SPEECH_RATE;  // narration runs slower than the single-word sounds
   const START_DELAY=60;            // ms after cancel() before speak() (Chrome drops speak() right after cancel())
-  const PROBE_MS=650;              // no boundary event this long after start => voice has none
   const DEFAULT_UNIT_MS=201;       // estimated ms per "syllable unit" before calibration (speech rate 0.74)
   const MAX_WORDS_SENTENCE=28, MAX_WORDS_CLAUSE=14;
   const ITEM_SKIP='.term-tip,.qa-en,.speaking-english,.lesson-vocab-note,.lesson-translation-title,.transcript-toggle,.listening-en,.dialogue-translation';
@@ -178,43 +177,56 @@ const TTSReader=(function(){
   const saveStore=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){}};
 
   // ---------- highlight rendering ----------
+  // Two ranges cover the same word when their containers and offsets match (Range objects are never ===).
+  const sameRange=(a,b)=>!!a&&!!b&&a.startContainer===b.startContainer&&a.endContainer===b.endContainer&&a.startOffset===b.startOffset&&a.endOffset===b.endOffset;
   const HL={
     api:!!(window.CSS && CSS.highlights && typeof window.Highlight==='function'),
-    range:null, paused:false, layer:null, listening:false, fadeEl:null,
+    range:null, paused:false, layer:null, listening:false, fadeEl:null, outTimer:null,
+    // The spoken word fades to the accent colour while the word before it fades back to the
+    // normal text colour, so the colour travels along with the voice instead of jumping.
     set(range,paused,el){
-      const p=this.range;
-      if(p && this.paused===!!paused && p.startContainer===range.startContainer && p.endContainer===range.endContainer
-         && p.startOffset===range.startOffset && p.endOffset===range.endOffset){ this.range=range; return; }  // same word again
+      if(sameRange(this.range,range) && this.paused===!!paused){ this.range=range; return; }  // same word, same state
+      const prevRange=this.range, prevHost=this.fadeEl;
       this.range=range; this.paused=!!paused;
-      if(this.api){
-        CSS.highlights.delete('tts-word'); CSS.highlights.delete('tts-word-paused');
-        this.fade(range,el,!!paused);
-        { const h=new Highlight(range); try{h.priority=3;}catch(e){} CSS.highlights.set(paused?'tts-word-paused':'tts-word',h); }
-      }else this.layout();
+      if(!this.api){ this.layout(); return; }
+      const node=range.startContainer;
+      const host=el||(node.nodeType===3?node.parentElement:node);
+      if(!host) return;
+      const probe=node.nodeType===3?node.parentElement:host;
+      const base=getComputedStyle(probe||host).color;
+      const sameWord=!!prevRange && sameRange(prevRange,range);
+      // a finished word keeps its colour on its way back to the normal one (same paragraph)
+      const cross=!this.paused && !sameWord && !!prevRange && prevHost===host;
+      // pausing starts from the accent the word already has; resuming starts from the pause colour
+      const startC=this.paused?'var(--tts-accent)':(sameWord&&prevHost===host?'var(--tts-paused)':base);
+      if(prevHost && prevHost!==host) this.clearHost(prevHost);
+      this.fadeEl=host; host.setAttribute('data-tts-fade','');
+      host.style.transition='none';                       // set the start colours without animating
+      host.style.setProperty('--tts-c',startC);
+      host.style.setProperty('--tts-o',cross?'var(--tts-accent)':base);
+      void host.offsetWidth;                              // let the browser register those start values
+      host.style.transition='';                           // both fades start now, from the right colours
+      host.style.setProperty('--tts-c',this.paused?'var(--tts-paused)':'var(--tts-accent)');
+      host.style.setProperty('--tts-o',base);
+      CSS.highlights.delete('tts-word'); CSS.highlights.delete('tts-word-paused');
+      { const h=new Highlight(range); try{h.priority=3;}catch(e){} CSS.highlights.set(this.paused?'tts-word-paused':'tts-word',h); }
+      clearTimeout(this.outTimer); this.outTimer=null;
+      if(cross){
+        const out=new Highlight(prevRange); try{out.priority=2;}catch(e){}
+        CSS.highlights.set('tts-word-out',out);
+        this.outTimer=setTimeout(()=>{CSS.highlights.delete('tts-word-out');this.outTimer=null;},320);
+      }else CSS.highlights.delete('tts-word-out');
     },
-    // The spoken word changes colour from its normal text colour to the accent colour.
-    // ::highlight() cannot animate on its own, so the colour comes from a registered
-    // CSS variable (--tts-c) that is transitioned on the paragraph holding the word.
-    fade(range,el,toPaused){
-      try{
-        const host=el||(range.startContainer.nodeType===3?range.startContainer.parentElement:range.startContainer);
-        if(!host) return;
-        if(this.fadeEl&&this.fadeEl!==host){this.fadeEl.style.removeProperty('--tts-c');this.fadeEl.style.transition='';this.fadeEl.removeAttribute('data-tts-fade');}
-        const probe=range.startContainer.nodeType===3?range.startContainer.parentElement:host;
-        // normal word: fades from its text colour to the accent; paused word: from the accent to the pause colour
-        const base=toPaused?'var(--tts-accent)':getComputedStyle(probe||host).color;
-        this.fadeEl=host; host.setAttribute('data-tts-fade','');
-        host.style.transition='none';                     // jump to the start colour without animating
-        host.style.setProperty('--tts-c',base);           // start: the normal text colour
-        void host.offsetWidth;                            // let the browser register that start value
-        host.style.transition='';                         // animation back on
-        host.style.setProperty('--tts-c',toPaused?'var(--tts-paused)':'var(--tts-accent)'); // end colour, animated by CSS
-      }catch(e){}
+    clearHost(el){
+      if(!el) return;
+      el.style.removeProperty('--tts-c'); el.style.removeProperty('--tts-o');
+      el.style.transition=''; el.removeAttribute('data-tts-fade');
     },
     clear(){
       this.range=null;
-      if(this.fadeEl){this.fadeEl.style.removeProperty('--tts-c');this.fadeEl.removeAttribute('data-tts-fade');this.fadeEl=null;}
-      if(this.api){CSS.highlights.delete('tts-word'); CSS.highlights.delete('tts-word-paused');}
+      clearTimeout(this.outTimer); this.outTimer=null;
+      this.clearHost(this.fadeEl); this.fadeEl=null;
+      if(this.api){CSS.highlights.delete('tts-word'); CSS.highlights.delete('tts-word-paused'); CSS.highlights.delete('tts-word-out');}
       else if(this.layer) this.layer.textContent='';
     },
     rects(){
@@ -406,26 +418,38 @@ const TTSReader=(function(){
   }
   const voiceKey=v=>v?(v.voiceURI||v.name||'voice'):'default';
   const unitFor=key=>{const u=store.units[key+'|'+RATE]; return (u>=60&&u<=600)?u:DEFAULT_UNIT_MS;};
+  // The highlight runs on a clock over the predicted word timings. Every "boundary" event
+  // from the voice re-anchors that clock on the word being spoken right now, so the text
+  // stays on the word even when the voice sends those events late, sparsely or not at all.
   function startEstimator(){
-    if(est||!seg||!seg.t0||state!=='playing') return;
-    est={plan:buildPlan(seg),k:0,timer:setInterval(tick,40)};
+    if(est||!seg) return;
+    est={plan:buildPlan(seg),k:-1,unit:unitFor(seg.key),shift:0,lastW:-1,lastT:0,raf:0};
+    const loop=()=>{
+      if(!est||state!=='playing') return;
+      tick();
+      if(est) est.raf=requestAnimationFrame(loop);
+    };
+    est.raf=requestAnimationFrame(loop);
   }
-  function stopEstimator(){ if(est){clearInterval(est.timer);est=null;} }
+  function stopEstimator(){ if(est){cancelAnimationFrame(est.raf);est=null;} }
   function tick(){
-    if(!est||state!=='playing'||!seg) return;
-    const t=performance.now()-seg.t0, unit=unitFor(seg.key), cum=est.plan.cum;
+    if(!est||!seg||!seg.t0||state!=='playing') return;
+    const cum=est.plan.cum, t=performance.now()-seg.t0-est.shift;
     let k=est.k;
-    while(k+1<cum.length && cum[k+1]*unit<=t) k++;
+    while(k+1<cum.length && cum[k+1]*est.unit<=t) k++;
     if(k!==est.k){est.k=k; moveTo(seg.i,seg.w0+k);}
   }
+  // Keep the learned speed of this voice for the next paragraph (must run before stopEstimator).
   function calibrate(){
-    if(!seg||!seg.t0||boundarySeen) return;
-    const plan=est?est.plan:buildPlan(seg);
-    const dur=performance.now()-seg.t0;
-    if(plan.total<4||dur<250) return;
-    const observed=Math.min(600,Math.max(60,dur/plan.total));
-    const old=unitFor(seg.key);
-    store.units[seg.key+'|'+RATE]=Math.round(old*0.5+observed*0.5);
+    if(!seg||!seg.t0) return;
+    const plan=buildPlan(seg);
+    let unit=est?est.unit:unitFor(seg.key);
+    const dur=performance.now()-seg.t0-(est?est.shift:0);
+    if(!boundarySeen&&plan.total>=4&&dur>=250){
+      const observed=Math.min(600,Math.max(60,dur/plan.total));
+      unit=unit*0.6+observed*0.4;
+    }
+    store.units[seg.key+'|'+RATE]=Math.round(Math.min(600,Math.max(60,unit)));
     saveStore();
   }
 
@@ -502,28 +526,31 @@ const TTSReader=(function(){
     u.onstart=()=>{
       if(sess!==session) return;
       sg.t0=performance.now(); lastEventAt=sg.t0;
-      if(store.caps[key]==='none') startEstimator();
-      else if(store.caps[key]!=='boundary'){
-        probeTimer=setTimeout(()=>{
-          if(sess!==session||boundarySeen) return;
-          store.caps[key]='none'; saveStore(); startEstimator();
-        },PROBE_MS);
-      }
+      startEstimator();
     };
     u.onboundary=ev=>{
       if(sess!==session) return;
       if(ev.name && ev.name!=='word') return;
       if(typeof ev.charIndex!=='number'||ev.charIndex<0||ev.charIndex>=u.text.length) return;
-      lastEventAt=performance.now();
-      if(!boundarySeen){
-        boundarySeen=true; clearTimeout(probeTimer); stopEstimator();
-        if(store.caps[key]!=='boundary'){store.caps[key]='boundary';saveStore();}
-      }
+      const now=performance.now(); lastEventAt=now; boundarySeen=true;
+      // The voice reports when the word really started, which is free of event-delivery jitter.
+      const stamp=(typeof ev.elapsedTime==='number'&&ev.elapsedTime>0&&sg.t0)?sg.t0+ev.elapsedTime*1000:now;
       let k=findWordIdx(it,sg.s+ev.charIndex);
       if(k<0) return;
       k=Math.max(sg.w0,Math.min(sg.w1,k));
-      if(cursor&&cursor.i===i&&k<cursor.wi) return;
-      moveTo(i,k);
+      if(est){
+        const w=k-sg.w0, cum=est.plan.cum;
+        // two consecutive events give the real duration of the syllables between them
+        if(est.lastW>=0 && w>est.lastW && stamp>est.lastT){
+          const observed=(stamp-est.lastT)/(cum[w]-cum[est.lastW]);
+          if(observed>=45&&observed<=800) est.unit=est.unit*0.65+observed*0.35;
+        }
+        est.lastW=w; est.lastT=stamp;
+        // put the clock exactly on this word so the time between events cannot drift
+        if(seg===sg&&sg.t0) est.shift=(stamp-sg.t0)-cum[w]*est.unit;
+        est.k=w;
+      }
+      if(!cursor||cursor.i!==i||cursor.wi!==k) moveTo(i,k);
     };
     u.onend=()=>segmentEnded(sess);
     u.onerror=ev=>{
@@ -539,7 +566,7 @@ const TTSReader=(function(){
 
   function segmentEnded(sess){
     if(sess!==session||!seg) return;
-    stopEstimator(); clearTimeout(probeTimer); calibrate();
+    calibrate(); clearTimeout(probeTimer); stopEstimator();
     const it=getItem(seg.i);
     let next;
     if(seg.w1+1<it.words.length) next={i:seg.i,wi:seg.w1+1,same:true};
@@ -567,7 +594,6 @@ const TTSReader=(function(){
   // ---------- hover + "selected" colour for clickable words ----------
   // Hovering a clickable word fades it to blue (and back when the pointer leaves).
   // Clicking a word (it is pronounced) keeps it blue until another word is clicked or Esc is pressed.
-  const sameRange=(a,b)=>!!a&&!!b&&a.startContainer===b.startContainer&&a.endContainer===b.endContainer&&a.startOffset===b.startOffset&&a.endOffset===b.endOffset;
   function makeFader(name,varName,priority,cls){
     const f={host:null,range:null,node:null,base:'',out:false,timer:null,
       show(range){

@@ -1,9 +1,11 @@
 /* ---- id="tts-highlight" ---- */
 /* The word being read aloud changes colour only (no background), with a smooth fade.
-   --tts-c is animated from the normal text colour to the accent colour (see engine). */
+   --tts-c fades the spoken word to the accent colour while --tts-o fades the word just
+   finished back to the normal text colour (see engine). */
 @property --tts-c{syntax:'<color>';inherits:true;initial-value:#4aa3ff}
+@property --tts-o{syntax:'<color>';inherits:true;initial-value:#4aa3ff}
 @property --tts-h{syntax:'<color>';inherits:true;initial-value:#4aa3ff}
-@property --tts-s{syntax:'<color>';inherits:true;initial-value:#4aa3ff}:root{--tts-accent:#4aa3ff;--tts-paused:#ff7a72}body.light{--tts-accent:#007aff;--tts-paused:#e0524b}[data-tts-fade], [data-tts-t]{transition:--tts-c .34s cubic-bezier(.32,.72,0,1),--tts-h .25s ease-out,--tts-s .25s ease-out}::highlight(tts-word){color:var(--tts-c)}::highlight(tts-word-paused){color:var(--tts-c)}::highlight(tts-hover){color:var(--tts-h)}::highlight(tts-selected){color:var(--tts-s)}.tts-hover-el, .tts-selected-el{color:var(--tts-accent)!important;transition:color .25s ease}#tts-fallback-layer{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:40}.tts-fallback-box{position:absolute;border-radius:2px;background:var(--tts-accent);opacity:.9;animation:tts-in .3s ease-out}.tts-fallback-box.paused{background:var(--tts-paused);opacity:.8}
+@property --tts-s{syntax:'<color>';inherits:true;initial-value:#4aa3ff}:root{--tts-accent:#4aa3ff;--tts-paused:#ff7a72}body.light{--tts-accent:#007aff;--tts-paused:#e0524b}[data-tts-fade], [data-tts-t]{transition:--tts-c .18s cubic-bezier(.32,.72,0,1),--tts-o .30s ease-out,--tts-h .25s ease-out,--tts-s .25s ease-out}::highlight(tts-word){color:var(--tts-c)}::highlight(tts-word-paused){color:var(--tts-c)}::highlight(tts-word-out){color:var(--tts-o)}::highlight(tts-hover){color:var(--tts-h)}::highlight(tts-selected){color:var(--tts-s)}.tts-hover-el, .tts-selected-el{color:var(--tts-accent)!important;transition:color .25s ease}#tts-fallback-layer{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:40}.tts-fallback-box{position:absolute;border-radius:2px;background:var(--tts-accent);opacity:.9;animation:tts-in .3s ease-out}.tts-fallback-box.paused{background:var(--tts-paused);opacity:.8}
 @keyframes tts-in{from{opacity:0}to{opacity:.9}}html:not(:has(body.light)){background:#000}body:not(.light){
   --bg:#000;
   --panel:#1c1c1e;--panel-strong:#2c2c2e;--panel-soft:rgba(118,118,128,.16);
