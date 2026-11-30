@@ -36,7 +36,7 @@ function setComprehensionLevel(l){
   comprehensionLevel=l; current=0; lessonBook=-1;
   document.querySelectorAll('.pill[data-level]').forEach(b=>b.classList.toggle('active',b.dataset.level==='comprehension'));
   renderComprehensionPanel();
-  window.scrollTo({top:document.querySelector('.detail').offsetTop-80,behavior:'smooth'});
+  window.scrollTo({top:detailScrollTop(),behavior:'smooth'});
 }
 function renderCultureNote(title){
   const t=String(title||'').toLowerCase();
@@ -87,7 +87,7 @@ function openVocabTopic(i){
   const r=vocab[i];
   renderVokabular();
   $('#detail').innerHTML=r?`<h2 class="story-heading" data-speak-self="1" onclick='speak(${JSON.stringify(r[0])})'>${esc(r[0])}</h2><div class="section"><div class="section-title">🇬🇧 English</div><div class="section-note">${esc(r[1]||'')}</div></div>`:'<div class="empty">Wort nicht gefunden.</div>';
-  window.scrollTo({top:document.querySelector('.detail').offsetTop-80,behavior:'smooth'});
+  window.scrollTo({top:detailScrollTop(),behavior:'smooth'});
 }
 
 function renderWelcome(){

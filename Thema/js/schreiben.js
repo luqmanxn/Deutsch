@@ -127,7 +127,7 @@ function setSchribenSection(k){
 }
 function openSchribenExam(i){
   schribenEditorVisible=false;
-  schribenSection='exam'; schribenExam=i; renderSchribenContent(); window.scrollTo({top:document.querySelector('.detail').offsetTop-80,behavior:'smooth'});
+  schribenSection='exam'; schribenExam=i; renderSchribenContent(); window.scrollTo({top:detailScrollTop(),behavior:'smooth'});
 }
 function renderSchriben(){
   $('#topicLabel').textContent=schribenLevel ? `Schreiben · ${schribenLevel}` : 'Schreiben';

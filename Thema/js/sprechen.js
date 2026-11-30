@@ -56,7 +56,7 @@ function openSprechenRecorder(){
   renderTopics();
   renderSpeakingRecorder();
   focusDetail();
-  window.scrollTo({top:document.querySelector('.detail').offsetTop-80,behavior:'smooth'});
+  window.scrollTo({top:detailScrollTop(),behavior:'smooth'});
 }
 function renderSpeakingRecorder(){
   const panel=$('#detail');
@@ -263,6 +263,6 @@ function openSpeakingA1(i){
   const detailEl=$('#detail');
   detailEl.innerHTML=renderDialogueTopic(i);
   focusDetail();
-  window.scrollTo({top:document.querySelector('.detail').offsetTop-80,behavior:'smooth'});
+  window.scrollTo({top:detailScrollTop(),behavior:'smooth'});
 }
 
