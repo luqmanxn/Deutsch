@@ -41,7 +41,7 @@ if('speechSynthesis' in window){
   });
 }
 const STUDENT_SPEECH_RATE=.80;   // 80 % speed: single words and short dialogue lines
-const READING_SPEECH_RATE=.74;   // whole sentences and paragraphs: a little slower and calmer
+const READING_SPEECH_RATE=.85;   // whole sentences and paragraphs: a little slower and calmer
 function speakWithRole(text,role){
   const textValue=speechCleanText(text);
   if(!textValue || !('speechSynthesis' in window)) return;
