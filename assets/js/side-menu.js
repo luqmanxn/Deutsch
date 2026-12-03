@@ -93,6 +93,7 @@
 
   function paint(open) {
     side.classList.toggle('menu-closed', !open);
+    shell.classList.toggle('mobile-topics-collapsed', !open);
     body.classList.toggle('is-open', open);
     toggle.textContent = open ? '\u00d7' : '\u2630';
     toggle.setAttribute('aria-expanded', String(open));
