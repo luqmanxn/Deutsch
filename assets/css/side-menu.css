@@ -1,0 +1,298 @@
+/* ==========================================================================
+   The sidebar menu, shared by every page of the site (Thema, Vokabular,
+   Pattern, …). One design, one behaviour, so they cannot drift apart.
+
+   The IELTS values, unchanged:
+     card      background #1c1c1e dark / #fff light, radius 30px,
+               padding 22px 12px 16px, sticky top 116px, soft shadow
+     label     10px / 700 / .13em / uppercase, colour #8e8e93
+     item      flex, gap 9px, padding 10px 12px, radius 12px,
+               color #c7c7cc, 12.5px / 400 / 1.35, active #2c2c2e + 600 + #fff
+     panel     background #1c1c1e, radius 30px, padding 28px 30px 30px
+     h2        26px / 1.12 / 700 / -.032em          lead 13px / 1.55
+   and at ≤ 880px: one column, card radius 24px, 18px 12px 14px,
+   a 26px round toggle in the card head, panel 22px 18px 24px, h2 23px.
+
+   The page markup only needs `.main > .topic-shell > aside.topic-list`
+   (`.pattern-list` included) with a label and a button list; side-menu.js
+   builds the head and the sliding body when a page does not have them.
+   ========================================================================== */
+
+/* ---------- layout: sidebar + panel ---------- */
+
+body .main > .topic-shell{
+  grid-template-columns:264px minmax(0,1fr)!important;
+  gap:20px!important;
+  align-items:start!important;
+}
+
+/* ---------- the card ---------- */
+
+body .main > .topic-shell > .topic-list{
+  position:sticky!important;
+  top:116px!important;
+  padding:22px 12px 16px!important;
+  max-height:none!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:30px!important;
+  background:#1c1c1e!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+
+body.light .main > .topic-shell > .topic-list{
+  background:#ffffff!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.34)!important;
+}
+
+/* ---------- head: label + the IELTS round toggle ---------- */
+
+body .main > .topic-shell > .topic-list > .side-head{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+}
+
+body .main > .topic-shell > .topic-list .side-head > .side-label,
+body .main > .topic-shell > .topic-list .side-head > .topic-label,
+body .main > .topic-shell > .topic-list .side-head > .pattern-label{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:2px 12px 16px!important;
+  background:transparent!important;
+  border:0!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+  color:#8e8e93!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+
+body.light .main > .topic-shell > .topic-list .side-head > div{
+  color:#86868b!important;
+}
+
+body .main > .topic-shell > .topic-list > .side-head > .side-toggle{
+  display:none;
+}
+
+/* the old phone sheet controls are replaced by the head toggle */
+body .mobile-topic-pill,
+body .mobile-topic-close{
+  display:none!important;
+}
+
+/* ---------- items ---------- */
+
+body .main > .topic-shell > .topic-list > .side-body{
+  display:block!important;
+  min-width:0!important;
+}
+
+body .main > .topic-shell > .topic-list .topic-btn,
+body .main > .topic-shell > .topic-list .pattern-topic{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:1px 0!important;
+  padding:10px 12px!important;
+  border:0!important;
+  border-radius:12px!important;
+  background:transparent!important;
+  color:#c7c7cc!important;
+  font-family:inherit!important;
+  font-size:12.5px!important;
+  font-weight:400!important;
+  line-height:1.35!important;
+  letter-spacing:0!important;
+  text-align:left!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+  transition:background .18s ease,color .18s ease!important;
+}
+
+body .main > .topic-shell > .topic-list .topic-btn:hover:not(.active),
+body .main > .topic-shell > .topic-list .pattern-topic:hover:not(.active){
+  background:rgba(118,118,128,.22)!important;
+  color:#f5f5f7!important;
+}
+
+body .main > .topic-shell > .topic-list .topic-btn.active,
+body .main > .topic-shell > .topic-list .pattern-topic.active{
+  background:#2c2c2e!important;
+  color:#ffffff!important;
+  font-weight:600!important;
+}
+
+body.light .main > .topic-shell > .topic-list .topic-btn,
+body.light .main > .topic-shell > .topic-list .pattern-topic{
+  color:#6e6e73!important;
+}
+
+body.light .main > .topic-shell > .topic-list .topic-btn:hover:not(.active),
+body.light .main > .topic-shell > .topic-list .pattern-topic:hover:not(.active){
+  background:rgba(118,118,128,.12)!important;
+  color:#1d1d1f!important;
+}
+
+body.light .main > .topic-shell > .topic-list .topic-btn.active,
+body.light .main > .topic-shell > .topic-list .pattern-topic.active{
+  background:#f2f2f7!important;
+  color:#1d1d1f!important;
+  font-weight:600!important;
+}
+
+/* nested level choosers (Sprechen/Schreiben, Vokabular groups) keep small pills */
+body .main > .topic-shell > .topic-list .buttons-row{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+  padding:2px 8px 10px!important;
+}
+
+/* ---------- the content panel ---------- */
+
+body .main > .topic-shell > .detail#detail{
+  min-height:320px!important;
+  padding:28px 30px 30px!important;
+  border:0!important;
+  border-radius:30px!important;
+  background:#1c1c1e!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  scroll-margin-top:118px!important;
+}
+
+body.light .main > .topic-shell > .detail#detail{
+  background:#ffffff!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.34)!important;
+}
+
+body .main > .topic-shell > .detail#detail h2{
+  margin:0 0 8px!important;
+  font-size:26px!important;
+  line-height:1.12!important;
+  font-weight:700!important;
+  letter-spacing:-.032em!important;
+}
+
+body .main > .topic-shell > .detail#detail .lead{
+  margin:0 0 12px!important;
+  max-width:70ch!important;
+  font-size:13px!important;
+  line-height:1.55!important;
+  color:#a1a1a6!important;
+}
+
+body.light .main > .topic-shell > .detail#detail .lead{
+  color:#6e6e73!important;
+}
+
+/* ---------- phones and small tablets ---------- */
+
+@media (max-width:880px){
+  body .main > .topic-shell{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+    display:grid!important;
+  }
+
+  body .main > .topic-shell:not(.welcome-only) > .topic-list{
+    display:block!important;
+    position:static!important;
+    top:auto!important;
+    width:100%!important;
+    margin:0!important;
+    padding:18px 12px 14px!important;
+    border-radius:24px!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+
+  body .main > .topic-shell > .topic-list > .side-head{
+    align-items:center!important;
+    padding:0 6px 8px 0!important;
+  }
+
+  body .main > .topic-shell > .topic-list .side-head > .side-label,
+  body .main > .topic-shell > .topic-list .side-head > .topic-label,
+  body .main > .topic-shell > .topic-list .side-head > .pattern-label{
+    padding:0 0 0 12px!important;
+  }
+
+  body .main > .topic-shell > .topic-list > .side-head > .side-toggle{
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 auto!important;
+    width:26px!important;
+    height:26px!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:50%!important;
+    background:rgba(118,118,128,.22)!important;
+    color:#a1a1a6!important;
+    font-family:inherit!important;
+    font-size:14px!important;
+    font-weight:400!important;
+    line-height:1!important;
+    cursor:pointer!important;
+  }
+
+  body.light .main > .topic-shell > .topic-list > .side-head > .side-toggle{
+    background:rgba(118,118,128,.12)!important;
+    color:#6e6e73!important;
+  }
+
+  /* The slide: the list opens inside the card, from under the head. The height
+     is measured by side-menu.js and animated, so it moves at the speed of the
+     content instead of jumping to a guessed max-height. */
+  body .main > .topic-shell > .topic-list > .side-body{
+    overflow:hidden!important;
+    height:0;
+    opacity:0;
+    transition:height .34s cubic-bezier(.32,.72,0,1),
+               opacity .24s ease!important;
+    will-change:height;
+  }
+
+  body .main > .topic-shell > .topic-list > .side-body.is-open{
+    opacity:1;
+  }
+
+  body .main > .topic-shell > .topic-list .topic-btn,
+  body .main > .topic-shell > .topic-list .pattern-topic{
+    min-height:38px!important;
+    padding:9px 12px!important;
+    border-radius:11px!important;
+    font-size:13px!important;
+    font-weight:400!important;
+  }
+
+  body .main > .topic-shell > .detail#detail{
+    padding:22px 18px 24px!important;
+    border-radius:24px!important;
+    scroll-margin-top:112px!important;
+  }
+
+  body .main > .topic-shell > .detail#detail h2{
+    font-size:23px!important;
+  }
+}
+
+/* the Magazine's desk dot needs its own right gutter on top of the item padding */
+body .main > .topic-shell > .topic-list .topic-btn[data-mz]{
+  padding-right:28px!important;
+}

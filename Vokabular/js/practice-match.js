@@ -218,6 +218,11 @@
   /* Selection: missed and shaky words first, then words never seen, then the
      ones whose review interval has come round. Words from the last two rounds
      are held back so a session keeps moving. */
+  /* A word that has already been asked in this category does not come back
+     until every other word of the category has had its turn. The cycle is kept
+     per category for the visit, and only restarts when the pool is empty. */
+  const askedThisCycle = new Map();
+
   function pickPairs(category, keys) {
     const rows = bank(category).filter(x => !isTrivial(x));
     if (keys && keys.length) {
@@ -226,8 +231,15 @@
     }
     const mem = memory(category);
     const now = Date.now();
+    let asked = askedThisCycle.get(category);
+    if (!asked) { asked = new Set(); askedThisCycle.set(category, asked); }
+    let pool = rows.filter(x => !asked.has(x.key));
+    if (!pool.length) {                 /* every word had a turn: start again */
+      asked.clear();
+      pool = rows.slice();
+    }
     const recent = new Set((mem.recent || []).slice(-ROUND_SIZE * 2));
-    const scored = rows.map(x => {
+    const scored = pool.map(x => {
       const rec = mem.words[x.key];
       let score;
       if (!rec || (!rec.ok && !rec.bad)) score = 62 + Math.random() * 10;
@@ -245,6 +257,7 @@
       if (usedDe.has(de) || usedEn.has(en)) continue;
       pick.push(x); usedDe.add(de); usedEn.add(en);
     }
+    pick.forEach(x => asked.add(x.key));
     return pick;
   }
 

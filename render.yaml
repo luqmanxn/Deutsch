@@ -1,0 +1,20 @@
+# Render blueprint for the Magazin.
+# The site stays plain files; this service only adds /api/config and /api/magazine,
+# so a desk can be written. Paste the OpenRouter keys once in the dashboard.
+services:
+  - type: web
+    name: deutsch-magazin
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/config
+    envVars:
+      - key: OPENROUTER_KEY_1
+        sync: false
+      - key: OPENROUTER_KEY_2
+        sync: false
+      - key: OPENROUTER_KEY_3
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false

@@ -1,0 +1,1978 @@
+#!/usr/bin/env python3
+"""Deutsch lernen — die Seite, plus die Magazin-Redaktion.
+
+    python server.py                # http://127.0.0.1:8765
+    python server.py --port 8766
+    PORT=8080 python server.py      # ein Host: antwortet auf 0.0.0.0:8080
+
+Wie eine Ausgabe entsteht
+-------------------------
+1. Drähte.  RSS-Feeds und Google-News-Suchen liefern die Themen des Tages.
+2. Texte.   Die vier bis fünf wichtigsten Artikel je Ressort werden geladen und
+   ihr Fließtext mit trafilatura (BeautifulSoup als Rückfall) sauber
+   extrahiert: rund 2.000–3.000 Wörter Kontext pro Ressort.
+3. Zahlen.  Im Ressort Finanzen kommen echte Kursdaten von Yahoo Finance dazu
+   (Indizes, Euro/Dollar, Öl, Gold).
+4. Schreiben.  Das Modell bekommt dieses Dossier, keine Schlagzeilenliste, und
+   muss 190–200 Wörter auf Deutsch schreiben. Der Server zählt die Wörter und
+   kürzt oder überarbeitet, bis der Text sicher in 180–200 Wörtern liegt.
+5. Cache.   cache/{JJJJ-MM-TT}_{ressort}.json, 24 Stunden frisch, ohne
+   Modellaufruf ausgeliefert.
+
+Sprache: Deutsch auf A2-Niveau mit einfachem B1 — kurze Sätze, Alltagswörter,
+Präsens und Perfekt, keine verschachtelten Nebensätze.
+
+Schlüssel liegen in .env neben dieser Datei:
+
+    OPENROUTER_KEY_1=sk-or-v1-...
+    OPENROUTER_KEY_2=sk-or-v1-...
+    OPENROUTER_KEY_3=sk-or-v1-...
+
+Fehlt diese Datei, liest der Server auch ../.env (der IELTS-Ordner daneben),
+damit ein lokaler Lauf die vorhandenen Schlüssel mitbenutzen kann. Jeder
+verschiedene Schlüssel wird reihum benutzt. Ein Schlüssel, dessen Konto sein
+Tageslimit verbraucht hat, wird bis 00:00 UTC übersprungen. Schlüssel erreichen
+nie den Browser.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from http.server import BaseHTTPRequestHandler, SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+# Ein serverloser Host (Vercel) mountet das Projekt nur lesbar und gibt der
+# Funktion ein schreibbares /tmp, das mit der Instanz stirbt. Der Cache ist dort
+# best effort, also kann ein Ressort nach einem Kaltstart neu geschrieben werden.
+CACHE_DIR = Path(os.environ.get("MAGAZIN_CACHE") or (
+    Path(tempfile.gettempdir()) / "deutsch-magazin-cache"
+    if os.environ.get("VERCEL")
+    else ROOT / "cache"
+))
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 Deutsch-Magazin/1.0")
+OPENROUTER = "https://openrouter.ai/api/v1"
+
+PRIMARY_MODEL = "nvidia/nemotron-3-ultra:free"
+FALLBACK_MODEL = "openrouter/free"
+REQUEST_TIMEOUT = 75          # Sekunden pro Modellaufruf
+MAX_TOKENS = 900              # das 200-Wörter-Budget, mit Luft zum Denken
+RETRY_TOKENS = 4000           # nur wenn das Nachdenken das Budget gefressen hat
+
+# "nur 200 Wörter": 180 ist die Untergrenze, 200 die harte Obergrenze.
+MIN_WORDS = 180
+MAX_WORDS = 200
+TARGET_MIN = 190
+TARGET_MAX = 200
+SOFT_LOW = 175                # darunter wird überarbeitet, nicht gekürzt
+SOFT_HIGH = 205               # darüber wird am Satzende gekürzt
+
+SOURCE_COUNT = 5              # so viele Artikel werden je Ressort ganz gelesen
+SOURCE_WORDS = 700            # so viel Fließtext bleibt pro Quelle
+SOURCE_FLOOR = 400            # so viel soll es mindestens sein
+DOSSIER_WORDS = 3000          # harte Obergrenze für den Rohtext ans Modell
+MAX_REVISIONS = 2
+
+# --------------------------------------------------------------------------
+# Hosting
+# --------------------------------------------------------------------------
+
+# Ein öffentlicher Host liefert die Seite von seiner eigenen Domain aus, die
+# GitHub-Pages-Kopie ruft ihn von einer anderen auf. "*" ist für öffentliches
+# Material in Ordnung; ALLOWED_ORIGIN auf dem Host grenzt es auf eine Domain ein.
+ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "").strip() or "*"
+
+# Ein Schreiber pro Ressort: zwei Klicks gleichzeitig dürfen nicht zwei
+# Modellaufrufe kosten.
+WRITE_LOCKS = {}
+WRITE_LOCKS_GUARD = threading.Lock()
+
+try:
+    import trafilatura
+except Exception:  # noqa: BLE001 - der BeautifulSoup-Weg funktioniert weiter
+    trafilatura = None
+
+try:
+    from bs4 import BeautifulSoup
+except Exception:  # noqa: BLE001
+    BeautifulSoup = None
+
+
+# --------------------------------------------------------------------------
+# Ressorts
+# --------------------------------------------------------------------------
+
+TOPICS = {
+    "philosophie": {
+        "name": "Philosophie",
+        "feeds": [
+            ("https://www.faz.net/rss/aktuell/feuilleton/", "FAZ Feuilleton"),
+            ("https://www.faz.net/rss/aktuell/wissen/", "FAZ Wissen"),
+            ("https://aeon.co/feed.rss", "Aeon"),
+        ],
+        "queries": ["Philosophie", "Ethik Debatte", "Moralphilosophie"],
+        "must": r"philosoph|ethik|ethic|moral|metaphys|erkenntnis|bewusstsein|conscious|existenz|existential|tugend|virtue|kant|aristotel|platon|plato|nietzsche|schopenhauer|sartre|wittgenstein|glück|happiness|wahrheit|truth|gerechtigkeit|justice|identität|identity|liebe|love|tod|death|sinn",
+        "skip": r"fussball|fußball|bundesliga|nba|nfl|tennis|olympia|formel 1",
+        "limit": 16,
+        "brief": (
+            "Choose ONE idea or argument from the material and think it through. "
+            "What does the idea claim, what is one everyday example, and what is the strongest "
+            "objection? Not a survey of several thinkers."
+        ),
+    },
+    "psychologie": {
+        "name": "Psychologie",
+        "feeds": [
+            ("https://www.sciencedaily.com/rss/mind_brain.xml", "ScienceDaily"),
+            ("https://www.psychologicalscience.org/feed", "Association for Psychological Science"),
+            ("https://www.faz.net/rss/aktuell/wissen/", "FAZ Wissen"),
+        ],
+        "queries": ["Psychologie Studie", "Verhaltensforschung", "Gehirn Gedächtnis"],
+        "must": r"psycholog|psych|verhalten|behavio|gehirn|brain|gedächtnis|memory|gefühl|emotion|entscheidung|decision|denken|think|angst|anxiety|einsamkeit|loneliness|schlaf|sleep|studie|study|lernen|learning|glück|happiness|persönlichkeit|personality|sozial|social",
+        "limit": 16,
+        "brief": (
+            "Pick ONE study or one pattern of behaviour. Say what the researchers found, give one "
+            "small everyday example, and say what changes for the reader. Do not list several findings."
+        ),
+    },
+    "stoizismus": {
+        "name": "Stoizismus",
+        "feeds": [
+            ("https://dailystoic.com/feed/", "The Daily Stoic"),
+            ("https://modernstoicism.com/feed/", "Modern Stoicism"),
+        ],
+        "queries": ["Stoizismus", "Marc Aurel", "Seneca Gelassenheit"],
+        "must": r"stoiz|stoic|marc aurel|marcus aurelius|seneca|epiktet|epictetus|gelassenheit|calm|tugend|virtue|selbstbeherrschung|discipline|akzeptanz|acceptance|kontroll|control",
+        "skip": r"spiel|album|konzert|kino",
+        "limit": 16,
+        "brief": (
+            "Take ONE Stoic principle, explain it in the simplest possible German, then test it "
+            "against a real situation from the material: what is in our control and what is not. "
+            "End with one honest limit of the idea."
+        ),
+    },
+    "finanzen": {
+        "name": "Finanzen",
+        "feeds": [
+            ("https://www.handelsblatt.com/contentexport/feed/finanzen", "Handelsblatt"),
+            ("https://www.faz.net/rss/aktuell/wirtschaft/", "FAZ Wirtschaft"),
+            ("https://www.tagesschau.de/xml/rss2/", "tagesschau"),
+        ],
+        "must": r"börse|markt|market|aktie|stock|dax|aktien|zins|interest|ezb|fed|inflation|öl|oil|gold|euro|dollar|wirtschaft|econom|anleger|investor|konjunktur|gewinn|profit|krise|bank|handel",
+        "queries": [
+            "Börse heute", "DAX Aktien", "globale Märkte", "EZB Zinsen",
+            "Ölpreis", "Goldpreis",
+        ],
+        "limit": 28,
+        "brief": (
+            "Give a short, clear sweep of the markets — America, Europe, Asia — plus the euro, oil "
+            "and gold. Use the exact numbers from the snapshot and explain in plain German why they "
+            "moved together. No ticker list."
+        ),
+    },
+    "geopolitik": {
+        "name": "Geopolitik",
+        "feeds": [
+            ("https://www.tagesschau.de/xml/rss2/", "tagesschau"),
+            ("https://www.faz.net/rss/aktuell/politik/", "FAZ Politik"),
+        ],
+        "must": r"politik|politic|diplomat|sanktion|sanction|krieg|war|frieden|peace|regierung|government|bündnis|alliance|nato|handel|trade|energie|energy|wahl|election|grenze|border|migration|china|russland|russia|usa|iran|israel|ukraine|eu\b",
+        "queries": [
+            "Geopolitik", "Diplomatie", "Sanktionen", "Nahost", "Ukraine",
+            "EU Handel",
+        ],
+        "limit": 28,
+        "brief": (
+            "Take two or three big world events from today and show how they are connected: trade, "
+            "energy, security, alliances. Say who gains, who is exposed, and where the next problem "
+            "sits. Connections matter more than coverage."
+        ),
+    },
+    "technik": {
+        "name": "Technik",
+        "feeds": [
+            ("https://www.heise.de/rss/heise-atom.xml", "heise online"),
+            ("https://www.golem.de/rss.php?feed=RSS2.0", "Golem"),
+            ("https://t3n.de/rss.xml", "t3n"),
+        ],
+        "queries": ["Technik News", "Künstliche Intelligenz", "Halbleiter Chips", "Start-up"],
+        "must": r"technik|technolog|ki\b|künstliche intelligenz|artificial intelligence|\bai\b|software|chip|halbleiter|semiconductor|start-?up|digital|plattform|platform|robot|internet|app\b|daten|data|rechner|computer|smartphone|netz",
+        "limit": 20,
+        "brief": (
+            "Identify the single most important technical change and explain what it means for "
+            "normal people: what really changed, why it matters beyond the press release, and who "
+            "pays for it. Be sceptical and specific."
+        ),
+    },
+    "cyber": {
+        "name": "Cyber",
+        "feeds": [
+            ("https://www.heise.de/security/rss/news-atom.xml", "heise security"),
+            ("https://netzpolitik.org/feed/", "netzpolitik.org"),
+            ("https://www.bleepingcomputer.com/feed/", "BleepingComputer"),
+        ],
+        "queries": ["Cyberangriff", "Datenleck", "Ransomware", "IT-Sicherheit"],
+        "must": r"cyber|sicherheit|security|hacker|angriff|attack|datenleck|breach|ransomware|schwachstelle|vulnerab|passwort|password|betrug|fraud|phishing|verschlüssel|encrypt|malware|trojan|botnet|spam|schutz",
+        "limit": 20,
+        "brief": (
+            "Take the single most important cyber threat or shift. Explain in plain German what it "
+            "is, who is really affected, and what an ordinary person or a small firm should do. No "
+            "acronym soup, no list of vulnerabilities."
+        ),
+    },
+}
+
+DESK_ORDER = ["philosophie", "psychologie", "stoizismus", "finanzen",
+              "geopolitik", "technik", "cyber"]
+
+
+SYSTEM = """You write one very short column for a German-learning magazine. The reader is an adult at CEFR A2, moving into easy B1. The text must be readable with about 1,000 common German words.
+
+This is the register you must hit. Study it, then write like it:
+
+"Viele Menschen arbeiten heute am Computer. Das ist bequem, aber es macht auch müde. Forscher aus Kanada haben 300 Büroangestellte gefragt. Die meisten sagen: Nach vier Stunden am Bildschirm können sie nicht mehr gut denken. Ein kurzer Spaziergang hilft oft mehr als ein Kaffee. Das klingt einfach. Es ist trotzdem wichtig."
+
+Notice four things. Every sentence carries one thought. No sentence is longer than 12 words. Every word is a word you hear in a shop or a kitchen. And an abstract idea is said with plain words: "man schließt sie aus", never "Ausgrenzung".
+
+Language rules (this is the whole job)
+- German only. No English words, no anglicisms if a German word exists.
+- Present tense and perfect tense. Mostly main clauses. At most one short subordinate clause per sentence, with weil, dass, wenn, aber or denn.
+- Allowed: modal verbs, separable verbs, simple comparatives, common connectors (deshalb, trotzdem, zuerst, danach, zum Beispiel).
+- Forbidden: passive voice, Konjunktiv II, genitive, relative clauses, nominal style, abstract nouns made from verbs, irony, wordplay.
+- Do not use nouns like Ausgrenzung, Entwicklung, Veränderung, Möglichkeit, Bedeutung, Zusammenhang, Widerspruch, Gesellschaft, Zugehörigkeit. Say the same thing with a verb and simple words.
+- If a technical word is needed (Computer, Firma, Gesetz), use it and explain it in the same sentence in simple words.
+- In the whole text, at most three words may be unfamiliar to an A2 learner, and each of them must be explained right there. No word from an academic essay.
+- Every noun capitalised, correct articles, correct umlauts. Correct grammar matters more than style.
+
+Shape
+- Four or five short paragraphs, 190 to 200 words in total.
+- Hard limits: never below 180 words, never above 200. Count as you go.
+- Paragraph one: one concrete, simple scene or fact. Then explain it. Then one everyday example. The last paragraph is one clear, simple thought.
+- The headline is at most six simple words. The dek is one short, simple sentence.
+- No headings, no bullet points, no sign-off, no byline, no note to the reader.
+
+Facts
+- The source material below is the only record of what happened. Never invent names, dates, numbers or quotes. Any number you use must appear in the material or the market snapshot.
+- General background knowledge may explain, never assert new facts about today.
+- Never mention sources, an AI, a model or a summary."""
+
+
+class MagazineError(Exception):
+    def __init__(self, message, status=502, code="upstream"):
+        super().__init__(message)
+        self.message = message
+        self.status = status
+        self.code = code
+
+
+def daily_limit_message():
+    now = datetime.now(timezone.utc)
+    hours = max(1, 24 - now.hour)
+    return (
+        "Alle Schlüssel in .env haben das kostenlose Tageslimit ihres Kontos verbraucht. "
+        "OpenRouter erlaubt 50 freie Anfragen pro Tag und Konto, und der Zähler beginnt um "
+        "00:00 UTC neu, in etwa %d Stunde%s." % (hours, "" if hours == 1 else "n")
+    )
+
+
+def privacy_message():
+    return (
+        "OpenRouter blockt alle kostenlosen NVIDIA-Endpunkte für diese Konten: „No endpoints "
+        "found matching your data policy (Free model training)“. Das ist eine Kontoeinstellung, "
+        "kein Codefehler. Öffne https://openrouter.ai/settings/privacy auf jedem Konto, schalte "
+        "„Free model training“ ein und versuche es erneut."
+    )
+
+
+# --------------------------------------------------------------------------
+# Schlüssel
+# --------------------------------------------------------------------------
+
+KEY_NAME = re.compile(r"^OPENROUTER_(?:API_)?KEY(?:_(\d+))?$")
+
+
+def env_files():
+    """Die .env neben diesem Server, sonst die im Ordner darüber."""
+    files = [ROOT / ".env"]
+    parent = ROOT.parent / ".env"
+    if parent.exists():
+        files.append(parent)
+    return files
+
+
+def load_env():
+    values = {}
+    for path in env_files():
+        if not path.exists():
+            continue
+        try:
+            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            continue
+        for raw in lines:
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            name, _, value = line.partition("=")
+            name = name.strip()
+            if name.startswith("export "):
+                name = name[7:].strip()
+            values.setdefault(name, value.strip().strip("'\""))
+    return values
+
+
+def key_entries():
+    """Jeder verschiedene OpenRouter-Schlüssel, wie er auch heißt, in Slot-Reihenfolge."""
+    merged = dict(load_env())
+    for name, value in os.environ.items():
+        merged.setdefault(name, value)
+
+    found = []
+    for name, value in merged.items():
+        match = KEY_NAME.match(name.strip())
+        if not match:
+            continue
+        value = (value or "").strip()
+        if not value:
+            continue
+        slot = int(match.group(1) or 1)
+        found.append((slot, name, value))
+
+    found.sort(key=lambda row: (row[0], row[1]))
+    entries, seen = [], set()
+    for slot, name, value in found:
+        if value in seen:
+            continue          # derselbe Schlüssel unter zwei Namen ist ein Konto
+        seen.add(value)
+        entries.append({"id": str(len(entries) + 1), "name": name, "value": value})
+    return entries
+
+
+def key_shape(value):
+    if not value:
+        return "missing"
+    if not re.match(r"^sk-or-[A-Za-z0-9_\-]{8,}$", value):
+        return "wrong-shape"
+    return "ok"
+
+
+def public_keys():
+    return [{"id": entry["id"], "state": key_shape(entry["value"])}
+            for entry in key_entries()]
+
+
+def no_key_error():
+    states = [entry["state"] for entry in public_keys()]
+    if not states or all(state == "missing" for state in states):
+        return MagazineError(
+            "Kein Schlüssel gefunden. Lege OPENROUTER_KEY_1=..., OPENROUTER_KEY_2=... in .env "
+            "neben server.py an und starte den Server neu.", 503, "no-key")
+    return MagazineError(
+        "Der Schlüssel in .env hat das falsche Format. OpenRouter-Schlüssel beginnen mit "
+        "sk-or-v1- und sind etwa 73 Zeichen lang.", 503, "key-shape")
+
+
+QUOTA = {}            # Schlüssel -> UTC-Tag, dessen Tageslimit verbraucht ist
+COOLDOWN = {}         # Schlüssel -> Zeitpunkt, bis zu dem er gedrosselt ist
+ROTATION = {"next": 0}
+STATE_LOCK = threading.Lock()
+
+
+def utc_day():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def park_key(value):
+    """Für den Rest des UTC-Tages verbraucht: überspringen, nie erneut versuchen."""
+    with STATE_LOCK:
+        QUOTA[value] = utc_day()
+
+
+def parked(value):
+    with STATE_LOCK:
+        return QUOTA.get(value) == utc_day()
+
+
+def cool_key(value, seconds=45):
+    with STATE_LOCK:
+        COOLDOWN[value] = time.time() + seconds
+
+
+def ready_keys():
+    keys = [entry for entry in key_entries() if key_shape(entry["value"]) == "ok"]
+    now = time.time()
+    live = [entry for entry in keys
+            if not parked(entry["value"]) and COOLDOWN.get(entry["value"], 0) <= now]
+    if not live and keys:
+        if all(parked(entry["value"]) for entry in keys):
+            raise MagazineError(daily_limit_message(), 429, "daily-limit")
+        if all(COOLDOWN.get(entry["value"], 0) > now for entry in keys):
+            raise MagazineError(
+                "Alle Schlüssel sind für ein paar Sekunden gedrosselt. Gleich noch einmal "
+                "versuchen.", 429, "rate-limit")
+    return live
+
+
+def rotated(entries):
+    """Jede Anfrage startet bei einem anderen Schlüssel, damit die Konten teilen."""
+    if not entries:
+        return entries
+    with STATE_LOCK:
+        start = ROTATION["next"] % len(entries)
+        ROTATION["next"] = (ROTATION["next"] + 1) % max(1, len(entries))
+    return entries[start:] + entries[:start]
+
+
+# --------------------------------------------------------------------------
+# Kleine Helfer
+# --------------------------------------------------------------------------
+
+def clean_text(value):
+    text = str(value or "")
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = (text.replace("&amp;", "&").replace("&quot;", '"').replace("&#39;", "'")
+                .replace("&apos;", "'").replace("&nbsp;", " ").replace("&lt;", "<")
+                .replace("&gt;", ">").replace("&rsquo;", "’").replace("&lsquo;", "‘")
+                .replace("&ldquo;", "“").replace("&rdquo;", "”")
+                .replace("&mdash;", "—").replace("&ndash;", "–")
+                .replace("&auml;", "ä").replace("&ouml;", "ö").replace("&uuml;", "ü")
+                .replace("&Auml;", "Ä").replace("&Ouml;", "Ö").replace("&Uuml;", "Ü")
+                .replace("&szlig;", "ß"))
+    text = text.replace("\u2019", "’").replace("\xa0", " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def words(text):
+    return len([word for word in str(text or "").split() if word.strip()])
+
+
+def http_get(url, timeout=15, accept="*/*"):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": accept,
+        "Accept-Language": "de-DE,de;q=0.9,en;q=0.5",
+    })
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read()
+
+
+def decode(raw):
+    for encoding in ("utf-8", "latin-1"):
+        try:
+            return raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", "replace")
+
+
+# --------------------------------------------------------------------------
+# Stufe 1 — Drähte
+# --------------------------------------------------------------------------
+
+STRONG = (
+    "spiegel", "zeit", "faz", "süddeutsche", "sueddeutsche", "tagesschau",
+    "deutschlandfunk", "deutschlandradio", "handelsblatt", "heise", "golem",
+    "netzpolitik", "deutsche welle", "dw", "orf", "der standard", "nzz",
+    "taz", "welt", "wirtschaftswoche", "manager magazin", "spektrum",
+    "gehirn", "brand eins", "t3n", "golem.de", "bleepingcomputer", "krebs",
+    "reuters", "dpa", "afp", "bloomberg", "financial times", "economist",
+    "guardian", "bbc", "nature", "science", "aeon", "psyche", "daily stoic",
+)
+
+JUNK = re.compile(
+    r"obituar|traueranzeig|nachruf|horoskop|gewinnspiel|gutschein|"
+    r"celebrat\w* .{0,40}book",
+    re.I,
+)
+
+
+def looks_like_outlet(text):
+    value = text.strip()
+    if not value or len(value.split()) > 5:
+        return False
+    low = value.lower()
+    if any(name in low for name in STRONG):
+        return True
+    return bool(re.search(r"\.(com|org|net|de|at|ch)$", low))
+
+
+def parse_rss(raw, limit):
+    items = []
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        return items
+
+    atom = "{http://www.w3.org/2005/Atom}"
+    for node in list(root.iter("item")) + list(root.iter(atom + "entry")):
+        title = clean_text(node.findtext("title") or node.findtext(atom + "title"))
+        if not title:
+            continue
+        raw_source = (node.findtext("{*}source") or node.findtext("source")
+                      or node.findtext(atom + "author") or "")
+        source = clean_text(raw_source)
+        if " - " in title:
+            head, _, tail = title.rpartition(" - ")
+            if source and tail.strip().lower() == source.lower():
+                title = head.strip()
+            elif not source and looks_like_outlet(tail):
+                title, source = head.strip(), tail.strip()
+
+        link = (node.findtext("link") or "").strip()
+        if not link:
+            for candidate in node.findall(atom + "link"):
+                if candidate.get("rel") in (None, "alternate") and candidate.get("href"):
+                    link = candidate.get("href").strip()
+                    break
+
+        summary = clean_text(
+            node.findtext("description")
+            or node.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
+            or node.findtext(atom + "summary")
+            or node.findtext("{*}description")
+            or "")
+
+        stamp = None
+        for tag in ("pubDate", "published", "updated", atom + "updated", atom + "published"):
+            value = node.findtext(tag)
+            if not value:
+                continue
+            try:
+                stamp = parsedate_to_datetime(value.strip())
+            except (TypeError, ValueError):
+                try:
+                    stamp = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+                except ValueError:
+                    stamp = None
+            if stamp is not None:
+                if stamp.tzinfo is None:
+                    stamp = stamp.replace(tzinfo=timezone.utc)
+                break
+
+        published = ""
+        if stamp:
+            hours = max(0, int((datetime.now(timezone.utc) - stamp).total_seconds() // 3600))
+            published = ("gerade eben" if hours < 1
+                         else "vor %d Stunde%s" % (hours, "" if hours == 1 else "n")
+                         if hours < 24
+                         else "vor %d Tag%s" % (hours // 24, "" if hours // 24 == 1 else "en"))
+
+        items.append({
+            "title": title,
+            "source": source or "Agentur",
+            "url": link,
+            "summary": summary,
+            "published": published,
+            "stamp": stamp.timestamp() if stamp else 0,
+        })
+        if len(items) >= limit:
+            break
+    return items
+
+
+def google_news(query, limit=8):
+    params = urllib.parse.urlencode({
+        "q": query + " when:3d", "hl": "de", "gl": "DE", "ceid": "DE:de",
+    })
+    return parse_rss(http_get("https://news.google.com/rss/search?" + params,
+                              accept="application/rss+xml"), limit)
+
+
+def bing_news(query, limit=8):
+    params = urllib.parse.urlencode({"q": query, "format": "RSS", "mkt": "de-DE"})
+    return parse_rss(http_get("https://www.bing.com/news/search?" + params,
+                              accept="application/rss+xml"), limit)
+
+
+def fetch_job(kind, value):
+    if kind == "feed":
+        url, label = value
+        items = parse_rss(http_get(url, timeout=15, accept="application/rss+xml, */*"), 10)
+        for item in items:
+            if item["source"] in ("", "Agentur"):
+                item["source"] = label
+        return items
+    # Bing first: its links go straight to the publisher, while Google News links
+    # are JavaScript shells that cannot be read. Google still adds German angles.
+    collected = []
+    for source in (bing_news, google_news):
+        try:
+            collected.extend(source(value, 8))
+        except Exception:  # noqa: BLE001
+            continue
+    return collected
+
+
+def collect(topic_key):
+    """Stufe 1: die Themen des Tages aus Feeds und Suchen."""
+    topic = TOPICS[topic_key]
+    jobs = [("feed", feed) for feed in topic.get("feeds", [])]
+    jobs += [("query", query) for query in topic.get("queries", [])]
+    must = re.compile(topic["must"], re.I) if topic.get("must") else None
+    skip = re.compile(topic["skip"], re.I) if topic.get("skip") else None
+
+    found, seen = [], set()
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {pool.submit(fetch_job, kind, value): kind for kind, value in jobs}
+        iterator = as_completed(futures, timeout=45)
+        try:
+            for future in iterator:
+                kind = futures[future]
+                try:
+                    items = future.result()
+                except Exception:  # noqa: BLE001
+                    continue
+                for item in items:
+                    if JUNK.search(item["title"]):
+                        continue
+                    if skip and skip.search(item["title"]):
+                        continue
+                    if kind == "query" and must and not must.search(item["title"]):
+                        continue
+                    mark = re.sub(r"[^a-zäöüß0-9]+", " ", item["title"].lower()).strip()
+                    if not mark or mark in seen:
+                        continue
+                    seen.add(mark)
+                    # A general feed (Feuilleton, tagesschau) carries the whole
+                    # day; the desk's own words pick the stories that belong.
+                    item["match"] = bool(must and must.search(
+                        item["title"] + " " + item.get("summary", "")[:240]))
+                    found.append(item)
+        except TimeoutError:
+            pass
+
+    matched = [item for item in found if item["match"]]
+    if must and len(matched) >= 3:
+        found = matched        # enough on-topic stories: keep the desk clean
+
+    def rank(item):
+        source = item["source"].lower()
+        return (1 if item.get("match") else 0,
+                1 if any(name in source for name in STRONG) else 0,
+                item["stamp"])
+
+    found.sort(key=rank, reverse=True)
+    return found[: topic["limit"]]
+
+
+# --------------------------------------------------------------------------
+# Stufe 2 — ganze Artikeltexte
+# --------------------------------------------------------------------------
+
+JUNK_TAGS = ("script", "style", "noscript", "nav", "header", "footer", "aside",
+             "form", "iframe", "svg", "button", "select", "input")
+JUNK_ATTR = re.compile(
+    r"cookie|consent|gdpr|banner|advert|\bads?\b|sidebar|promo|subscribe|"
+    r"newsletter|related|share|social|comment|menu|navbar|nav-|paywall|signup|"
+    r"sign-up|popup|modal|breadcrumb|masthead|toolbar|widget|footer|recommend|"
+    r"most-read|trending|abo|werbung|empfehl",
+    re.I)
+BOILERPLATE = re.compile(
+    r"^(anmelden|abonnieren|jetzt abonnieren|werbung|weiterlesen|folgen sie|"
+    r"teilen|hier klicken|alle rechte vorbehalten|foto[: ]|bild[: ]|getty|"
+    r"dpa|epd|afp|dieser artikel (wurde|ist)|©|lesen sie auch|"
+    r"mehr zum thema|das könnte sie)",
+    re.I)
+
+
+def paragraph_filter(text):
+    if len(text.split()) < 8:
+        return False
+    if BOILERPLATE.search(text):
+        return False
+    # Bedienoberfläche kommt als kurze Fragmente voller Trennzeichen. Echter Text
+    # darf ein paar Schrägstriche haben, deshalb gilt die Prüfung nur für Fragmente.
+    if len(text.split()) < 60 and (text.count("|") > 2 or text.count("/") > 4):
+        return False
+    if len(re.findall(r"[.!?]", text)) == 0 and len(text.split()) < 30:
+        return False
+    return True
+
+
+def split_paragraphs(text):
+    """trafilatura trennt Absätze mit einem Zeilenumbruch, Feeds mit zwei."""
+    chunks = [clean_text(piece) for piece in re.split(r"\n+", str(text or ""))]
+    merged, current = [], ""
+    for chunk in chunks:
+        if not chunk:
+            continue
+        if words(chunk) < 12 and current:
+            current = (current + " " + chunk).strip()   # ein Umbruch im Absatz
+            continue
+        if current:
+            merged.append(current)
+        current = chunk
+    if current:
+        merged.append(current)
+    return merged
+
+
+def soup_extract(html):
+    if BeautifulSoup is None:
+        return ""
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup(JUNK_TAGS):
+        tag.decompose()
+    for node in soup.find_all(["div", "section", "span", "ul", "table", "figure"]):
+        if getattr(node, "decomposed", False):
+            continue
+        classes = node.get("class") or []
+        marker = " ".join(classes) + " " + (node.get("id") or "")
+        if marker.strip() and JUNK_ATTR.search(marker):
+            node.decompose()
+
+    paragraphs = []
+    for node in soup.find_all(["p", "h2", "blockquote"]):
+        if getattr(node, "decomposed", False) or node.find_parent(["nav", "footer", "aside"]):
+            continue
+        text = clean_text(node.get_text(" "))
+        if paragraph_filter(text):
+            paragraphs.append(text)
+    return "\n\n".join(paragraphs)
+
+
+def trim_prose(text, limit=SOURCE_WORDS):
+    """Ganze Absätze bis `limit` Wörter behalten, damit der Schnitt nie mitten im Gedanken liegt."""
+    kept, count = [], 0
+    for paragraph in split_paragraphs(text):
+        if not paragraph_filter(paragraph):
+            continue
+        size = words(paragraph)
+        if count + size > limit + 60:
+            break
+        kept.append(paragraph)
+        count += size
+        if count >= limit:
+            break
+    return "\n\n".join(kept), count
+
+
+def read_article(item):
+    """Eine Geschichte holen und ihren sauberen Fließtext zurückgeben, oder None."""
+    url = item.get("url") or ""
+    if not url.lower().startswith("http"):
+        return None
+    try:
+        raw = http_get(url, timeout=20, accept="text/html,application/xhtml+xml")
+    except Exception:  # noqa: BLE001
+        return None
+    html = decode(raw)
+    if len(html) < 800:
+        return None
+
+    body = ""
+    if trafilatura is not None:
+        for recall in (False, True):
+            try:
+                attempt = trafilatura.extract(
+                    html, url=url, include_comments=False, include_tables=False,
+                    include_images=False, favor_recall=recall,
+                    favor_precision=not recall, deduplicate=True) or ""
+            except Exception:  # noqa: BLE001
+                attempt = ""
+            if words(attempt) > words(body):
+                body = attempt
+
+    if words(body) < 140:
+        fallback = soup_extract(html)
+        if words(fallback) > words(body):
+            body = fallback
+
+    body, count = trim_prose(body, SOURCE_WORDS)
+    if count < 120:
+        return None
+    return {
+        "title": item["title"],
+        "source": item["source"],
+        "url": url,
+        "published": item.get("published", ""),
+        "text": body,
+        "words": count,
+    }
+
+
+def gather_sources(items):
+    """Stufe 2: die besten Geschichten ganz lesen, parallel."""
+    picked, total = [], 0
+    # Google-News-Links sind JavaScript-Hüllen, nie der Artikel selbst.
+    readable = [item for item in items
+                if "news.google.com" not in (item.get("url") or "")]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(read_article, item): item
+                   for item in readable[: SOURCE_COUNT * 3]}
+        try:
+            for future in as_completed(futures, timeout=80):
+                try:
+                    page = future.result()
+                except Exception:  # noqa: BLE001
+                    continue
+                if not page:
+                    continue
+                if page["words"] < SOURCE_FLOOR // 2:
+                    continue
+                if total + page["words"] > DOSSIER_WORDS:
+                    page["text"], page["words"] = trim_prose(
+                        page["text"], max(120, DOSSIER_WORDS - total))
+                    if page["words"] < 120:
+                        continue
+                picked.append(page)
+                total += page["words"]
+                if len(picked) >= SOURCE_COUNT or total >= DOSSIER_WORDS:
+                    break
+        except TimeoutError:
+            pass
+    picked.sort(key=lambda page: page["words"], reverse=True)
+    return picked
+
+
+# --------------------------------------------------------------------------
+# Stufe 3 — aktuelle Kurse
+# --------------------------------------------------------------------------
+
+MARKETS = [
+    ("S&P 500", "^GSPC", "USA"),
+    ("Nasdaq Composite", "^IXIC", "USA"),
+    ("Dow Jones", "^DJI", "USA"),
+    ("FTSE 100", "^FTSE", "Großbritannien"),
+    ("DAX", "^GDAXI", "Deutschland"),
+    ("CAC 40", "^FCHI", "Frankreich"),
+    ("Euro Stoxx 50", "^STOXX50E", "Europa"),
+    ("Nikkei 225", "^N225", "Japan"),
+    ("Hang Seng", "^HSI", "Hongkong"),
+    ("Shanghai Composite", "000001.SS", "China"),
+    ("BSE Sensex", "^BSESN", "Indien"),
+    ("Dollar-Index (DXY)", "DX-Y.NYB", "Währungen"),
+    ("EUR/USD", "EURUSD=X", "Währungen"),
+    ("USD/JPY", "USDJPY=X", "Währungen"),
+    ("US-Rendite 10 Jahre", "^TNX", "Zinsen"),
+    ("Brent-Öl", "BZ=F", "Rohstoffe"),
+    ("Gold", "GC=F", "Rohstoffe"),
+]
+
+
+def quote(symbol):
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=1d"
+           % urllib.parse.quote(symbol))
+    raw = http_get(url, timeout=12, accept="application/json")
+    data = json.loads(decode(raw))
+    result = (data.get("chart") or {}).get("result") or []
+    if not result:
+        return None
+    block = result[0]
+    meta = block.get("meta") or {}
+    closes = [value for value in
+              (((block.get("indicators") or {}).get("quote") or [{}])[0].get("close") or [])
+              if value]
+    last = meta.get("regularMarketPrice")
+    if last is None and closes:
+        last = closes[-1]
+    previous = meta.get("chartPreviousClose")
+    if previous is None and len(closes) >= 2:
+        previous = closes[-2]
+    if last is None or previous in (None, 0):
+        return None
+    open_five = closes[0] if closes else previous
+    return {
+        "last": float(last),
+        "day_pct": (float(last) - float(previous)) / float(previous) * 100,
+        "week_pct": ((float(last) - float(open_five)) / float(open_five) * 100
+                     if open_five else 0.0),
+    }
+
+
+def market_snapshot():
+    """Stufe 3: die Zahlen hinter dem Ressort Finanzen."""
+    lines, missing = [], []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {pool.submit(quote, symbol): (name, region, symbol)
+                   for name, symbol, region in MARKETS}
+        results = {}
+        try:
+            for future in as_completed(futures, timeout=45):
+                name, region, symbol = futures[future]
+                try:
+                    results[symbol] = future.result()
+                except Exception:  # noqa: BLE001
+                    results[symbol] = None
+        except TimeoutError:
+            pass
+
+    for name, symbol, region in MARKETS:
+        data = results.get(symbol)
+        if not data:
+            missing.append(name)
+            continue
+        if symbol == "^TNX":
+            level = "%.2f %%" % data["last"]
+        elif data["last"] >= 100:
+            level = "{:,.2f}".format(data["last"]).replace(",", ".")
+        else:
+            level = ("%.4f" % data["last"]).replace(".", ",")
+        lines.append("%s (%s): %s, %s %.2f %% heute, %s %.2f %% in fünf Sitzungen" % (
+            name, region, level,
+            "plus" if data["day_pct"] >= 0 else "minus", abs(data["day_pct"]),
+            "plus" if data["week_pct"] >= 0 else "minus", abs(data["week_pct"])))
+
+    if not lines:
+        return ""
+    stamp = datetime.now(timezone.utc).strftime("%d.%m.%Y, %H:%M UTC")
+    block = ("Yahoo-Finance-Schlusskurse, %s:\n%s" % (stamp, "\n".join(lines)))
+    if missing:
+        block += ("\n(Kein Kurs für: %s. Rate diese Werte nicht.)" % ", ".join(missing))
+    return block
+
+
+# --------------------------------------------------------------------------
+# Kontext
+# --------------------------------------------------------------------------
+
+def build_context(topic_key):
+    items = collect(topic_key)
+    if not items:
+        raise MagazineError(
+            "Keine Quelle dieses Ressorts hat gerade geantwortet. In einer Minute noch "
+            "einmal versuchen.", 504, "no-headlines")
+
+    sources = gather_sources(items)
+    total = sum(page["words"] for page in sources)
+    if len(sources) < 2 or total < 700:
+        # Letzter Ausweg: die Feed-Zusammenfassungen, damit ein langsames Netz
+        # kein totes Magazin bedeutet.
+        summaries = [item for item in items if words(item.get("summary")) >= 25][:8]
+        if not summaries:
+            raise MagazineError(
+                "Die Quelltexte konnten nicht geladen werden: die Seiten kamen nicht. "
+                "Prüfe die Verbindung und versuche es erneut.", 504, "no-sources")
+        sources = [{
+            "title": item["title"], "source": item["source"], "url": item["url"],
+            "published": item["published"], "text": item["summary"],
+            "words": words(item["summary"]), "summary_only": True,
+        } for item in summaries]
+        total = sum(page["words"] for page in sources)
+
+    return {
+        "topic": topic_key,
+        "sources": sources,
+        "words": total,
+        "markets": market_snapshot() if topic_key == "finanzen" else "",
+        "headlines": items[:8],
+    }
+
+
+def dossier(context):
+    blocks = []
+    for index, page in enumerate(context["sources"], 1):
+        blocks.append("[%d] %s — %s\n%s\n%s" % (
+            index, page["source"], page["title"], page["url"], page["text"]))
+    return "\n\n".join(blocks)
+
+
+def build_messages(context):
+    topic = TOPICS[context["topic"]]
+    now = datetime.now()
+    stamp = "%s, %d. %s %d" % (now.strftime("%A"), now.day,
+                               now.strftime("%B"), now.year)
+
+    market = ""
+    if context["markets"]:
+        market = "\nAktuelle Kursdaten\n%s\n" % context["markets"]
+
+    headlines = "\n".join(
+        "- [%s] %s" % (item["source"], item["title"]) for item in context["headlines"])
+
+    prompt = """Heute ist %s.
+
+Ressort: %s
+
+Was zu schreiben ist
+%s
+%s
+Was die Drähte heute brachten
+%s
+
+Quellmaterial: %d Artikel, %d Wörter Fließtext, aus den Publikationen selbst.
+Das ist die einzige Grundlage. Arbeite mit diesen Fakten und Zahlen, nicht aus dem Gedächtnis.
+
+%s
+
+Länge: 190 bis 200 Wörter in vier oder fünf kurzen Absätzen. Zähle beim Schreiben mit.
+Der Text wird abgelehnt, wenn er unter 180 oder über 200 Wörtern liegt.
+Sprache: Deutsch, A2 mit einfachem B1. Kurze Sätze. Keine englischen Wörter.
+
+Antworte nur mit JSON in dieser Form:
+{
+  "headline": "höchstens sechs einfache Wörter, keine Frage, kein Wortspiel",
+  "dek": "ein kurzer, einfacher Satz",
+  "pull": "ein kurzer Satz aus dem Text, der allein stehen kann",
+  "body": ["Absatz eins", "Absatz zwei"]
+}""" % (
+        stamp,
+        topic["name"],
+        topic["brief"],
+        market,
+        headlines,
+        len(context["sources"]),
+        context["words"],
+        dossier(context),
+    )
+
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": prompt},
+    ]
+
+
+# --------------------------------------------------------------------------
+# OpenRouter
+# --------------------------------------------------------------------------
+
+def strip_reasoning(text):
+    text = str(text or "")
+    text = re.sub(r"<\s*(think|thinking|reasoning)\s*>.*?<\s*/\s*\1\s*>", " ",
+                  text, flags=re.S | re.I)
+    text = re.sub(r"^\s*(thinking|reasoning)\s*:.*?(?=\n\n)", "", text,
+                  flags=re.S | re.I)
+    return re.sub(r"```[a-z]*", "", text).strip()
+
+
+def openrouter_chat(messages, key, model, max_tokens=MAX_TOKENS, timeout=REQUEST_TIMEOUT,
+                    deadline=None, allow_reasoning=False):
+    if deadline is not None:
+        # Ein Aufruf darf nie das ganze Budget überziehen.
+        timeout = max(30, min(timeout, int(deadline - time.time())))
+
+    body = {
+        "model": model,
+        "messages": messages,
+        "temperature": 0.6,
+        "top_p": 0.9,
+        "max_tokens": max_tokens,
+    }
+    if not allow_reasoning:
+        # Freie Endpunkte sind Denkmodelle: sich selbst überlassen verbrauchen
+        # sie das ganze Budget und liefern content: null. Ausgeschaltet bleibt
+        # das Budget für den Text.
+        body["reasoning"] = {"enabled": False}
+    payload = json.dumps(body).encode("utf-8")
+    request = urllib.request.Request(OPENROUTER + "/chat/completions", data=payload, headers={
+        "Authorization": "Bearer " + key,
+        "Content-Type": "application/json",
+        "HTTP-Referer": "http://127.0.0.1:8765",
+        "X-Title": "Deutsch Magazin",
+        "User-Agent": UA,
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            data = json.loads(response.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as error:
+        detail = ""
+        try:
+            detail = error.read().decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            pass
+        low = detail.lower()
+        if error.code == 400 and "reasoning" in low and not allow_reasoning:
+            return openrouter_chat(messages, key, model, max_tokens, timeout,
+                                   deadline, allow_reasoning=True)
+        if error.code in (401, 403):
+            raise MagazineError(
+                "OpenRouter hat diesen Schlüssel abgelehnt. Er hat das richtige Format, ist "
+                "also widerrufen, falsch abgetippt oder kein OpenRouter-Schlüssel.",
+                401, "key-refused")
+        if error.code == 402:
+            raise MagazineError("Das Konto dieses Schlüssels hat kein Guthaben mehr.",
+                                402, "no-credit")
+        if error.code == 404 and ("data policy" in low or "guardrail" in low
+                                  or "privacy" in low):
+            raise MagazineError(privacy_message(), 403, "privacy-block")
+        if error.code == 404 and "not a valid model" in low:
+            raise MagazineError("OpenRouter kennt kein Modell namens %s." % model,
+                                502, "model-missing")
+        if error.code == 404:
+            raise MagazineError("Für das Modell %s gibt es keinen verfügbaren Endpunkt."
+                                % model, 502, "model-blocked")
+        if error.code == 429:
+            if "free-models-per-day" in low or "per-day" in low or "daily" in low:
+                raise MagazineError(daily_limit_message(), 429, "daily-limit")
+            raise MagazineError(
+                "Kurz gedrosselt: freie Modelle erlauben etwa 20 Anfragen pro Minute.",
+                429, "rate-limit")
+        if error.code in (500, 502, 503, 504, 520, 529):
+            raise MagazineError("OpenRouter hat gerade Probleme. Versuche es erneut.",
+                                502, "upstream")
+        if error.code == 400:
+            raise MagazineError("OpenRouter hat die Anfrage abgelehnt: %s" % detail[:200],
+                                502, "upstream")
+        raise MagazineError("OpenRouter antwortete mit %s. %s" % (error.code, detail[:200]),
+                            502, "upstream")
+    except urllib.error.URLError as error:
+        raise MagazineError("OpenRouter war nicht erreichbar: %s" % error.reason,
+                            502, "network")
+    except TimeoutError:
+        raise MagazineError("OpenRouter hat länger als %ds gebraucht." % timeout,
+                            504, "timeout")
+    except json.JSONDecodeError:
+        raise MagazineError("OpenRouter hat etwas geschickt, das kein JSON war.",
+                            502, "upstream")
+
+    choices = data.get("choices") or []
+    if not choices:
+        raise MagazineError("OpenRouter hat keinen Text zurückgegeben. Versuche es erneut.",
+                            502, "upstream")
+    choice = choices[0]
+    content = (choice.get("message") or {}).get("content") or ""
+    if isinstance(content, list):
+        content = " ".join(part.get("text", "") for part in content
+                           if isinstance(part, dict))
+    content = strip_reasoning(content)
+
+    # Doppelt abgesichert: ein Modell, das das Denken nicht abschalten kann,
+    # verbraucht das Budget trotzdem — dann lieber ein größeres Budget als nichts.
+    if not content.strip() and choice.get("finish_reason") == "length" \
+            and max_tokens < RETRY_TOKENS:
+        return openrouter_chat(messages, key, model, RETRY_TOKENS, REQUEST_TIMEOUT,
+                               deadline, allow_reasoning=True)
+    return content
+
+
+# --------------------------------------------------------------------------
+# Der Text
+# --------------------------------------------------------------------------
+
+def merge_stubs(paragraphs, floor=4):
+    """Ein Absatz mit einer oder zwei Zeilen ist meist der Rest eines Schnitts,
+    also wandert er in den Absatz davor. Wortneutral: nur die Umbrüche ändern
+    sich. Bleibt unangetastet, wenn dadurch zu wenige Absätze übrig blieben."""
+    merged = []
+    for part in paragraphs:
+        if merged and words(part) < 30:
+            merged[-1] = (merged[-1] + " " + part).strip()
+        else:
+            merged.append(part)
+    if floor and len(merged) < floor:
+        return list(paragraphs)
+    return merged
+
+
+def ensure_paragraphs(paragraphs, want=4):
+    """Vier oder fünf Absätze, auch wenn das Modell drei geschickt hat: der
+    längste Absatz wird an einer Satzgrenze geteilt. Wortneutral."""
+    body = [part for part in paragraphs if words(part)]
+    while len(body) < want:
+        index = max(range(len(body)), key=lambda i: words(body[i])) if body else -1
+        if index < 0 or words(body[index]) < 34:
+            break
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", body[index]) if s.strip()]
+        if len(sentences) < 2:
+            break
+        middle = len(sentences) // 2
+        body[index:index + 1] = [" ".join(sentences[:middle]),
+                                 " ".join(sentences[middle:])]
+    return body
+
+
+def parse_piece(text):
+    blob = None
+    match = re.search(r"\{.*\}", text or "", re.S)
+    if match:
+        candidate = match.group(0)
+        for attempt in (candidate, candidate.replace("\u201c", '"').replace("\u201d", '"')):
+            try:
+                blob = json.loads(attempt)
+                break
+            except ValueError:
+                blob = None
+
+    if isinstance(blob, dict):
+        headline = clean_text(blob.get("headline"))
+        dek = clean_text(blob.get("dek"))
+        pull = clean_text(blob.get("pull"))
+        raw_body = blob.get("body")
+        if isinstance(raw_body, list):
+            paragraphs = [clean_text(part) for part in raw_body]
+        else:
+            paragraphs = [clean_text(part) for part in str(raw_body or "").split("\n\n")]
+    else:
+        blocks = [clean_text(block) for block in re.split(r"\n\s*\n", text or "")
+                  if clean_text(block)]
+        if not blocks:
+            return None
+        headline = re.sub(r"^[#*\s]+|[#*\s]+$", "", blocks[0])
+        paragraphs = blocks[1:]
+
+    paragraphs = [part for part in paragraphs if words(part) > 3]
+    if not paragraphs:
+        return None
+
+    if len(paragraphs) == 1 and words(paragraphs[0]) > 70:
+        sentences = re.split(r"(?<=[.!?])\s+", paragraphs[0])
+        chunks, current = [], ""
+        for sentence in sentences:
+            if words(current + " " + sentence) > 50 and current:
+                chunks.append(current.strip())
+                current = sentence
+            else:
+                current = (current + " " + sentence).strip()
+        if current:
+            chunks.append(current)
+        paragraphs = chunks
+
+    paragraphs = merge_stubs(paragraphs, floor=4)
+    paragraphs = ensure_paragraphs(paragraphs, want=4)
+
+    return {
+        "headline": headline[:120] or "Die Ausgabe von heute",
+        "dek": dek[:220],
+        "pull": pull[:220],
+        "body": paragraphs,
+        "words": words(" ".join(paragraphs)),
+    }
+
+
+def trim_to_window(paragraphs, high=MAX_WORDS, low=MIN_WORDS):
+    """Ganze Sätze am Ende abschneiden, bis der Text unter `high` liegt.
+
+    Gibt None zurück, wenn kein sauberer Schnitt im Fenster landet, damit der
+    Aufrufer um eine Neufassung bitten kann, statt einen Text falscher Länge
+    auszuliefern.
+    """
+    body = [part for part in paragraphs if words(part)]
+    total = words(" ".join(body))
+    while total > high and body:
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", body[-1]) if s.strip()]
+        if len(sentences) > 1:
+            dropped = sentences[-1]
+            candidate = " ".join(sentences[:-1])
+            if total - words(dropped) >= low:
+                body[-1] = candidate
+                total -= words(dropped)
+                continue
+        if len(body) > 1 and total - words(body[-1]) >= low:
+            total -= words(body[-1])
+            body.pop()
+            continue
+        return None
+    if total > high:
+        return None
+    return merge_stubs(body, floor=4), total
+
+
+def revision_messages(context, piece, direction):
+    topic = TOPICS[context["topic"]]
+    body = "\n\n".join(piece["body"])
+    if direction == "extend":
+        instruction = (
+            "Dieser Entwurf hat %d Wörter und ist zu kurz. Schreibe ihn auf 190–200 Wörter um: "
+            "gleiche Idee, gleicher Anfang, ein konkreter Alltagsbezug mehr, und der letzte "
+            "Absatz sagt mehr. Nicht auffüllen, nicht wiederholen. Deutsch, A2, kurze Sätze."
+            % piece["words"])
+    else:
+        instruction = (
+            "Dieser Entwurf hat %d Wörter und ist zu lang. Kürze ihn auf 190–200 Wörter: "
+            "Adjektive, Füllsätze und Wiederholungen weg, jede Zahl bleibt, vier oder fünf "
+            "Absätze bleiben. Nicht einfach das Ende löschen. Deutsch, A2, kurze Sätze."
+            % piece["words"])
+
+    prompt = """Ressort: %s
+
+%s
+
+Hier ist der Entwurf:
+
+%s
+
+Quellmaterial für jede Einzelheit, die du ergänzt (nichts erfinden, was hier nicht steht):
+
+%s
+
+Antworte nur mit JSON in dieser Form:
+{"headline": "...", "dek": "...", "pull": "...", "body": ["Absatz", "Absatz"]}""" % (
+        topic["name"], instruction, body, dossier(context)[:8000])
+
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": prompt},
+    ]
+
+
+def fit_length(piece, context, key, model, spend, deadline):
+    """180 <= Wörter <= 200 erzwingen, höchstens zwei Überarbeitungen."""
+    if not piece:
+        return None
+
+    # Etwas zu lang: ganze Sätze abschneiden. Klar zu lang oder zu kurz: umschreiben.
+    if MAX_WORDS < piece["words"] <= SOFT_HIGH:
+        trimmed = trim_to_window(piece["body"])
+        if trimmed:
+            piece["body"], piece["words"] = trimmed
+        if MIN_WORDS <= piece["words"] <= MAX_WORDS:
+            return piece
+
+    for _ in range(MAX_REVISIONS):
+        if MIN_WORDS <= piece["words"] <= MAX_WORDS:
+            return piece
+        if not spend():
+            break
+        direction = "extend" if piece["words"] < MIN_WORDS else "compress"
+        try:
+            text = openrouter_chat(revision_messages(context, piece, direction), key, model,
+                                   deadline=deadline)
+        except MagazineError:
+            return piece if MIN_WORDS <= piece["words"] <= MAX_WORDS else None
+        revised = parse_piece(text)
+        if not revised:
+            continue
+        if revised["words"] > MAX_WORDS:
+            trimmed = trim_to_window(revised["body"])
+            if trimmed:
+                revised["body"], revised["words"] = trimmed
+        if MIN_WORDS <= revised["words"] <= MAX_WORDS:
+            return revised
+        piece = revised
+
+    return piece if MIN_WORDS <= piece["words"] <= MAX_WORDS else None
+
+
+# --------------------------------------------------------------------------
+# Einfach genug für A2?
+# --------------------------------------------------------------------------
+
+# Wörter, die aus einem Text sofort einen C1-Text machen: Nomen, die aus Verben
+# gebaut sind, und Abstrakta. Ein A2-Text sagt stattdessen den Satz dahinter.
+ABSTRACT = re.compile(
+    r"^[a-zäöüß][a-zäöüß\-]{5,}(?:ung|heit|keit|schaft|ität|ismus|tion|nis)$",
+    re.I)
+
+# Häufige Alltagswörter, die zufällig so enden und bleiben dürfen.
+A2_NOUNS = {
+    "zeitschrift", "veranstaltung", "untersuchung", "unterhaltung",
+    "information", "situation", "diskussion", "kommunikation", "nation",
+    "polizei", "gesundheit", "krankheit", "sicherheit", "freiheit",
+    "möglichkeit", "wirklichkeit", "gleichheit", "freundschaft",
+    "mannschaft", "wissenschaft", "geschichte", "zeitung", "wohnung",
+    "meinung", "übung", "rechnung", "erfahrung", "wahrheit", "arbeit",
+}
+
+
+def easy_report(piece):
+    """Wie schwer ist der Text für A2? Zählt abstrakte Nomen und Satzlänge."""
+    text = " ".join(piece.get("body") or [])
+    tokens = [w.strip(".,;:!?„“\"'()[]–—-") for w in text.split()]
+    tokens = [w for w in tokens if w]
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    average = len(tokens) / max(1, len(sentences))
+    hard = sorted({w for w in tokens
+                   if ABSTRACT.match(w) and w.lower() not in A2_NOUNS})
+    long_sentences = [s for s in sentences if words(s) > 15]
+    return {
+        "avg": round(average, 1),
+        "hits": hard,
+        "long": long_sentences[:3],
+        "ok": len(hard) <= 1 and average <= 12.5 and len(long_sentences) <= 1,
+    }
+
+
+def hardness(piece):
+    """Je kleiner, desto einfacher. Damit gewinnt die beste Neufassung."""
+    report = easy_report(piece)
+    return len(report["hits"]) + max(0.0, report["avg"] - 12) / 4
+
+
+def simplify_messages(context, piece):
+    topic = TOPICS[context["topic"]]
+    report = easy_report(piece)
+    hard = ", ".join(report["hits"]) or "keine"
+    long_sentences = "\n".join("- %s" % sentence for sentence in report["long"]) or "- keine"
+
+    prompt = """Ressort: %s
+
+Der Text unten ist für Lerner auf A2 zu schwer.
+
+Zu abstrakte Wörter: %s
+Zu lange Sätze:
+%s
+
+Schreibe denselben Text neu: gleiche Fakten, gleiche Zahlen, 190 bis 200 Wörter, vier oder fünf Absätze. Aber in ganz einfachem Deutsch:
+- jeder Satz ein Gedanke, höchstens 12 Wörter
+- konkrete Verben statt abstrakter Nomen (nicht „Ausgrenzung“, sondern „man schließt sie aus“)
+- nur Wörter, die ein Anfänger kennt; ein Fachwort einmal, direkt erklärt
+- Präsens und Perfekt, keine Passivsätze, kein Konjunktiv
+- Überschrift höchstens sechs einfache Wörter, Vorspann ein kurzer einfacher Satz
+
+Hier ist der Text:
+
+%s
+
+Antworte nur mit JSON in dieser Form:
+{"headline": "...", "dek": "...", "pull": "...", "body": ["Absatz", "Absatz"]}""" % (
+        topic["name"], hard, long_sentences, "\n\n".join(piece["body"]))
+
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": prompt},
+    ]
+
+
+def simplify_piece(piece, context, key, model, spend, deadline):
+    """Bis zu zweimal einfacher schreiben lassen, die beste Fassung behalten.
+    Jede Fassung muss im Wortfenster bleiben."""
+    best = piece
+    for _ in range(2):
+        if easy_report(best)["ok"]:
+            break
+        if not spend():
+            break
+        try:
+            text = openrouter_chat(simplify_messages(context, best), key, model,
+                                   deadline=deadline)
+        except MagazineError:
+            break
+        candidate = parse_piece(text)
+        if not candidate:
+            continue
+        if not (MIN_WORDS <= candidate["words"] <= MAX_WORDS):
+            trimmed = trim_to_window(candidate["body"])
+            if not trimmed:
+                continue
+            candidate["body"], candidate["words"] = trimmed
+        if not (MIN_WORDS <= candidate["words"] <= MAX_WORDS):
+            continue
+        if hardness(candidate) < hardness(best):
+            best = candidate
+        if easy_report(best)["ok"]:
+            break
+    return best
+
+
+# --------------------------------------------------------------------------
+# Modellwahl
+# --------------------------------------------------------------------------
+
+MODEL_CACHE = {"at": 0.0, "ids": []}
+
+
+def model_ids():
+    if MODEL_CACHE["ids"] and time.time() - MODEL_CACHE["at"] < 3600:
+        return MODEL_CACHE["ids"]
+    try:
+        raw = http_get(OPENROUTER + "/models", timeout=15, accept="application/json")
+        catalogue = json.loads(decode(raw)).get("data") or []
+        ids = [model.get("id") or "" for model in catalogue]
+    except Exception:  # noqa: BLE001
+        return MODEL_CACHE["ids"]
+    if ids:
+        MODEL_CACHE.update({"at": time.time(), "ids": ids})
+    return ids
+
+
+def resolve_model(preferred=PRIMARY_MODEL):
+    """`nvidia/nemotron-3-ultra:free` ist kein Slug, den OpenRouter führt. Ist der
+    Alias unbekannt, wird der freie Ultra-Endpunkt gesucht, den es wirklich gibt."""
+    ids = model_ids()
+    if not ids or preferred in ids:
+        return preferred
+    base = preferred.split(":")[0]
+    candidates = [slug for slug in ids
+                  if slug.endswith(":free") and slug.split(":")[0].startswith(base)]
+    if candidates:
+        candidates.sort(key=len)
+        return candidates[0]
+    return preferred
+
+
+# --------------------------------------------------------------------------
+# Eine Ausgabe schreiben
+# --------------------------------------------------------------------------
+
+WRITE_BUDGET = 240          # Sekunden Modellarbeit, unter dem Abbruch des Browsers
+
+
+def write_edition(topic_key):
+    started = time.time()
+    context = build_context(topic_key)
+    keys = ready_keys()
+    if not keys:
+        raise no_key_error()
+
+    def time_left():
+        return WRITE_BUDGET - (time.time() - started)
+
+    primary = resolve_model(PRIMARY_MODEL)
+    models = [primary] + ([FALLBACK_MODEL] if FALLBACK_MODEL != primary else [])
+
+    # Ein Schlüsseldurchlauf pro Modell ist die harte Grenze; ein 404 über das
+    # Modell oder die Datenrichtlinie kostet keine Tokens. Überarbeitungen sind
+    # die einzigen Zusatzaufrufe, und nur ein brauchbarer Entwurf bekommt einen.
+    revisions = {"left": MAX_REVISIONS}
+    simplifications = {"left": 2}
+
+    def spend_revision():
+        if revisions["left"] <= 0 or time_left() < 30:
+            return False
+        revisions["left"] -= 1
+        return True
+
+    def spend_easy():
+        if simplifications["left"] <= 0 or time_left() < 30:
+            return False
+        simplifications["left"] -= 1
+        return True
+
+    failures = []
+    for model in models:
+        dead_model = False
+        drafts_failed = 0          # pro Modell: zwei schlechte Entwürfe sperren den Rückfall nicht
+        for entry in rotated(keys):
+            if dead_model or drafts_failed >= 2 or time_left() < 25:
+                break
+            value = entry["value"]
+            try:
+                text = openrouter_chat(build_messages(context), value, model,
+                                       deadline=started + WRITE_BUDGET)
+            except MagazineError as error:
+                failures.append(error)
+                if error.code == "daily-limit":
+                    park_key(value)
+                elif error.code == "rate-limit":
+                    cool_key(value)
+                elif error.code in ("model-missing", "model-blocked"):
+                    dead_model = True
+                continue
+
+            piece = parse_piece(text)
+            if not piece:
+                failures.append(MagazineError(
+                    "Das Modell hat etwas Unbrauchbares zurückgegeben.", 502, "unusable"))
+                drafts_failed += 1
+                continue
+            piece = fit_length(piece, context, value, model, spend_revision,
+                               started + WRITE_BUDGET)
+            if not piece:
+                failures.append(MagazineError(
+                    "Der Entwurf wollte nicht auf 180–200 Wörter kommen.", 502, "length"))
+                drafts_failed += 1
+                continue
+            # Länge stimmt jetzt; danach entscheidet die Sprache, nicht die Uhr.
+            piece = simplify_piece(piece, context, value, model, spend_easy,
+                                   started + WRITE_BUDGET)
+
+            piece.update({
+                "topic": topic_key,
+                "model": model,
+                "key": entry["id"],
+                "keys": len(keys),
+                "at": int(time.time()),
+                "date": utc_day(),
+                "level": "A2 · einfaches B1",
+                "sources": [{
+                    "title": page["title"],
+                    "source": page["source"],
+                    "url": page["url"],
+                    "published": page.get("published", ""),
+                    "words": page["words"],
+                } for page in context["sources"]],
+                "source_words": context["words"],
+                "markets": bool(context["markets"]),
+            })
+            if model == FALLBACK_MODEL and primary != FALLBACK_MODEL:
+                piece["note"] = (
+                    "Die freien Nemotron-Endpunkte sind für diese Konten aus, deshalb lief "
+                    "dieser Text über freies Routing. Schalte „Free model training“ auf "
+                    "openrouter.ai/settings/privacy ein, um Ultra zu nutzen.")
+            return piece
+
+    # Nur dann die Konten beschuldigen, wenn jeder Versuch eine
+    # Datenrichtlinien-Ablehnung war; ein gemischter Lauf heißt, dass einige
+    # Schlüssel schreiben können und der Fehler woanders liegt.
+    if failures and all(error.code == "privacy-block" for error in failures):
+        raise MagazineError(privacy_message(), 403, "privacy-block")
+    if failures and all(error.code == "timeout" for error in failures):
+        raise MagazineError(
+            "Die freien Modelle haben nicht rechtzeitig geantwortet. Versuche es erneut oder "
+            "schalte „Free model training“ auf openrouter.ai/settings/privacy ein.",
+            504, "timeout")
+    if not failures:
+        raise MagazineError("Der Text konnte gerade nicht geschrieben werden.",
+                            502, "upstream")
+
+    priority = ["no-key", "key-shape", "key-refused", "no-credit",
+                "daily-limit", "rate-limit", "length", "unusable", "privacy-block",
+                "upstream", "network", "timeout", "model-blocked"]
+    failures.sort(key=lambda item: priority.index(item.code)
+                  if item.code in priority else 99)
+    raise failures[0]
+
+
+# --------------------------------------------------------------------------
+# Cache
+# --------------------------------------------------------------------------
+
+MEMORY = {}
+CACHE_LOCK = threading.Lock()
+
+# Zwei Instanzen eines serverlosen Hosts teilen keine Festplatte, also muss eine
+# Ausgabe dort liegen, wo beide sie erreichen: ein Redis über HTTP (Upstash, der
+# Speicher hinter Vercels KV-Marktplatz). Sind beide Variablen gesetzt, liest
+# jedes Gerät dieselbe Ausgabe; ohne sie antwortet allein der Festplatten-Cache.
+SHARED_URL = (os.environ.get("UPSTASH_REDIS_REST_URL")
+              or os.environ.get("KV_REST_API_URL") or "").strip().rstrip("/")
+SHARED_TOKEN = (os.environ.get("UPSTASH_REDIS_REST_TOKEN")
+                or os.environ.get("KV_REST_API_TOKEN") or "").strip()
+
+# Eine Ausgabe lebt 24 Stunden ab dem Schreiben — nicht bis Mitternacht.
+FRESH_SECONDS = 24 * 60 * 60
+SHARED_TTL = FRESH_SECONDS
+
+
+def shared_ready():
+    return bool(SHARED_URL and SHARED_TOKEN)
+
+
+def shared_key(topic_key):
+    return "deutsch:magazin:v1:%s" % topic_key
+
+
+def shared_call(command):
+    """Ein Upstash-REST-Befehl, z. B. ["GET", key] oder ["SET", key, value, "EX", 86400]."""
+    body = json.dumps(command, ensure_ascii=False).encode("utf-8")
+    request = urllib.request.Request(
+        SHARED_URL, data=body, method="POST",
+        headers={"Authorization": "Bearer " + SHARED_TOKEN,
+                 "Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=10) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if isinstance(payload, dict) and payload.get("error"):
+        raise RuntimeError(str(payload["error"]))
+    return payload.get("result") if isinstance(payload, dict) else None
+
+
+def shared_read(topic_key):
+    """Die geteilte Ausgabe, oder None. Ein nicht erreichbarer Speicher liest sich leer."""
+    if not shared_ready():
+        return None
+    try:
+        raw = shared_call(["GET", shared_key(topic_key)])
+    except Exception as error:  # noqa: BLE001 - der Festplatten-Cache antwortet weiter
+        sys.stderr.write("shared read failed: %s\n" % error)
+        return None
+    if not raw:
+        return None
+    try:
+        data = json.loads(raw) if isinstance(raw, str) else raw
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def shared_write(topic_key, piece):
+    """Die Ausgabe für 24 Stunden ablegen und ersetzen, was dort stand."""
+    if not shared_ready():
+        return False
+    try:
+        shared_call(["SET", shared_key(topic_key),
+                     json.dumps(piece, ensure_ascii=False), "EX", SHARED_TTL])
+        return True
+    except Exception as error:  # noqa: BLE001 - ein verlorener Speicher darf den Text nicht kosten
+        sys.stderr.write("shared write failed: %s\n" % error)
+        return False
+
+
+def cache_path(topic_key):
+    return CACHE_DIR / ("%s_%s.json" % (utc_day(), topic_key))
+
+
+def still_fresh(data):
+    """Vor weniger als 24 Stunden geschrieben? Die Uhr entscheidet, nicht das Datum."""
+    try:
+        at = int(data.get("at") or 0)
+    except (TypeError, ValueError):
+        return False
+    if not at:
+        return False
+    age = time.time() - at
+    return -600 < age < FRESH_SECONDS      # eine Minute Uhrversatz ist erlaubt
+
+
+def usable_piece(data):
+    """Ein vollständiger, noch frischer Text im harten Wortfenster."""
+    if not isinstance(data, dict) or not data.get("body"):
+        return False
+    if not still_fresh(data):
+        return False
+    try:
+        count = int(data.get("words") or 0)
+    except (TypeError, ValueError):
+        return False
+    return MIN_WORDS <= count <= MAX_WORDS
+
+
+def read_cache(topic_key):
+    """Die gespeicherte Ausgabe eines Ressorts, von jedem Gerät gelesen. Kostet keinen Modellaufruf."""
+    with CACHE_LOCK:
+        ready = MEMORY.get(topic_key)
+    if usable_piece(ready):
+        return dict(ready, cached=True)
+
+    shared = shared_read(topic_key)
+    if usable_piece(shared):
+        with CACHE_LOCK:
+            MEMORY[topic_key] = shared
+        return dict(shared, cached=True)
+
+    try:
+        data = json.loads(cache_path(topic_key).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - eine kalte Instanz ohne Datei ist normal
+        return None
+    if not usable_piece(data):
+        return None          # ein früherer Stand; lieber neu schreiben als ihm trauen
+    with CACHE_LOCK:
+        MEMORY[topic_key] = data
+    return dict(data, cached=True)
+
+
+def write_cache(topic_key, piece):
+    with CACHE_LOCK:
+        MEMORY[topic_key] = piece
+    shared_write(topic_key, piece)
+    try:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        target = cache_path(topic_key)
+        temp = target.with_suffix(".tmp")
+        temp.write_text(json.dumps(piece, ensure_ascii=False, indent=2), encoding="utf-8")
+        temp.replace(target)
+    except OSError:
+        pass
+
+
+def prune_cache(days=3):
+    try:
+        cutoff = time.time() - days * 86400
+        for path in CACHE_DIR.glob("*.json"):
+            if path.stat().st_mtime < cutoff:
+                path.unlink()
+    except OSError:
+        pass
+
+
+# --------------------------------------------------------------------------
+# Die zwei JSON-Routen, geteilt von lokalem Server und gehosteten Funktionen
+# --------------------------------------------------------------------------
+
+def config_payload():
+    """Welche Schlüssel diese Installation sieht, ohne je einen zu zeigen."""
+    states = public_keys()
+    return {
+        "keys": states,
+        "usable": sum(1 for entry in states if entry["state"] == "ok"),
+        "model": PRIMARY_MODEL,
+        "fallback": FALLBACK_MODEL,
+        "min": MIN_WORDS,
+        "max": MAX_WORDS,
+        "level": "A2 · einfaches B1",
+        "desks": [{"id": key, "name": TOPICS[key]["name"]} for key in DESK_ORDER],
+        "shared": shared_ready(),
+        "ttl": FRESH_SECONDS,
+    }, 200
+
+
+def read_payload(topic_key):
+    """Die Ausgabe des Tages für ein Ressort, oder piece: null. Kostet keinen Modellaufruf."""
+    if topic_key not in TOPICS:
+        return {"error": "Unbekanntes Ressort.", "code": "bad-request"}, 400
+    piece = read_cache(topic_key)
+    return {"topic": topic_key, "date": utc_day(), "piece": piece}, 200
+
+
+def write_payload(topic_key, force=False):
+    """Die Ausgabe des Tages schreiben. Die einzige Route, die einen Modellaufruf kostet."""
+    if topic_key not in TOPICS:
+        return {"error": "Unbekanntes Ressort.", "code": "bad-request"}, 400
+
+    # Zwei Geräte, die dasselbe Ressort klicken, warten aufeinander statt beide
+    # zu schreiben: das zweite bekommt die Ausgabe des ersten.
+    with WRITE_LOCKS_GUARD:
+        lock = WRITE_LOCKS.setdefault(topic_key, threading.Lock())
+
+    with lock:
+        if not force:
+            ready = read_cache(topic_key)
+            if ready:
+                return ready, 200
+
+        started = time.time()
+        try:
+            piece = write_edition(topic_key)
+        except MagazineError as error:
+            return {"error": error.message, "code": error.code}, error.status
+        except Exception as error:  # noqa: BLE001 - die Seite soll weiterleben
+            return {"error": "Unerwarteter Fehler: %s" % error, "code": "server"}, 500
+
+        piece["seconds"] = round(time.time() - started, 1)
+        write_cache(topic_key, piece)
+
+    return piece, 200
+
+
+# --------------------------------------------------------------------------
+# HTTP
+# --------------------------------------------------------------------------
+
+class ApiHandler(BaseHTTPRequestHandler):
+    """Nur die JSON-Hälfte, für einen Host, der aus einer Datei eine Funktion macht."""
+
+    def log_message(self, fmt, *args):
+        sys.stderr.write("%s %s\n" % (self.log_date_time_string(), fmt % args))
+
+    def send_json(self, payload, status=200):
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Access-Control-Allow-Origin", ALLOWED_ORIGIN)
+        self.end_headers()
+        try:
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    def send_index(self):
+        body = (ROOT / "index.html").read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    def do_OPTIONS(self):
+        """Ein Browser fragt vorher, bevor er über Origins hinweg POSTet."""
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", ALLOWED_ORIGIN)
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Max-Age", "86400")
+        self.end_headers()
+
+
+class Handler(ApiHandler, SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def list_directory(self, path):
+        """Niemals den Inhalt eines Ordners zeigen: cache/ ist kein Schaufenster."""
+        self.send_json({"error": "Nicht gefunden."}, 404)
+        return None
+
+    # .env hält die Schlüssel und ist keine Seite zum Herunterladen; server.py,
+    # der Cache-Ordner und jede Python-Datei sind genauso privat. Punktdateien
+    # decken .git ab.
+    PRIVATE = ("server.py", "cache", "__pycache__")
+
+    def do_GET(self):
+        parsed = urllib.parse.urlsplit(self.path)
+        path = parsed.path
+
+        private = any(part.startswith(".") or part in self.PRIVATE
+                      for part in path.split("/") if part)
+        if private or path.lower().endswith(".py"):
+            self.send_json({"error": "Nicht gefunden."}, 404)
+            return
+
+        if path == "/api/config":
+            self.send_json(*config_payload())
+            return
+
+        if path == "/api/magazine":
+            topic_key = (urllib.parse.parse_qs(parsed.query).get("topic") or [""])[0]
+            self.send_json(*read_payload(topic_key))
+            return
+
+        if path.startswith("/api/"):
+            self.send_json({"error": "Unbekannter Endpunkt."}, 404)
+            return
+
+        if path in ("/", "/index.html"):
+            self.send_index()
+            return
+
+        return super().do_GET()
+
+    def do_POST(self):
+        path = urllib.parse.urlsplit(self.path).path
+        if path != "/api/magazine":
+            self.send_json({"error": "Unbekannter Endpunkt."}, 404)
+            return
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(length).decode("utf-8", "replace") or "{}")
+        except Exception:  # noqa: BLE001
+            self.send_json({"error": "Ungültige Anfrage.", "code": "bad-request"}, 400)
+            return
+
+        topic_key = str(body.get("topic") or "")
+        self.send_json(*write_payload(topic_key, bool(body.get("force"))))
+
+
+def main():
+    port = 8765
+    args = sys.argv[1:]
+    if "--port" in args:
+        try:
+            port = int(args[args.index("--port") + 1])
+        except (IndexError, ValueError):
+            port = 8765
+
+    # Ein Host setzt PORT und erwartet die Antwort auf allen Schnittstellen;
+    # lokal wird nur die Loopback-Adresse gebunden, damit nichts das Gerät verlässt.
+    port_env = os.environ.get("PORT", "").strip()
+    public = False
+    if port_env:
+        try:
+            chosen = int(port_env)
+        except ValueError:
+            chosen = 0
+        if 0 < chosen < 65536:      # "0" und Unsinn bleiben beim lokalen Standard
+            port = chosen
+            public = True
+    host = os.environ.get("HOST", "").strip() or ("0.0.0.0" if public else "127.0.0.1")
+
+    server = ThreadingHTTPServer((host, port), Handler)
+    server.daemon_threads = True
+    prune_cache()
+    if host in ("127.0.0.1", "localhost", "::1"):
+        print("Deutsch + Magazin  ->  http://127.0.0.1:%d" % port)
+    else:
+        print("Deutsch + Magazin  ->  listening on %s:%d" % (host, port))
+    entries = key_entries()
+    shaped = sum(1 for entry in entries if key_shape(entry["value"]) == "ok")
+    print("Keys: %d distinct, %d shaped like sk-or-v1-" % (len(entries), shaped))
+    print("Model: %s (fallback %s), %d-%d words" % (
+        PRIMARY_MODEL, FALLBACK_MODEL, MIN_WORDS, MAX_WORDS))
+    print("Reader: %s" % ("trafilatura" if trafilatura else "bs4 only"))
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nstopped")
+
+
+if __name__ == "__main__":
+    main()

@@ -5,7 +5,7 @@ Project : Deutsch lernen (static learning site: Home, Thema, Vokabular, Pattern)
 Repo    : https://github.com/luqmanxn/Deutsch
 Live    : https://luqmanxn.github.io/Deutsch/
 Stack   : Plain HTML + CSS + vanilla JS. No framework, no build step, no npm.
-Updated : 2026-11-29
+Updated : 2026-12-03
 
 --------------------------------------------------------------------------------
 1. HOW TO RUN AND DEPLOY
@@ -27,6 +27,43 @@ tag, otherwise browsers keep serving the old copy. This has caused several
 "the fix does not work" reports during development.
 
 --------------------------------------------------------------------------------
+1b. DEPLOYING THE MAGAZIN (GITHUB + VERCEL)
+--------------------------------------------------------------------------------
+The Magazin needs Python (RSS feeds + the model call), so GitHub Pages alone
+cannot serve it. GitHub holds the code, Vercel runs it:
+
+1. Push the site folder to the "main" branch of the GitHub repo.
+   The site lives in the sub-folder Deutsch-main/Deutsch-main/ of this
+   repository, so in Vercel set
+       Root Directory = Deutsch-main/Deutsch-main
+   (or move those files to the repository root first, then leave the field
+   empty).
+
+2. Vercel -> Add New -> Project -> import the repo. Framework Preset: Other.
+   No build command, no output directory: the HTML is served as it is, and
+   every file in api/ becomes a function (/api/config, /api/magazine).
+
+3. Environment variables (Settings -> Environment Variables), for Production
+   and Preview: the same model keys as in .env, e.g.
+       OPENROUTER_KEY_1, OPENROUTER_KEY_2, ...
+   Nothing else is needed: .env, cache/ and _backup/ never leave the machine
+   (.gitignore and .vercelignore both exclude them).
+
+4. Deploy, then open https://<project>.vercel.app/Thema/ -> Magazin.
+   Outside github.io the page calls /api/... on its own origin, so no server
+   address has to be configured for Vercel.
+
+Notes
+- vercel.json gives the two functions 300 s. A cold desk can take a couple of
+  minutes; if the plan caps the duration lower, lower the value. The page then
+  shows its retry card instead of hanging.
+- On Vercel the edition cache lives in /tmp and dies with the instance, so a
+  cold instance writes a desk again. That is expected.
+- GitHub Pages still serves the static pages. For the Magazin there, put the
+  deployed origin into <meta name="magazine-api"> in Thema/index.html; leave
+  that meta empty when Vercel serves the whole site.
+
+--------------------------------------------------------------------------------
 2. FILE MAP
 --------------------------------------------------------------------------------
 index.html                  Home (particles hero + section cards)
@@ -46,6 +83,67 @@ assets/js/home.js           Home-only logic.
 
 Thema/js/                   Thema logic: lesen.js, hoeren.js, schreiben.js,
                             data/reads.js, data/verstehen.js, rote-wolf.js ...
+Thema/js/magazin.js         Magazin: desks, cached reading, on-demand writing
+Thema/css/09-magazin.css   Magazin design (the IELTS magazine sheet)
+server.py                   Magazin backend + static file server
+api/config.py, api/magazine.py   the same two JSON routes as Vercel functions
+requirements.txt            trafilatura + beautifulsoup4 (Magazin only)
+render.yaml, Procfile, vercel.json, .env.example   deploy the Magazin
+cache/                      written editions, gitignored
+
+--------------------------------------------------------------------------------
+2a. DAS MAGAZIN (inside Thema)
+--------------------------------------------------------------------------------
+Where : Thema > Magazin, the fifth pill next to Verstehen / Schreiben /
+        Sprechen / Lesen. There is no separate page.
+What  : Seven desks (Philosophie, Psychologie, Stoizismus, Finanzen,
+        Geopolitik, Technik, Cyber), one text per desk per day. The pill opens
+        the desk list in the sidebar; a desk renders in the detail panel.
+Look  : The IELTS Magazine design, unchanged (Thema/css/09-magazin.css):
+        serif display headline, standfirst, drop cap, letterspaced kicker,
+        pull quote, wire list and the word badge. Only the theme variables are
+        mapped onto this site's light and dark modes.
+Level : German at A2 moving into easy B1, only about 200 words (hard window
+        180-200, counted by the server as len(text.split())). Short sentences,
+        present and perfect tense, everyday words. Abstract nouns
+        (Ausgrenzung, Entwicklung) are replaced by the plain sentence behind
+        them, and the server checks every draft for that before saving it.
+
+How a text is made (server.py):
+  1. the desk's German RSS feeds plus German news queries are read;
+  2. the four to five best articles are fetched and their body prose is
+     extracted with trafilatura (BeautifulSoup as fallback), about 2,000-3,000
+     words of real context - never RSS titles or page chrome;
+  3. Finanzen also gets a Yahoo Finance snapshot (indices, EUR/USD, oil, gold);
+  4. one model call writes it, then the server locks the length (trim at a
+     sentence boundary, or one or two rewrites) and locks the level (one or two
+     simplification passes if the draft is too abstract);
+  5. the result is cached in cache/{JJJJ-MM-TT}_{ressort}.json for 24 hours.
+
+Cost  : Opening Magazin costs zero model calls. A text is written only when a
+        desk is clicked or "Jetzt schreiben"/"Neu schreiben" is pressed, and a
+        saved edition opens in milliseconds.
+
+Wiring: Thema/js/app.js has two Magazine branches - one in setLevel() and one
+        in renderTopics(), both guarded by window.Magazin. The service worker
+        cache name in sw.js is bumped whenever the page changes, otherwise the
+        old HTML keeps being served.
+
+Run locally:
+    cd Deutsch-main
+    python server.py            # http://127.0.0.1:8765, whole site + Magazin
+    pip install -r requirements.txt
+
+Keys: .env beside server.py (copy .env.example), OPENROUTER_KEY_1/2/3. Keys are
+      never sent to the browser.
+
+Deploy: GitHub Pages cannot run Python, so the Magazin needs a host.
+    Render  -> New > Blueprint > this repo (render.yaml), paste the keys.
+    Vercel  -> import the repo, add the same keys; api/*.py answer the routes.
+    Then put the host address in Thema/index.html:
+        <meta name="magazine-api" content="https://<host>">
+    Leave that tag empty when server.py serves the page itself. Never put a key
+    in any page - only the host reads it.
 Vokabular/js/               data/a1-vocabulary.js, b1-vocabulary.js, search ...
 Pattern/js/                 pattern data + rendering.
 Thema/images/reads/         Local copies of the story images (48 JPEGs).

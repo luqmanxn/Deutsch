@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Comfortable reading type for the books (Lesen).
+
+   Before this file the chapter text was 15px on a 27.3px line, stretched over
+   the whole 809px card: about 95 characters per line, which is what made it
+   tiring. Reading is now 17px on a 1.7 line, held to a 62-character measure,
+   with paragraphs that breathe and a chapter heading that is not cramped.
+   ========================================================================== */
+
+body .detail .cafe-reading,
+body .detail .lesson-reader{
+  max-width:62ch!important;
+  font-size:17px!important;
+  line-height:1.7!important;
+  letter-spacing:.004em!important;
+  color:rgba(235,235,245,.86)!important;
+  text-wrap:pretty;
+  -webkit-font-smoothing:antialiased;
+}
+
+body.light .detail .cafe-reading,
+body.light .detail .lesson-reader{
+  color:#3a3a3d!important;
+}
+
+body .detail .cafe-reading p,
+body .detail .lesson-reader p{
+  margin:0 0 1.05em!important;
+}
+
+body .detail .cafe-reading p:last-child,
+body .detail .lesson-reader p:last-child{
+  margin-bottom:0!important;
+}
+
+/* numbered lines inside a chapter */
+body .detail .cafe-reading .cafe-reading-list{
+  display:grid!important;
+  gap:9px!important;
+  margin:0 0 1.05em!important;
+}
+
+/* sub-headings within a chapter */
+body .detail .cafe-reading .cafe-subheading{
+  margin:1.6em 0 .55em!important;
+  font-size:18px!important;
+  line-height:1.35!important;
+  font-weight:700!important;
+  letter-spacing:-.012em!important;
+}
+
+body .detail .cafe-reading .cafe-subheading:first-child{
+  margin-top:0!important;
+}
+
+/* the chapter title — the panel's own h2 rule is stronger, so match its path */
+body .main > .topic-shell > .detail h2.cafe-chapter-heading{
+  max-width:none!important;
+  margin:0 0 18px!important;
+  line-height:1.24!important;
+  letter-spacing:-.018em!important;
+}
+
+body .detail .cafe-chapter-heading + .cafe-chapter-art{
+  margin-top:0!important;
+}
+
+/* a chapter image sits inside the reading measure, never full-bleed */
+body .detail .cafe-chapter-art{
+  max-width:62ch!important;
+  margin:0 0 20px!important;
+  border-radius:16px!important;
+  overflow:hidden!important;
+}
+
+body .detail .cafe-chapter-art img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+}
+
+/* the vocabulary marks must not disturb the line rhythm */
+body .detail .cafe-reading .term-link{
+  text-underline-offset:3px!important;
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width:880px){
+  body .detail .cafe-reading,
+  body .detail .lesson-reader{
+    max-width:none!important;
+    font-size:16px!important;
+    line-height:1.68!important;
+  }
+
+  body .main > .topic-shell > .detail h2.cafe-chapter-heading{
+    margin-bottom:16px!important;
+    line-height:1.28!important;
+  }
+
+  body .detail .cafe-reading .cafe-subheading{
+    font-size:17px!important;
+  }
+}

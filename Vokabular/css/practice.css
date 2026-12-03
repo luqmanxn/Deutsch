@@ -296,11 +296,13 @@
   border:1px solid var(--mw-line-strong);
   background:var(--mw-card);
   color:var(--text);
-}.mw-secondary:hover{background:var(--mw-card-hover)}.mw-ghost{
-  border:1px solid transparent;
-  background:transparent;
-  color:var(--muted);
-}.mw-ghost:hover{background:var(--mw-card);color:var(--text)}.mw-primary:active, .mw-secondary:active, .mw-ghost:active{transform:translateY(1px)}.mw-primary:focus-visible, .mw-secondary:focus-visible, .mw-ghost:focus-visible{
+}.mw-secondary:hover{background:var(--mw-card-hover)}/* Same outline and fill as the vocabulary cards, so "Wörter ansehen" sits in
+   the same visual family as the rest of the practice controls. */
+.mw-ghost{
+  border:1px solid var(--mw-line-strong);
+  background:var(--mw-card);
+  color:var(--text);
+}.mw-ghost:hover{background:var(--mw-card-hover);color:var(--text)}.mw-primary:active, .mw-secondary:active, .mw-ghost:active{transform:translateY(1px)}.mw-primary:focus-visible, .mw-secondary:focus-visible, .mw-ghost:focus-visible{
   outline:2px solid var(--mw-accent);
   outline-offset:2px;
 }.mw-review{

@@ -267,11 +267,34 @@ function patchGoetheHostRendering() {
             if (crimeHost) renderCrimeDramaAdjectives(crimeHost);
             const comparisonHost = detailContainer.querySelector('.comparison-cinema-host');
             if (comparisonHost) renderComparisonCinema(comparisonHost);
+            const gesamtHost = detailContainer.querySelector('.gesamt-host');
+            if (gesamtHost) renderGesamtHosts(gesamtHost);
 
     };
 }
 
 addImportedTopics();
+
+/* One "Gesamt" topic in Verbs, Adjectives and Other, holding the 100 must-know
+   A1–B1 words of that group (js/data/gesamt-*.js). Rows keep the site's
+   [word, meaning, German sentence, English translation] shape. */
+function addGesamtTopics(){
+    const groups = window.GESAMT_A1B1 || {};
+    const targets = [
+        ['verbs', VOCAB_DATA.verbs?.topics, 'Verben'],
+        ['adjectives', VOCAB_DATA.adjectives?.topics, 'Adjektive'],
+        ['adverbs', VOCAB_DATA.other?.topics, 'Adverbien']
+    ];
+    targets.forEach(([key, list, label]) => {
+        if (!Array.isArray(list) || !Array.isArray(groups[key]) || !groups[key].length) return;
+        if (list.some(topic => topic.title === 'Gesamt')) return;
+        list.unshift({
+            title: 'Gesamt',
+            html: `<div class="gesamt-host" data-gesamt="${key}" data-gesamt-label="${label}"></div>`
+        });
+    });
+}
+addGesamtTopics();
 mergeImportedEndings();
 addGoetheA1A2Topics();
 patchGoetheHostRendering();
@@ -425,6 +448,26 @@ function headingEmoji(title){
     window.__headingEmojiAssignments.set(key,preferred);
     window.__headingEmojiUsed.add(preferred);
     return preferred;
+}
+
+/* "Gesamt": the 100-word lists, rendered in the shared four-column table. */
+function renderGesamtHosts(host){
+    host = host || detailContainer.querySelector('.gesamt-host');
+    if (!host) return;
+    const key = host.dataset.gesamt || '';
+    const label = host.dataset.gesamtLabel || '';
+    const rows = ((window.GESAMT_A1B1 || {})[key] || []);
+    if (!rows.length) { host.innerHTML = '<div class="empty">Keine Wörter verfügbar.</div>'; return; }
+    renderSharedVocabularyTable(
+        label ? `Gesamt · ${label}` : 'Gesamt',
+        'Die 100 wichtigsten Wörter (A1–B1) mit Bedeutung, Beispielsatz und englischer Übersetzung.',
+        rows,
+        host
+    );
+    /* A fixed icon per group: the automatic one differs between visits. */
+    const icon = ({verbs:'🔤', adjectives:'✨', adverbs:'⏱️'})[key] || '📚';
+    const heading = host.querySelector('h2');
+    if (heading) heading.textContent = label ? `${icon} Gesamt · ${label}` : `${icon} Gesamt`;
 }
 
 function renderSharedVocabularyTable(title,note,rows,host){host=host||detailContainer;let h=`<h2 class="similar-topic-title">${headingEmoji(title)} ${escapeHtml(title)}</h2><p class="similar-topic-note">${escapeHtml(note)}</p><div class="similar-table-wrap"><table class="similar-table"><thead><tr><th>Word</th><th>Meaning</th><th>Example sentence</th><th aria-label="Audio"></th></tr></thead><tbody>`;rows.forEach(r=>h+=`<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}<span class="similar-example-translation"> ${escapeHtml(r[3])}</span></td><td><button class="similar-speaker" type="button" title="Say the word, then the sentence" data-word="${escapeHtml(r[0])}" data-sentence="${escapeHtml(r[2])}">🔊</button></td></tr>`);h+='</tbody></table></div>';host.innerHTML=h;host.querySelectorAll('.similar-speaker').forEach(b=>b.addEventListener('click',()=>speakSequence(b.dataset.word,b.dataset.sentence)));}
@@ -687,6 +730,10 @@ function renderTopicContent(topic) {
         const comparisonHost = detailContainer.querySelector('.comparison-cinema-host');
         if (comparisonHost) {
             renderComparisonCinema(comparisonHost);
+        }
+        const gesamtHost = detailContainer.querySelector('.gesamt-host');
+        if (gesamtHost) {
+            renderGesamtHosts(gesamtHost);
         }
 
         // Nouns: keep a single relevant category emoji on the content heading.

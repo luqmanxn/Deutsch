@@ -400,43 +400,18 @@ function renderFrankfurtTopic(i){
 
 let lessonBook=-1;
 
-/* On a phone the book list lives in the Themen sheet, so show it there
+/* On a phone the book and chapter list is the Themen card, so open it there
    instead of pointing at a list that is closed. */
 function openPhoneTopics(){
   const shell=document.querySelector('.topic-shell');
   if(!shell) return;
   shell.classList.remove('welcome-only');
-  if(window.matchMedia('(max-width:900px)').matches && typeof toggleMobileTopics==='function'){
-    setTimeout(()=>toggleMobileTopics(true),30);
+  if(!window.matchMedia('(max-width:880px)').matches) return;
+  if(window.SideMenu && typeof window.SideMenu.open==='function'){
+    window.SideMenu.open();
+    return;
   }
-}
-
-/* Phones: the chapter list sits behind the Themen button, and that button is
-   covered by the fixed navigation once a chapter is scrolled. Repeat the
-   chapters as a horizontal capsule row at the top of every chapter, so any
-   chapter is always one tap away. */
-function lessonChapterNav(){
-  if(!window.matchMedia('(max-width:700px)').matches) return '';
-  const list=document.querySelector('#topicButtons');
-  if(!list) return '';
-  const items=[...list.querySelectorAll('.topic-btn')].filter(b=>!/B\u00fccher/.test(b.textContent));
-  if(items.length<2) return '';
-  return '<div class="chapter-strip">'+items.map(b=>{
-    const onclick=b.getAttribute('onclick')||'';
-    const active=b.classList.contains('active')?' active':'';
-    return `<button type="button" class="chapter-chip${active}" onclick="${onclick}">${esc(b.textContent.trim())}</button>`;
-  }).join('')+'</div>';
-}
-
-/* keep the chapter you are reading visible in that row */
-function centerActiveChapterChip(){
-  const strip=document.querySelector('.detail > .chapter-strip');
-  if(!strip) return;
-  const chip=strip.querySelector('.chapter-chip.active');
-  if(!chip) return;
-  const sr=strip.getBoundingClientRect(),cr=chip.getBoundingClientRect();
-  // a title longer than the row starts at the left edge, otherwise centre it
-  strip.scrollLeft += Math.round(cr.left-sr.left-(cr.width>sr.width?4:(sr.width-cr.width)/2));
+  if(typeof toggleMobileTopics==='function') setTimeout(()=>toggleMobileTopics(true),30);
 }
 
 function showLessonBooks(){
@@ -465,11 +440,19 @@ function lessonBookData(i){
   return null;
 }
 
+/* A book is a step, not a shortcut: open the book, show its chapters, and let
+   the reader choose one. Only that choice renders a chapter. */
 function openLessonBook(i){
+  const book=lessonBookData(i);
+  if(!book) return;
   lessonBook=i;
-  current=0;
+  current=-1;
   renderTopics();
-  openTopic(0);
+  const detail=$('#detail');
+  if(detail){
+    detail.innerHTML=`<div class="lesson-guide"><div class="lesson-guide-title">${esc(book.title)}</div><div class="lesson-vocab-note" style="margin:8px 0 0">Wähle ein Kapitel.</div></div>`;
+  }
+  openPhoneTopics();
 }
 
 function normalizeTopicTitle(title, moveEmojiToStart=false){

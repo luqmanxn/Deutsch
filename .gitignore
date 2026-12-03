@@ -4,6 +4,12 @@ tools/
 .cloud-attachments/
 .freebuff/
 
+# Magazin-Redaktion: keys and written editions stay local.
+.env
+cache/
+__pycache__/
+api/__pycache__/
+
 # OS noise
 .DS_Store
 Thumbs.db

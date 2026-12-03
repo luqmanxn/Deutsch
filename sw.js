@@ -1,4 +1,4 @@
-const CACHE = 'deutsch-v1';
+const CACHE = 'deutsch-v18';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html'])));
