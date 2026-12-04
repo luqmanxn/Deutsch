@@ -61,12 +61,12 @@ function openSprechenRecorder(){
 function renderSpeakingRecorder(){
   const panel=$('#detail');
   panel.innerHTML=`<div class="sprechen-recorder"><div class="sprechen-recorder-card">
-    <div class="sprechen-recorder-top"><div><div class="sprechen-recorder-kicker">🗣️ Sprechen</div><h2 class="sprechen-recorder-title">Speak</h2><p class="sprechen-recorder-sub">Record your voice, listen to it, and save your recordings directly in this browser.</p></div></div>
-    <div class="sprechen-recorder-controls"><button id="sprechenRecordBtn" class="sprechen-record-btn" type="button" onclick="toggleSprechenRecording()"><span class="record-dot">●</span> Say something</button><button class="sprechen-secondary-btn" type="button" onclick="clearCurrentSprechenRecording()">↺ Reset</button></div>
-    <div id="sprechenRecorderStatus" class="sprechen-recorder-status">Ready for your first recording.</div>
+    <div class="sprechen-recorder-top"><div><div class="sprechen-recorder-kicker">Sprechen</div><h2 class="sprechen-recorder-title">Sprechen</h2><p class="sprechen-recorder-sub">Nimm dich auf, höre dir zu und speichere die Aufnahme in diesem Browser.</p></div></div>
+    <div class="sprechen-recorder-controls"><button id="sprechenRecordBtn" class="sprechen-record-btn" type="button" onclick="toggleSprechenRecording()"><span class="record-dot">●</span> Aufnahme starten</button><button class="sprechen-secondary-btn" type="button" onclick="clearCurrentSprechenRecording()">↺ Zurücksetzen</button></div>
+    <div id="sprechenRecorderStatus" class="sprechen-recorder-status">Bereit für deine erste Aufnahme.</div>
     <div id="sprechenAudioWrap" class="sprechen-audio-wrap" hidden></div>
     <div id="sprechenSavedSection" class="sprechen-saved-section" hidden><div class="section-title">💾 Saved Recordings</div><div id="sprechenSavedList" class="sprechen-saved-list"></div></div>
-    <div class="sprechen-recorder-help">Note: Your browser will ask for microphone permission the first time you start. Recordings stay on this device until your browser data is cleared.</div>
+    <div class="sprechen-recorder-help">Hinweis: Der Browser fragt beim ersten Start nach dem Mikrofon. Aufnahmen bleiben auf diesem Gerät, bis du die Browserdaten löschst.</div>
   </div></div>`;
   loadSavedSprechenRecordings();
 }
@@ -95,7 +95,7 @@ async function toggleSprechenRecording(){
 }
 function stopSprechenRecording(){
   if(mediaRecorder && mediaRecorder.state!=='inactive') mediaRecorder.stop();
-  const btn=document.getElementById('sprechenRecordBtn'); if(btn){btn.classList.remove('recording');btn.innerHTML='<span class="record-dot">●</span> Say something';}
+  const btn=document.getElementById('sprechenRecordBtn'); if(btn){btn.classList.remove('recording');btn.innerHTML='<span class="record-dot">●</span> Aufnahme starten';}
   setRecorderStatus('Processing recording …');
 }
 function showCurrentSprechenRecording(blob,name,type){

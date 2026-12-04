@@ -35,10 +35,6 @@ body.light .mz{
    Magazine is open, so Thema's own detail headings stay as they are. */
 .detail[data-magazin] h2{
   margin:0 0 8px;
-  font-size:26px;
-  line-height:1.12;
-  font-weight:700;
-  letter-spacing:-.032em;
   color:var(--text);
 }
 body.light .detail[data-magazin] h2{color:#1d1d1f}
@@ -210,78 +206,105 @@ body.light .mz-status.is-error{
   opacity:.35;
 }
 
-/* ---------- the piece ---------- */
+/* ---------- the piece: one column, 62–68 characters, like a printed page ---------- */
 
-.mz-kicker{
-  margin:26px 0 0;
-  font-size:12px;
-  letter-spacing:.12em;
+.mz-article{
+  max-width:100%;
+  margin:0;
+  padding:0;
+  text-align:left;
+}
+
+body .detail .mz-article .mz-kicker{
+  margin:24px 0 0;
+  font-family:Lexend,"Open Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:11px;
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--blue);
 }
 
-.mz-head{
-  max-width:26ch;
-  margin:10px 0 0;
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  font-size:clamp(28px,4vw,42px);
+body .detail .mz-article .mz-head{
+  max-width:24ch;
+  margin:12px 0 0;
+  font-family:"EB Garamond",Georgia,serif;
+  font-size:clamp(32px,3.8vw,46px);
   font-weight:600;
-  line-height:1.08;
-  letter-spacing:-.015em;
+  line-height:1.02;
+  letter-spacing:-.008em;
   color:var(--text);
 }
 
-.mz-dek{
+body .detail .mz-article .mz-dek{
+  max-width:54ch;
   margin:14px 0 0;
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-family:"EB Garamond",Georgia,serif;
   font-size:19px;
-  line-height:1.5;
+  font-weight:400;
+  line-height:1.45;
   color:var(--text-2);
 }
 
-.mz-text{
+body .detail .mz-article .mz-text{
   margin-top:26px;
 }
 
-.mz-para{
-  margin:0 0 20px;
-  font-size:17.5px;
-  line-height:1.75;
+body .detail .mz-article .mz-para{
+  margin:0 0 22px;
+  font-family:Lexend,"Open Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:18px;
+  font-weight:400;
+  line-height:1.7;
   color:var(--text);
+  text-align:justify;
+  text-justify:inter-word;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
 }
 
-.mz-para:first-child::first-letter{
+body .detail .mz-article .mz-para:first-child::first-letter{
   float:left;
-  padding:6px 8px 0 0;
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  font-size:54px;
-  line-height:.82;
+  padding:5px 9px 0 0;
+  font-family:"EB Garamond",Georgia,serif;
+  font-size:60px;
+  font-weight:500;
+  line-height:.78;
   color:var(--text);
 }
 
-.mz-pull{
-  margin:26px 0 26px;
-  padding-left:18px;
+body .detail .mz-article .mz-pull{
+  margin:30px 0;
+  padding-left:20px;
   border-left:2px solid var(--blue);
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  font-size:21px;
-  line-height:1.45;
+  font-family:"EB Garamond",Georgia,serif;
+  font-size:24px;
+  font-weight:500;
+  line-height:1.36;
   color:var(--text);
+  text-align:left;
+  hyphens:none;
 }
 
 /* ---------- wires ---------- */
 
+/* ---------- wires: small and quiet ---------- */
+
 .mz-src{
-  margin-top:34px;
-  padding-top:18px;
+  margin-top:36px;
+  padding-top:16px;
   border-top:1px solid var(--line);
+  font-family:Lexend,"Open Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 
 .mz-src h4{
-  margin:0 0 10px;
-  font-size:11.5px;
+  margin:0 0 8px;
+  font-size:11px;
   font-weight:600;
-  letter-spacing:.1em;
+  letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--text-3);
 }
@@ -334,26 +357,10 @@ body.light .mz-status.is-error{
   color:var(--text-3);
 }
 
-.mz-foot{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:baseline;
-  gap:4px 10px;
-  margin:26px 0 0;
-  padding-top:14px;
-  font-size:12px;
-  color:var(--text-3);
-  border-top:1px solid var(--line);
-}
-
-.mz-badge{
-  letter-spacing:.04em;
-  color:var(--text-2);
-}
-
-.mz-foot-meta{
-  font-size:11.5px;
-  color:var(--text-3);
+/* Word count, level, model and key stay in the markup for checks, never on the
+   page. */
+.mz-data{
+  display:none!important;
 }
 
 .mz-note{
@@ -367,12 +374,7 @@ body.light .mz-status.is-error{
   border-radius:0 6px 6px 0;
 }
 
-.mz-src-note{
-  font-weight:400;
-  letter-spacing:0;
-  text-transform:none;
-  color:var(--text-3);
-}
+
 
 /* ---------- desk dots in Thema's sidebar ---------- */
 
@@ -415,16 +417,70 @@ body.light .mz-status.is-error{
     width:100%;
   }
 
-  .mz-para{
-    font-size:16.5px;
-    line-height:1.72;
+  .mz-article{
+    max-width:none;
   }
 
-  .mz-para:first-child::first-letter{
-    font-size:46px;
+  body .detail .mz-article .mz-head{
+    max-width:none;
+    font-size:28px;
+    line-height:1.1;
+    margin-bottom:0;
   }
 
-  .mz-pull{
-    font-size:19px;
+  body .detail .mz-article .mz-dek{
+    max-width:none;
+    font-size:17px;
   }
+
+  body .detail .mz-article .mz-text{
+    margin-top:22px;
+  }
+
+  body .detail .mz-article .mz-para{
+    font-size:17px;
+    line-height:1.7;
+    margin-bottom:20px;
+  }
+
+  body .detail .mz-article .mz-para:first-child::first-letter{
+    font-size:48px;
+    padding:4px 7px 0 0;
+  }
+
+  body .detail .mz-article .mz-pull{
+    margin:26px 0;
+    padding-left:16px;
+    font-size:20px;
+    line-height:1.4;
+  }
+
+  body .detail .mz-src li{
+    font-size:13px;
+  }
+
+  body .detail .mz-src h4{
+    font-size:11px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   mobile-design.css sets 16px/1.62 on every ".detail p" and 19px on every
+   ".detail h3" with !important. The article keeps its own serif type.
+   -------------------------------------------------------------------------- */
+
+body .detail .mz-article .mz-kicker{font-size:11.5px!important;line-height:1.4!important}
+body .detail .mz-article .mz-head{font-size:clamp(30px,3.6vw,44px)!important;line-height:1.05!important}
+body .detail .mz-article .mz-dek{font-size:19px!important;line-height:1.45!important}
+body .detail .mz-article .mz-para{font-size:18px!important;line-height:1.7!important}
+body .detail .mz-article .mz-pull{font-size:22px!important;line-height:1.42!important}
+body .detail .mz-src li{font-size:13.5px!important;line-height:1.5!important}
+body .detail .mz-src h4{font-size:11px!important}
+
+@media (max-width:640px){
+  body .detail .mz-article .mz-head{font-size:28px!important;line-height:1.1!important}
+  body .detail .mz-article .mz-dek{font-size:17px!important}
+  body .detail .mz-article .mz-para{font-size:17px!important;line-height:1.7!important;margin-bottom:20px!important}
+  body .detail .mz-article .mz-pull{font-size:20px!important;line-height:1.4!important}
+  body .detail .mz-src li{font-size:13px!important}
 }

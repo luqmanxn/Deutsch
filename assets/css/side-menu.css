@@ -109,7 +109,6 @@ body .main > .topic-shell > .topic-list .pattern-topic{
   border-radius:12px!important;
   background:transparent!important;
   color:#c7c7cc!important;
-  font-family:inherit!important;
   font-size:12.5px!important;
   font-weight:400!important;
   line-height:1.35!important;
@@ -183,10 +182,6 @@ body.light .main > .topic-shell > .detail#detail{
 
 body .main > .topic-shell > .detail#detail h2{
   margin:0 0 8px!important;
-  font-size:26px!important;
-  line-height:1.12!important;
-  font-weight:700!important;
-  letter-spacing:-.032em!important;
 }
 
 body .main > .topic-shell > .detail#detail .lead{
@@ -244,8 +239,7 @@ body.light .main > .topic-shell > .detail#detail .lead{
     border-radius:50%!important;
     background:rgba(118,118,128,.22)!important;
     color:#a1a1a6!important;
-    font-family:inherit!important;
-    font-size:14px!important;
+      font-size:14px!important;
     font-weight:400!important;
     line-height:1!important;
     cursor:pointer!important;
@@ -287,9 +281,6 @@ body.light .main > .topic-shell > .detail#detail .lead{
     scroll-margin-top:112px!important;
   }
 
-  body .main > .topic-shell > .detail#detail h2{
-    font-size:23px!important;
-  }
 }
 
 /* the Magazine's desk dot needs its own right gutter on top of the item padding */

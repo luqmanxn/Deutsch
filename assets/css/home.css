@@ -269,7 +269,6 @@
   --apple-shadow-dark:0 18px 50px rgba(0,0,0,.22);
   --apple-shadow-light:0 18px 50px rgba(30,40,60,.10);
 }html{scroll-behavior:smooth}body{
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif !important;
   letter-spacing:-.012em;
   background:
     radial-gradient(circle at 50% -10%,rgba(255,255,255,.045),transparent 32%),

@@ -96,15 +96,9 @@
   body .detail .lesson-reader-shell,
   body .detail .speaking-section{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
 
-  /* ---- type: tight display, comfortable reading ---- */
-  body .detail h2{font-size:26px!important;line-height:1.15!important;letter-spacing:-.02em!important;margin:0 0 12px!important}
-  body .detail h3{font-size:19px!important;line-height:1.3!important;letter-spacing:-.01em!important;margin:22px 0 8px!important}
-  body .detail h4{font-size:16px!important;line-height:1.35!important;letter-spacing:0!important}
-  body .detail p,
-  body .detail li{font-size:16px!important;line-height:1.62!important}
-  body .detail .section-title,
-  body .detail .speaking-section-title,
-  body .detail .lesson-translation-title{font-size:11px!important;letter-spacing:.08em!important;color:var(--muted)!important}
+  /* ---- type: the scale comes from assets/css/type-system.css ---- */
+  body .detail h2{margin:0 0 12px!important}
+  body .detail h3{margin:22px 0 8px!important}
 
   /* ---- rows and cards inside the content: 44px targets, hairline dividers ---- */
   body .detail .table-wrap,
@@ -116,8 +110,6 @@
   body .detail .verb-table-wrap,
   body .detail .adj-reference-wrap,
   body .detail .vocab-grid{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-  body .detail .vocab-de{font-size:15px!important;line-height:1.4!important}
-  body .detail .vocab-en{font-size:13px!important;line-height:1.45!important;color:var(--muted)!important}
   body .detail .back,
   body .detail .lesson-translate-btn{min-height:36px!important;border-radius:999px!important}
 

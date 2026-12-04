@@ -347,7 +347,8 @@ function renderCafeTopic(i){
   const isChapter=i>=1 && i<=10;
   const parsed=isChapter?parseCafeExercise(t.content,i):{main:t.content,exercise:[]};
   const chapterText=parsed.main.replace(/\*\*/g,'').replace(/^#\s+[^\n]*\n*/,'').replace(/\n+/g,' ');
-  return `${level==='lesen'?'<button class="back" onclick="showLessonBooks()">← Bücher</button>':''}<h2 class="cafe-chapter-heading" onclick='speak(${JSON.stringify(chapterText)})' title="Kapitel anhören">${esc(normalizeTopicTitle(cafeDisplayTitle(t.title),true))}</h2>${renderCafeChapterArt(i,t.title)}<div class="cafe-reading">${renderCafeContent(parsed.main,isChapter)}</div>${renderCafeExercise(parsed.exercise)}`;
+  const kicker=isChapter?`Kapitel ${i}`:'Einführung';
+  return `${level==='lesen'?'<button class="back" onclick="showLessonBooks()">← Bücher</button><div class="lesson-book-heading">Café in Berlin · ' + kicker + '</div>':''}<h2 class="cafe-chapter-heading" onclick='speak(${JSON.stringify(chapterText)})' title="Kapitel anhören">${esc(normalizeTopicTitle(cafeDisplayTitle(t.title),true))}</h2>${renderCafeChapterArt(i,t.title)}<div class="cafe-reading">${renderCafeContent(parsed.main,isChapter)}</div>${renderCafeExercise(parsed.exercise)}`;
 }
 
 
@@ -395,7 +396,8 @@ function renderFrankfurtTopic(i){
   const parsed=isChapter?parseBookExercise(t.content,FRANKFURT_ANSWERS[i]||[]):{main:t.content,exercise:[]};
   const chapterText=parsed.main.replace(/\*\*/g,'').replace(/^#\s+[^\n]*\n*/,'').replace(/\n+/g,' ');
   const label=normalizeTopicTitle(isChapter?cafeDisplayTitle(t.title):t.title,true);
-  return `${level==='lesen'?'<button class="back" onclick="showLessonBooks()">← Bücher</button>':''}<h2 class="cafe-chapter-heading" onclick='speak(${JSON.stringify(chapterText)})' title="Text anhören">${esc(label)}</h2><div class="cafe-reading">${renderFrankfurtContent(parsed.main,isChapter?(FRANKFURT_HIGHLIGHTS[i-1]||[]):[])}</div>${renderCafeExercise(parsed.exercise)}`;
+  const kicker=isChapter?`Kapitel ${i}`:'Einführung';
+  return `${level==='lesen'?'<button class="back" onclick="showLessonBooks()">← Bücher</button><div class="lesson-book-heading">Ferien in Frankfurt · ' + kicker + '</div>':''}<h2 class="cafe-chapter-heading" onclick='speak(${JSON.stringify(chapterText)})' title="Text anhören">${esc(label)}</h2><div class="cafe-reading">${renderFrankfurtContent(parsed.main,isChapter?(FRANKFURT_HIGHLIGHTS[i-1]||[]):[])}</div>${renderCafeExercise(parsed.exercise)}`;
 }
 
 let lessonBook=-1;

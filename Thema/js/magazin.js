@@ -164,37 +164,38 @@
       return index === 1 ? out + pull : out;
     }).join('');
 
+    /* A quiet wire list, the way a magazine ends a page. */
     var sources = (piece.sources || []).map(function (item) {
       var href = safeUrl(item.url);
       var label = href
         ? '<a href="' + href + '" target="_blank" rel="noopener">' + esc(item.title) + '</a>'
         : esc(item.title);
-      var meta = [item.source, item.published, item.words ? item.words + ' Wörter gelesen' : '']
-        .filter(Boolean).map(esc).join(' · ');
+      var meta = [item.source, item.published].filter(Boolean).map(esc).join(' · ');
       return '<li>' + label + (meta ? '<span class="mz-meta">' + meta + '</span>' : '') + '</li>';
     }).join('');
 
-    var read = Number(piece.source_words || 0);
-    var head = sources
-      ? '<div class="mz-src"><h4>Quellen' + (read
-          ? ' <span class="mz-src-note">' + read.toLocaleString('de-DE') + ' Wörter gelesen</span>'
-          : '') + '</h4><ul>' + sources + '</ul></div>'
-      : '';
+    var head = sources ? '<div class="mz-src"><h4>Quellen</h4><ul>' + sources + '</ul></div>' : '';
 
     var note = piece.note ? '<p class="mz-note">' + esc(piece.note) + '</p>' : '';
-    var meta = [piece.cached ? 'für alle Geräte gespeichert' : '',
-      piece.model ? esc(piece.model) : '',
-      piece.key ? 'Schlüssel ' + esc(piece.key) : ''].filter(Boolean).join(' · ');
 
-    return '<p class="mz-kicker">' +
+    /* The count, the level, the model and the key stay in the page for checks;
+       the reader never sees them. */
+    var data = '<div class="mz-data" hidden' +
+      ' data-words="' + Number(piece.words || 0) + '"' +
+      ' data-level="A2–B1"' +
+      ' data-cached="' + (piece.cached ? '1' : '0') + '"' +
+      (piece.model ? ' data-model="' + esc(piece.model) + '"' : '') +
+      (piece.key ? ' data-key="' + esc(piece.key) + '"' : '') +
+      (piece.source_words ? ' data-source-words="' + Number(piece.source_words) + '"' : '') +
+      '></div>';
+
+    return '<article class="mz-article" lang="de">' +
+      '<p class="mz-kicker">' +
       esc(byId[piece.topic] ? byId[piece.topic].name : '') + ' · ' + dayLabel() + '</p>' +
       '<h3 class="mz-head">' + esc(piece.headline) + '</h3>' +
       (piece.dek ? '<p class="mz-dek">' + esc(piece.dek) + '</p>' : '') +
       '<div class="mz-text">' + body + '</div>' +
-      note + head +
-      '<p class="mz-foot"><span class="mz-badge">' + Number(piece.words || 0) +
-      ' Wörter · A2–B1</span>' +
-      (meta ? '<span class="mz-foot-meta">' + meta + '</span>' : '') + '</p>';
+      note + head + data + '</article>';
   }
 
   /* ---------- drawing ---------- */

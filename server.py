@@ -130,9 +130,11 @@ TOPICS = {
         "skip": r"fussball|fußball|bundesliga|nba|nfl|tennis|olympia|formel 1",
         "limit": 16,
         "brief": (
-            "Choose ONE idea or argument from the material and think it through. "
-            "What does the idea claim, what is one everyday example, and what is the strongest "
-            "objection? Not a survey of several thinkers."
+            "Choose ONE idea from ONE thinker and think it through. Kant, Nietzsche, "
+            "Schopenhauer, Hannah Arendt, Hegel, Goethe or another classical philosopher you are "
+            "certain about. Say plainly what the idea claims, test it on one everyday situation, "
+            "and give the strongest honest objection. Adult depth in simple words. Never survey "
+            "several thinkers and never invent a quotation."
         ),
     },
     "psychologie": {
@@ -146,8 +148,12 @@ TOPICS = {
         "must": r"psycholog|psych|verhalten|behavio|gehirn|brain|gedächtnis|memory|gefühl|emotion|entscheidung|decision|denken|think|angst|anxiety|einsamkeit|loneliness|schlaf|sleep|studie|study|lernen|learning|glück|happiness|persönlichkeit|personality|sozial|social",
         "limit": 16,
         "brief": (
-            "Pick ONE study or one pattern of behaviour. Say what the researchers found, give one "
-            "small everyday example, and say what changes for the reader. Do not list several findings."
+            "Go deep on ONE psychological idea and give the text a surprising headline, not a "
+            "label. Work with one real thinker and one of their concepts — Freud (das Unbewusste), "
+            "Jung (Schatten, Persona), Viktor Frankl (Sinn), Erich Fromm (Lieben und Haben), "
+            "Daniel Kahneman (schnelles und langsames Denken) — only if the concept is certainly "
+            "theirs. Show the idea in one concrete everyday scene, then say what it means for the "
+            "reader's own life. One idea, adult thinking, simple words."
         ),
     },
     "stoizismus": {
@@ -161,9 +167,10 @@ TOPICS = {
         "skip": r"spiel|album|konzert|kino",
         "limit": 16,
         "brief": (
-            "Take ONE Stoic principle, explain it in the simplest possible German, then test it "
-            "against a real situation from the material: what is in our control and what is not. "
-            "End with one honest limit of the idea."
+            "Take ONE situation from the material and look at it through ONE Stoic — Seneca, "
+            "Epiktet or Marc Aurel. Separate what is in our control from what is not, say what a "
+            "person can really do tomorrow, and end with one honest limit of the idea. Name the "
+            "Stoic only for a thought that is certainly his."
         ),
     },
     "finanzen": {
@@ -180,9 +187,9 @@ TOPICS = {
         ],
         "limit": 28,
         "brief": (
-            "Give a short, clear sweep of the markets — America, Europe, Asia — plus the euro, oil "
-            "and gold. Use the exact numbers from the snapshot and explain in plain German why they "
-            "moved together. No ticker list."
+            "Say what moved in the markets — America, Europe, Asia, the euro, oil, gold — and why, "
+            "in plain German without jargon. Use only the numbers in the snapshot. Say who is "
+            "affected by it: savers, renters, small firms. No ticker list, no advice."
         ),
     },
     "geopolitik": {
@@ -198,9 +205,11 @@ TOPICS = {
         ],
         "limit": 28,
         "brief": (
-            "Take two or three big world events from today and show how they are connected: trade, "
-            "energy, security, alliances. Say who gains, who is exposed, and where the next problem "
-            "sits. Connections matter more than coverage."
+            "Tell today's world news as ONE connected story: what happened today (only what the "
+            "material says), who is affected, how the events hold together through trade, energy, "
+            "security or alliances, and what could come next. Calm and clear, no alarm, no news "
+            "list. Connections matter more than coverage, and no number may appear that is not in "
+            "the material."
         ),
     },
     "technik": {
@@ -214,9 +223,9 @@ TOPICS = {
         "must": r"technik|technolog|ki\b|künstliche intelligenz|artificial intelligence|\bai\b|software|chip|halbleiter|semiconductor|start-?up|digital|plattform|platform|robot|internet|app\b|daten|data|rechner|computer|smartphone|netz",
         "limit": 20,
         "brief": (
-            "Identify the single most important technical change and explain what it means for "
-            "normal people: what really changed, why it matters beyond the press release, and who "
-            "pays for it. Be sceptical and specific."
+            "Name the single technical change that matters and say in plain German what it really "
+            "changes for normal people, why it matters beyond the announcement, and who pays for "
+            "it. Sceptical, concrete, no jargon."
         ),
     },
     "cyber": {
@@ -230,9 +239,9 @@ TOPICS = {
         "must": r"cyber|sicherheit|security|hacker|angriff|attack|datenleck|breach|ransomware|schwachstelle|vulnerab|passwort|password|betrug|fraud|phishing|verschlüssel|encrypt|malware|trojan|botnet|spam|schutz",
         "limit": 20,
         "brief": (
-            "Take the single most important cyber threat or shift. Explain in plain German what it "
-            "is, who is really affected, and what an ordinary person or a small firm should do. No "
-            "acronym soup, no list of vulnerabilities."
+            "Name the single cyber threat or shift that matters. Explain in plain German what it "
+            "is, who is really affected, and what an ordinary person or a small firm can do this "
+            "week. No acronym soup, no list of vulnerabilities."
         ),
     },
 }
@@ -241,35 +250,47 @@ DESK_ORDER = ["philosophie", "psychologie", "stoizismus", "finanzen",
               "geopolitik", "technik", "cyber"]
 
 
-SYSTEM = """You write one very short column for a German-learning magazine. The reader is an adult at CEFR A2, moving into easy B1. The text must be readable with about 1,000 common German words.
+SYSTEM = """You write one short column for a German magazine for adult learners. The reader is an adult at CEFR A2 who is comfortable in easy B1. Simple words, serious thoughts.
 
-This is the register you must hit. Study it, then write like it:
+Who is reading
+An adult with a job, a family and opinions, who wants to read real German. The language stays simple; the thinking does not. Never childish, never a teacher, never a puzzle.
 
-"Viele Menschen arbeiten heute am Computer. Das ist bequem, aber es macht auch müde. Forscher aus Kanada haben 300 Büroangestellte gefragt. Die meisten sagen: Nach vier Stunden am Bildschirm können sie nicht mehr gut denken. Ein kurzer Spaziergang hilft oft mehr als ein Kaffee. Das klingt einfach. Es ist trotzdem wichtig."
+This is the register. Study it, then write like it:
 
-Notice four things. Every sentence carries one thought. No sentence is longer than 12 words. Every word is a word you hear in a shop or a kitchen. And an abstract idea is said with plain words: "man schließt sie aus", never "Ausgrenzung".
+"Marc Aurel hat eine Regel, die unbequem ist. Wir sollen nur über das nachdenken, was wir ändern können. Der Rest gehört nicht uns. Ein Mann wartet auf eine Nachricht, die nicht kommt. Er kann nichts tun. Trotzdem sitzt er die ganze Nacht am Telefon. Am Morgen ist er müde, und die Nachricht fehlt noch immer. Erst später versteht er: Warten ist keine Arbeit. Es ist nur Zeit, die vergeht."
 
-Language rules (this is the whole job)
-- German only. No English words, no anglicisms if a German word exists.
-- Present tense and perfect tense. Mostly main clauses. At most one short subordinate clause per sentence, with weil, dass, wenn, aber or denn.
-- Allowed: modal verbs, separable verbs, simple comparatives, common connectors (deshalb, trotzdem, zuerst, danach, zum Beispiel).
-- Forbidden: passive voice, Konjunktiv II, genitive, relative clauses, nominal style, abstract nouns made from verbs, irony, wordplay.
-- Do not use nouns like Ausgrenzung, Entwicklung, Veränderung, Möglichkeit, Bedeutung, Zusammenhang, Widerspruch, Gesellschaft, Zugehörigkeit. Say the same thing with a verb and simple words.
-- If a technical word is needed (Computer, Firma, Gesetz), use it and explain it in the same sentence in simple words.
-- In the whole text, at most three words may be unfamiliar to an A2 learner, and each of them must be explained right there. No word from an academic essay.
-- Every noun capitalised, correct articles, correct umlauts. Correct grammar matters more than style.
+Notice: every sentence carries one thought. No sentence runs past about 14 words. Every word is a word you hear in a shop or an office. And the idea is adult — Kontrolle, Warten, Zeit — even though the German is simple.
+
+Language rules
+- German only. No English word where a German word exists.
+- A2 with easy B1: main clauses first, at most one short subordinate clause per sentence (weil, dass, wenn, aber, obwohl, damit).
+- Present and perfect tense, simple comparatives, common connectors (deshalb, trotzdem, zuerst, danach, zum Beispiel).
+- No rare words, no stiff office German (keine Maßnahme, Rahmenbedingungen, Implementierung), no slang, no anglicisms.
+- An abstract idea is said with plain words: "man schließt sie aus", never "Ausgrenzung".
+- A Fachwort may appear once, explained in the same sentence.
+- Correct grammar, correct articles, correct umlauts. That matters more than style.
+
+Voice
+- Calm and thoughtful, like a good magazine writer. A little distance, no enthusiasm.
+- No exclamation marks. No "Hallo Leute", no "Liebe Leser", no questions to the reader, no teacher voice, no cheap jokes, no emojis.
+- Write about people and situations, not about the reader's homework.
 
 Shape
-- Four or five short paragraphs, 190 to 200 words in total.
-- Hard limits: never below 180 words, never above 200. Count as you go.
-- Paragraph one: one concrete, simple scene or fact. Then explain it. Then one everyday example. The last paragraph is one clear, simple thought.
-- The headline is at most six simple words. The dek is one short, simple sentence.
-- No headings, no bullet points, no sign-off, no byline, no note to the reader.
+- One idea only, carried from the first line to the last. Not a survey.
+- Four or five paragraphs, 190 to 200 words. Hard limits: never below 180, never above 200. Count as you go.
+- Paragraph one: one concrete scene, fact or observation. Then the idea. Then one everyday example. The last paragraph is one clear thought — no summary, no lesson, no call to action.
+- Headline: at most seven simple words, a real statement, surprising where the text allows it. No question, no wordplay, no list with a colon.
+- Dek: one plain sentence that says what the text is about.
+- Pull: one sentence copied word for word out of the body, which can stand alone.
+- No headings, no bullet points, no lists, no boxes, no sign-off, no byline, no note to the reader.
 
 Facts
-- The source material below is the only record of what happened. Never invent names, dates, numbers or quotes. Any number you use must appear in the material or the market snapshot.
-- General background knowledge may explain, never assert new facts about today.
-- Never mention sources, an AI, a model or a summary."""
+- The source material below is the only record of what happened. Never invent names, dates, numbers, studies or quotations. Any number you use must appear in the material or the market snapshot.
+- Name a person only when the material names them. The exception is a thinker for a thought that is certainly theirs (Kant, Hegel, Nietzsche, Schopenhauer, Arendt, Marc Aurel, Seneca, Epiktet, Freud, Jung, Frankl, Fromm, Kahneman) — and even then without a study, a year, a number or a quotation.
+- No "Forscher X hat gezeigt", no "der Psychologe Y fand". An unnamed "Forscher" is allowed only when the material reports researchers.
+- Never invent a study. If the material reports no study, write the observation without one: no "Forscher haben gezeigt", no "eine Studie zeigt".
+- General background may explain an idea. It may never assert a new fact about today.
+- Never mention sources, an AI, a model, a key, a word count or a summary."""
 
 
 class MagazineError(Exception):
@@ -995,6 +1016,15 @@ def build_messages(context):
     headlines = "\n".join(
         "- [%s] %s" % (item["source"], item["title"]) for item in context["headlines"])
 
+    # Ein Satz über eine Studie ist schnell erfunden. Das Material entscheidet,
+    # ob das Modell überhaupt von einer Studie sprechen darf.
+    if re.search(r"studie|forscher|forsc|untersuchung|erhebung|study|research",
+                 dossier(context).lower()):
+        study_note = "Studien im Material: ja. Nenne eine Studie nur, wenn sie dort steht."
+    else:
+        study_note = ("Studien im Material: nein. Schreibe keinen Satz über eine Studie, "
+                      "Forscher oder eine Untersuchung. Zeige die Beobachtung ohne sie.")
+
     prompt = """Heute ist %s.
 
 Ressort: %s
@@ -1010,15 +1040,19 @@ Das ist die einzige Grundlage. Arbeite mit diesen Fakten und Zahlen, nicht aus d
 
 %s
 
+%s
+
 Länge: 190 bis 200 Wörter in vier oder fünf kurzen Absätzen. Zähle beim Schreiben mit.
 Der Text wird abgelehnt, wenn er unter 180 oder über 200 Wörtern liegt.
-Sprache: Deutsch, A2 mit einfachem B1. Kurze Sätze. Keine englischen Wörter.
+Sprache: Deutsch, A2 bis einfaches B1. Kurze Sätze, ruhiger Ton wie in einer guten
+Zeitschrift: keine Ausrufezeichen, keine Anrede, keine Werbesprache. Der Gedanke bleibt
+erwachsen, einfach wird nur die Sprache.
 
 Antworte nur mit JSON in dieser Form:
 {
-  "headline": "höchstens sechs einfache Wörter, keine Frage, kein Wortspiel",
+  "headline": "höchstens sieben einfache Wörter, eine Aussage, keine Frage, kein Wortspiel",
   "dek": "ein kurzer, einfacher Satz",
-  "pull": "ein kurzer Satz aus dem Text, der allein stehen kann",
+  "pull": "ein Satz wörtlich aus dem Text, der allein stehen kann",
   "body": ["Absatz eins", "Absatz zwei"]
 }""" % (
         stamp,
@@ -1029,6 +1063,7 @@ Antworte nur mit JSON in dieser Form:
         len(context["sources"]),
         context["words"],
         dossier(context),
+        study_note,
     )
 
     return [
@@ -1279,13 +1314,15 @@ def revision_messages(context, piece, direction):
         instruction = (
             "Dieser Entwurf hat %d Wörter und ist zu kurz. Schreibe ihn auf 190–200 Wörter um: "
             "gleiche Idee, gleicher Anfang, ein konkreter Alltagsbezug mehr, und der letzte "
-            "Absatz sagt mehr. Nicht auffüllen, nicht wiederholen. Deutsch, A2, kurze Sätze."
+            "Absatz sagt mehr. Nicht auffüllen, nicht wiederholen. Deutsch, A2 bis einfaches "
+            "B1, kurze Sätze, ruhiger Ton, keine Ausrufezeichen."
             % piece["words"])
     else:
         instruction = (
             "Dieser Entwurf hat %d Wörter und ist zu lang. Kürze ihn auf 190–200 Wörter: "
             "Adjektive, Füllsätze und Wiederholungen weg, jede Zahl bleibt, vier oder fünf "
-            "Absätze bleiben. Nicht einfach das Ende löschen. Deutsch, A2, kurze Sätze."
+            "Absätze bleiben. Nicht einfach das Ende löschen. Deutsch, A2 bis einfaches B1, "
+            "kurze Sätze, ruhiger Ton, keine Ausrufezeichen."
             % piece["words"])
 
     prompt = """Ressort: %s
@@ -1366,6 +1403,20 @@ A2_NOUNS = {
     "möglichkeit", "wirklichkeit", "gleichheit", "freundschaft",
     "mannschaft", "wissenschaft", "geschichte", "zeitung", "wohnung",
     "meinung", "übung", "rechnung", "erfahrung", "wahrheit", "arbeit",
+    "verspätung", "wanderung", "erinnerung", "hoffnung", "bewegung",
+    "kleidung", "ordnung", "sendung", "werbung", "erzählung", "prüfung",
+    "bezahlung", "verabredung", "einladung", "ausbildung", "erholung",
+}
+
+
+# Lange Wörter, die trotzdem zum Alltag gehören und bleiben dürfen.
+EASY_LONG = {
+    "wochenende", "krankenhaus", "krankenkasse", "wohnzimmer", "kühlschrank",
+    "geschwister", "nachmittag", "vormittag", "abendessen", "mittagessen",
+    "straßenbahn", "flughafen", "bahnhof", "geburtstag", "entschuldigung",
+    "wahrscheinlich", "eigentlich", "vielleicht", "zusammen", "geblieben",
+    "interessant", "langweilig", "glücklicherweise", "schwierigkeiten",
+    "kommunikation", "informationen", "veranstaltungen", "untersuchungen",
 }
 
 
@@ -1378,25 +1429,33 @@ def easy_report(piece):
     average = len(tokens) / max(1, len(sentences))
     hard = sorted({w for w in tokens
                    if ABSTRACT.match(w) and w.lower() not in A2_NOUNS})
-    long_sentences = [s for s in sentences if words(s) > 15]
+    long_sentences = [s for s in sentences if words(s) > 18]
+    # Wörter, die kein A2-Leser kennt: lang und nicht im Alltag zu Hause.
+    long_words = sorted({w for w in tokens
+                         if len(w) > 14 and w.lower() not in A2_NOUNS
+                         and w.lower() not in EASY_LONG})
     return {
         "avg": round(average, 1),
         "hits": hard,
         "long": long_sentences[:3],
-        "ok": len(hard) <= 1 and average <= 12.5 and len(long_sentences) <= 1,
+        "longwords": long_words[:6],
+        "ok": (len(hard) <= 2 and average <= 13.8
+               and len(long_sentences) <= 1 and len(long_words) <= 2),
     }
 
 
 def hardness(piece):
     """Je kleiner, desto einfacher. Damit gewinnt die beste Neufassung."""
     report = easy_report(piece)
-    return len(report["hits"]) + max(0.0, report["avg"] - 12) / 4
+    return (len(report["hits"]) + len(report.get("longwords") or []) / 2
+            + max(0.0, report["avg"] - 13) / 4)
 
 
 def simplify_messages(context, piece):
     topic = TOPICS[context["topic"]]
     report = easy_report(piece)
     hard = ", ".join(report["hits"]) or "keine"
+    long_words = ", ".join(report.get("longwords") or []) or "keine"
     long_sentences = "\n".join("- %s" % sentence for sentence in report["long"]) or "- keine"
 
     prompt = """Ressort: %s
@@ -1404,6 +1463,7 @@ def simplify_messages(context, piece):
 Der Text unten ist für Lerner auf A2 zu schwer.
 
 Zu abstrakte Wörter: %s
+Zu lange Wörter: %s
 Zu lange Sätze:
 %s
 
@@ -1412,7 +1472,9 @@ Schreibe denselben Text neu: gleiche Fakten, gleiche Zahlen, 190 bis 200 Wörter
 - konkrete Verben statt abstrakter Nomen (nicht „Ausgrenzung“, sondern „man schließt sie aus“)
 - nur Wörter, die ein Anfänger kennt; ein Fachwort einmal, direkt erklärt
 - Präsens und Perfekt, keine Passivsätze, kein Konjunktiv
-- Überschrift höchstens sechs einfache Wörter, Vorspann ein kurzer einfacher Satz
+- ruhiger Ton wie in einer guten Zeitschrift: keine Ausrufezeichen, keine Anrede, keine Schülerfragen
+- die Idee bleibt erwachsen und ernst; einfach wird die Sprache, nicht der Gedanke
+- Überschrift höchstens sieben einfache Wörter, Vorspann ein kurzer einfacher Satz
 
 Hier ist der Text:
 
@@ -1420,7 +1482,7 @@ Hier ist der Text:
 
 Antworte nur mit JSON in dieser Form:
 {"headline": "...", "dek": "...", "pull": "...", "body": ["Absatz", "Absatz"]}""" % (
-        topic["name"], hard, long_sentences, "\n\n".join(piece["body"]))
+        topic["name"], hard, long_words, long_sentences, "\n\n".join(piece["body"]))
 
     return [
         {"role": "system", "content": SYSTEM},
@@ -1457,6 +1519,92 @@ def simplify_piece(piece, context, key, model, spend, deadline):
         if easy_report(best)["ok"]:
             break
     return best
+
+
+# --------------------------------------------------------------------------
+# Erfundene Fakten
+# --------------------------------------------------------------------------
+
+NUMBER = re.compile(r"\b\d[\d.,]*\b")
+STUDY = re.compile(r"\bstudie|forscher|forsc|untersuchung|erhebung|research|study", re.I)
+QUOTED = re.compile(r"[„\"“']([^„\"“']{12,})[„\"“']")
+
+
+def fact_report(piece, context):
+    """Was im Text steht, aber nicht im Material: Zahlen, Studien, Zitate.
+    Das Modell erfindet gern eine Studie mit Jahr und Zahl; das fällt hier auf."""
+    text = " ".join(piece.get("body") or [])
+    material = context.get("sources") and (
+        dossier(context) + " " + (context.get("markets") or "")) or ""
+    flat = re.sub(r"[.,]", "", material)
+
+    problems = []
+    for number in sorted(set(NUMBER.findall(text))):
+        if number.replace(".", "").replace(",", "") not in flat:
+            problems.append("die Zahl %s" % number)
+    if not STUDY.search(material) and STUDY.search(text):
+        problems.append("eine Studie oder Forscher")
+    for quote in QUOTED.findall(text):
+        if quote.strip() not in material:
+            problems.append("das Zitat „%s“" % quote.strip()[:60])
+    return problems
+
+
+def fact_messages(context, piece, problems):
+    topic = TOPICS[context["topic"]]
+    prompt = """Ressort: %s
+
+Dieser Entwurf enthält Angaben, die im Quellmaterial nicht stehen:
+%s
+
+Schreibe denselben Text neu, 190 bis 200 Wörter, vier oder fünf Absätze. Dieselbe Idee,
+dieselbe Szene, aber ohne diese Angaben. Erfinde nichts hinzu: keine Studie, keine Zahl,
+kein Name, kein Zitat, das nicht im Material steht. Wird eine Beobachtung gebraucht,
+schreibe sie als Beobachtung. Deutsch, A2 bis einfaches B1, ruhiger Ton.
+
+Hier ist der Entwurf:
+
+%s
+
+Quellmaterial:
+
+%s
+
+Antworte nur mit JSON in dieser Form:
+{"headline": "...", "dek": "...", "pull": "...", "body": ["Absatz", "Absatz"]}""" % (
+        topic["name"], "\n".join("- " + p for p in problems),
+        "\n\n".join(piece["body"]), dossier(context)[:8000])
+
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": prompt},
+    ]
+
+
+def verify_facts(piece, context, key, model, spend, deadline):
+    """Einmal neu schreiben, wenn der Entwurf etwas erfindet. Danach gilt der
+    bessere Text; ein zweiter Anlauf kostet nur, wenn er etwas bringt."""
+    problems = fact_report(piece, context)
+    if not problems or not spend():
+        return piece
+    try:
+        text = openrouter_chat(fact_messages(context, piece, problems), key, model,
+                               deadline=deadline)
+    except MagazineError:
+        return piece
+    revised = parse_piece(text)
+    if not revised:
+        return piece
+    if not (MIN_WORDS <= revised["words"] <= MAX_WORDS):
+        trimmed = trim_to_window(revised["body"])
+        if not trimmed:
+            return piece
+        revised["body"], revised["words"] = trimmed
+    if not (MIN_WORDS <= revised["words"] <= MAX_WORDS):
+        return piece
+    if fact_report(revised, context):
+        return piece
+    return revised
 
 
 # --------------------------------------------------------------------------
@@ -1570,6 +1718,8 @@ def write_edition(topic_key):
             # Länge stimmt jetzt; danach entscheidet die Sprache, nicht die Uhr.
             piece = simplify_piece(piece, context, value, model, spend_easy,
                                    started + WRITE_BUDGET)
+            piece = verify_facts(piece, context, value, model, spend_revision,
+                                 started + WRITE_BUDGET)
 
             piece.update({
                 "topic": topic_key,

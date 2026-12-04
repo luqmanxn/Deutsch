@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Deutsch · type system
+   The single source of typography for the whole site. Loaded last on every
+   page, so it wins on order; it carries `!important` only where another sheet
+   genuinely competes (marked below).
+
+     reading text   Lexend    (17px stories, 16px phone, 1.68 line, hyphenated)
+     interface      Open Sans (buttons, tabs, labels, tables, headings)
+     editorial      EB Garamond (Magazin and Lesen article titles only)
+
+   The hero block (#hero, the wordmark and the nav) keeps its own font — it is
+   already right and is not touched here.
+   ========================================================================== */
+
+:root{
+  --font-read:Lexend,"Open Sans",Inter,system-ui,sans-serif;
+  --font-ui:"Open Sans",Lexend,Inter,system-ui,sans-serif;
+  --font-display:"EB Garamond",Georgia,serif;
+  --font-mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --read-size:17px;
+  --read-lh:1.68;
+}
+
+/* ---------- the base ---------------------------------------------------- */
+
+/* html carries the reading face so no element can fall back to the browser's
+   default serif anywhere in the inheritance chain. */
+html{
+  font-family:var(--font-read);
+  -webkit-text-size-adjust:100%;
+}
+
+/* 03-bright-mode.css sets a system font on body.light, so the light variant is
+   named here rather than out-argued with !important. */
+body, body.light, body:not(.light){
+  font-family:var(--font-read);
+  letter-spacing:normal;
+  font-synthesis-weight:none;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+
+h1, h2, h3, h4{
+  font-family:var(--font-ui);
+  letter-spacing:-.014em;
+}
+
+/* ---------- reading text ------------------------------------------------ */
+
+/* German prose hyphenates instead of leaving ragged gaps. */
+.story, .lesson-reader, .cafe-reading, .thema-reader, .rotewolf-reading, .mz-para,
+.section-note, .instruction-lead, .speaking-section p, .welcome-instructions div{
+  hyphens:auto;
+  -webkit-hyphens:auto;
+  hyphenate-limit-chars:6 3 3;
+}
+
+.story, .story p,
+.lesson-reader, .lesson-reader p,
+.cafe-reading, .cafe-reading p,
+.thema-reader, .thema-reader p,
+.rotewolf-reading, .rotewolf-reading p{
+  font-family:var(--font-read);
+  font-size:var(--read-size);
+  font-weight:400;
+  line-height:var(--read-lh);
+  letter-spacing:normal;
+}
+
+.story p, .lesson-reader p, .cafe-reading p, .thema-reader p, .rotewolf-reading p{
+  margin:0 0 14px;
+}
+
+.qa-bubble, .qa-en, .section p, .section-note, .instruction-lead, .instruction-note,
+.speaking-section p, .speaking-section li, .schreiben-guide p, .schreiben-exam-part p,
+.lesson-vocab-note, .listening-en, .listening-transcript, .speaking-quote,
+.welcome-instructions div, .cafe-exercise-question, .cafe-exercise-option,
+.cafe-exercise-feedback, .lesson-translation, .culture-note-text{
+  font-family:var(--font-read);
+  letter-spacing:normal;
+}
+
+/* ---------- editorial display (Magazin, Lesen) -------------------------- */
+
+.mz-head, .mz-dek, .mz-pull, .cafe-reading h1, .cafe-chapter-heading, .story-heading{
+  font-family:var(--font-display);
+}
+
+/* ---------- headings ---------------------------------------------------- */
+
+/* the magazine headline is an h3 inside the article; it keeps its own face */
+.detail h2, .detail h3:not(.mz-head), .detail h4,
+.instruction-page h2, .section-title, .cafe-subheading,
+.sprechen-recorder-title, .speaking-section-title, .schreiben-exam-part h3,
+.ending-title, .similar-topic-title{
+  font-family:var(--font-ui);
+  font-weight:600;
+}
+
+.detail h2{font-size:30px;line-height:1.16;letter-spacing:-.014em}
+.detail h3:not(.mz-head){font-size:20px;line-height:1.35}
+.detail h4{font-size:16px;line-height:1.4}
+
+/* small caps-ish labels stay small, but readable and evenly tracked */
+.section-title, .side-label, .topic-label, .qa-label, .speaking-section-title,
+.sprechen-recorder-title, .schreiben-exam-head, .lesson-book-heading,
+.data-table th, .speaking-table th, .dialogue-table th{
+  font-family:var(--font-ui);
+  font-weight:600;
+  letter-spacing:.1em;
+}
+
+/* ---------- interface --------------------------------------------------- */
+
+button, input, select, textarea,
+.pill, .topic-btn, .sprechen-level-btn,
+.back, .speakable, .speaker, .ending-speaker, .similar-speaker, .cinema-speaker,
+.data-table th, .data-table td, .speaking-table th, .speaking-table td,
+.dialogue-table th, .dialogue-table td, .ending-table td, .ending-table th,
+.similar-table td, .similar-table th, .cinema-table td, .cinema-table th,
+.vocab-de, .vocab-en, .ending-en, .ending-root, .ending-translation,
+.similar-example-translation, .cinema-translation, .cinema-opposite{
+  font-family:var(--font-ui);
+  letter-spacing:normal;
+}
+
+.story-meta, .similar-no, .cinema-no, .mz-data{font-family:var(--font-mono)}
+
+/* the writing editor is prose, not a form field */
+.schreiben-editor, textarea.schreiben-editor{
+  font-family:var(--font-read);
+  font-size:16px;
+  line-height:1.7;
+  letter-spacing:normal;
+}
+
+.schreiben-editor{min-height:300px}
+.schreiben-toolbar-actions{display:flex;align-items:center;gap:10px}
+
+/* the counter sits in the toolbar, not over the text */
+.schreiben-word-count{
+  position:static;
+  color:var(--dim);
+  font-family:var(--font-ui);
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:.02em;
+  pointer-events:none;
+}
+.schreiben-editor-label{
+  font-family:var(--font-ui);
+  font-size:12px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+
+/* ---------- Thema home: the welcome card is centred, not pushed left ------ */
+/* The side list is hidden in welcome mode, so the single grid child fell into
+   the 264px topic column and the content squeezed into it. side-menu.css pins
+   both the grid and the card height, hence the two important declarations. */
+
+body .main > .topic-shell.welcome-only{
+  grid-template-columns:minmax(0,1fr)!important;
+  display:grid;
+}
+
+/* side-menu.css pins the card with #detail and !important, so this block
+   answers it in kind — layout only, no type here. */
+body .main > .topic-shell.welcome-only > .detail#detail{
+  width:100%;
+  max-width:760px;
+  margin-left:auto;
+  margin-right:auto;
+  min-height:0!important; /* side-menu.css floors the card at 320px */
+}
+
+body .main > .topic-shell.welcome-only > .detail#detail h2{font-size:28px;line-height:1.2;margin:0 0 14px}
+.welcome-main{max-width:720px;padding:0}
+.welcome-instructions{gap:11px;font-size:15.5px;line-height:1.7;max-width:64ch}
+.welcome-instructions strong{font-family:var(--font-ui);font-weight:600}
+
+/* ---------- Pattern page: less ink, more air ----------------------------- */
+/* Each branch held a numbered badge, an ALL-CAPS title, a bordered tip and a
+   bordered inner card: four structures in one card. The badge becomes a quiet
+   number, the boxes stop drawing a second frame. Pattern's own sheets are
+   heavily `!important`, so this block keeps it to stay effective. */
+
+.branch-grid{gap:16px!important}
+
+.branch{
+  border:1px solid rgba(255,255,255,.085)!important;
+  border-radius:14px!important;
+  background:rgba(255,255,255,.018)!important;
+  box-shadow:none!important;
+  padding:18px 20px 20px!important;
+  text-align:left!important;
+}
+
+.branch-head{
+  display:flex!important;flex-wrap:wrap!important;
+  gap:8px 10px!important;margin-bottom:10px!important;
+  justify-content:flex-start!important;align-items:center!important;
+  text-align:left!important;
+}
+.branch-head .branch-title{flex:1 1 60%!important;width:auto!important}
+.branch-head .branch-sub{flex:1 1 100%!important;width:100%!important;margin:0!important}
+
+.badge{
+  width:26px!important;height:26px!important;min-width:26px!important;
+  padding:0!important;flex:0 0 26px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  color:var(--muted)!important;
+  font-family:var(--font-ui)!important;
+  font-size:11.5px!important;font-weight:600!important;
+  box-shadow:none!important;
+}
+
+.branch-title{
+  font-family:var(--font-ui)!important;
+  font-size:17px!important;font-weight:600!important;
+  letter-spacing:-.008em!important;
+  text-transform:none!important;
+  color:var(--text)!important;
+  text-align:left!important;
+}
+
+.branch-sub{
+  font-family:var(--font-read)!important;
+  font-size:14.5px!important;line-height:1.6!important;
+  color:var(--muted)!important;
+  margin:6px 0 0!important;padding-left:0!important;
+  text-align:left!important;
+}
+
+.tip-line{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  border-radius:0!important;padding:0!important;margin:8px 0 0!important;
+  font-family:var(--font-read)!important;
+  font-size:14px!important;line-height:1.6!important;
+  color:var(--text-soft)!important;
+  text-align:left!important;
+}
+
+/* the inner cards carried a tinted panel in both themes */
+.inner-card, body.light .inner-card, body:not(.light) .inner-card{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  border-radius:0!important;padding:0!important;margin:16px 0 0!important;
+  text-align:left!important;
+}
+
+.inner-title{
+  font-family:var(--font-ui)!important;
+  font-size:11.5px!important;font-weight:600!important;
+  letter-spacing:.08em!important;text-transform:uppercase!important;
+  color:var(--dim)!important;margin-bottom:2px!important;
+  text-align:left!important;
+}
+
+.inner-emphasis{
+  font-family:var(--font-display)!important;
+  font-size:23px!important;font-weight:500!important;
+  letter-spacing:normal!important;color:var(--text)!important;
+  text-align:left!important;
+}
+
+.rule-section{margin-top:14px!important;font-family:var(--font-read)!important;font-size:14.5px!important;line-height:1.65!important}
+.rule-heading{
+  font-family:var(--font-ui)!important;
+  font-size:15px!important;font-weight:600!important;
+  letter-spacing:-.005em!important;text-transform:none!important;
+  color:var(--text)!important;margin:0 0 6px!important;
+}
+.examples{font-family:var(--font-read)!important;font-size:14.5px!important;line-height:1.65!important;text-align:left!important}
+.example{font-size:14.5px!important;line-height:1.8!important;text-align:left!important}
+.grammar-title{font-size:30px!important;letter-spacing:-.014em!important}
+
+body.light .branch{border-color:rgba(20,24,35,.12)!important;background:rgba(255,255,255,.6)!important}
+body.light .badge{border-color:rgba(20,24,35,.16)!important;color:#5f6979!important}
+
+/* ---------- Sprechen ---------------------------------------------------- */
+/* the label repeated the title right underneath it */
+.sprechen-recorder-kicker{display:none}
+
+/* ---------- phone ------------------------------------------------------- */
+
+@media (max-width:700px){
+  :root{--read-size:16px;--read-lh:1.66}
+  .detail h2{font-size:24px}
+  .detail h3:not(.mz-head){font-size:18.5px}
+  body .main > .topic-shell.welcome-only > .detail#detail h2{font-size:23px}
+  .welcome-instructions{font-size:14.5px}
+}
