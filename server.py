@@ -75,7 +75,7 @@ MAX_TOKENS = 900              # das 200-Wörter-Budget, mit Luft zum Denken
 RETRY_TOKENS = 4000           # nur wenn das Nachdenken das Budget gefressen hat
 
 # "nur 200 Wörter": 180 ist die Untergrenze, 200 die harte Obergrenze.
-PIECE_VERSION = 2             # hebt Ausgaben älterer Regeln auf
+PIECE_VERSION = 3             # hebt Ausgaben älterer Regeln auf (A2-Gate zuletzt)
 MIN_WORDS = 180
 MAX_WORDS = 200
 TARGET_MIN = 190
@@ -1523,6 +1523,25 @@ EASY_LONG = {
 }
 
 
+# Ein Satz, der ein Wort erklärt, nimmt dem Wort seinen Schrecken:
+# „Das ist das Verteidigungsministerium.“, „Das sind Treffen der Regierungen.“
+GLOSS = re.compile(
+    r"\bdas (?:ist|sind|heißt|bedeutet)\b|\bbedeutet\b|\bnämlich\b|\bund zwar\b"
+    r"|\bmit anderen worten\b|\([^)]{3,}\)", re.I)
+
+
+def glossed(word, sentences):
+    """Steht das lange Wort in einem Satz, der es erklärt, oder direkt daneben?"""
+    needle = word.lower().strip(".,;:!?„“\"'()[]–—-")
+    for index, sentence in enumerate(sentences):
+        if needle not in sentence.lower():
+            continue
+        near = sentences[max(0, index - 1): index + 2]
+        if any(GLOSS.search(part) for part in near):
+            return True
+    return False
+
+
 def easy_report(piece):
     """Wie schwer ist der Text für A2? Zählt abstrakte Nomen und Satzlänge."""
     text = " ".join(piece.get("body") or [])
@@ -1534,9 +1553,13 @@ def easy_report(piece):
                    if ABSTRACT.match(w) and w.lower() not in A2_NOUNS})
     long_sentences = [s for s in sentences if words(s) > 18]
     # Wörter, die kein A2-Leser kennt: lang und nicht im Alltag zu Hause.
+    # Zwei Ausnahmen: ein Bindestrich-Name (Ex-Generalstabschef) ist kein Lernwort,
+    # und ein langes Wort, das der Text erklärt, ist gelesen, sobald es erklärt ist.
     long_words = sorted({w for w in tokens
-                         if len(w) > 14 and w.lower() not in A2_NOUNS
-                         and w.lower() not in EASY_LONG})
+                         if len(w) > 14 and "-" not in w
+                         and w.lower() not in A2_NOUNS
+                         and w.lower() not in EASY_LONG
+                         and not glossed(w, sentences)})
     return {
         "avg": round(average, 1),
         "hits": hard,
@@ -1594,10 +1617,11 @@ Antworte nur mit JSON in dieser Form:
 
 
 def simplify_piece(piece, context, key, model, spend, deadline):
-    """Bis zu zweimal einfacher schreiben lassen, die beste Fassung behalten.
-    Jede Fassung muss im Wortfenster bleiben."""
+    """Bis zu dreimal einfacher schreiben lassen, die beste Fassung behalten.
+    Jede Fassung muss im Wortfenster bleiben. Dies ist das letzte Gate: der Text
+    steht redaktionell schon, jetzt entscheidet nur noch die Sprache."""
     best = piece
-    for _ in range(2):
+    for _ in range(3):
         if easy_report(best)["ok"]:
             break
         if not spend():
@@ -1622,6 +1646,110 @@ def simplify_piece(piece, context, key, model, spend, deadline):
         if easy_report(best)["ok"]:
             break
     return best
+
+
+def slow_sentences(piece, limit=6):
+    """Die Sätze, die den A2-Leser bremsen: zu lang oder mit schwerem Wort."""
+    report = easy_report(piece)
+    if report["ok"]:
+        return []
+    needles = [w.lower() for w in list(report["hits"]) + list(report["longwords"])]
+    out = []
+    for part in piece["body"]:
+        for sentence in re.split(r"(?<=[.!?])\s+", part):
+            sentence = sentence.strip()
+            if not sentence:
+                continue
+            flat = sentence.lower()
+            if words(sentence) > 18 or any(needle in flat for needle in needles):
+                out.append(sentence)
+    return out[:limit]
+
+
+def ease_messages(context, piece, targets, avoid=()):
+    numbered = "\n".join("%d. %s" % (index + 1, sentence)
+                         for index, sentence in enumerate(targets))
+    avoid_line = ""
+    if avoid:
+        avoid_line = (
+            "\nDiese abstrakten Wörter dürfen in den neuen Sätzen nicht mehr stehen: %s.\n"
+            "Sag stattdessen, wer etwas tut: „Forscher zeigen“, nicht „die Forschung zeigt“.\n"
+            % ", ".join(avoid))
+    prompt = """Ressort: %s
+
+Der Text ist fast fertig. Nur diese Sätze sind für Lerner auf A2 zu schwer:
+
+%s
+
+Schreibe jeden dieser Sätze neu, und nur den Satz, nichts drumherum. Gleicher Sinn,
+gleiche Namen, gleiche Zahlen, aber einfachere Wörter: kein langes Kompositum,
+höchstens 12 Wörter, konkrete Verben statt abstrakter Nomen. Der neue Satz muss in
+den Text passen und mit einem Punkt enden.
+%s
+Der ganze Text, damit der Zusammenhang bleibt:
+
+%s
+
+Antworte nur mit JSON in dieser Form, ein Satz je Nummer und in derselben Reihenfolge:
+{"new": ["neuer Satz 1", "neuer Satz 2"]}""" % (
+        TOPICS[context["topic"]]["name"], numbered, avoid_line,
+        "\n\n".join(piece["body"]))
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": prompt},
+    ]
+
+
+def ease_sentences(piece, context, key, model, spend, deadline):
+    """Das letzte Gate, Satz für Satz: ein ganzer Neuentwurf driftet, ein ersetzter
+    Satz nicht. Nach zwei Runden gilt die Fassung, die am nächsten an A2 liegt."""
+    for _ in range(3):
+        if easy_report(piece)["ok"]:
+            break
+        targets = slow_sentences(piece)
+        if not targets or not spend():
+            break
+        try:
+            text = openrouter_chat(
+                ease_messages(context, piece, targets, easy_report(piece)["hits"]),
+                key, model, deadline=deadline, max_tokens=700)
+        except MagazineError:
+            break
+        match = re.search(r"\{.*\}", text or "", re.S)
+        replacements = []
+        if match:
+            try:
+                blob = json.loads(match.group(0))
+                replacements = [clean_text(item) for item in (blob.get("new") or [])
+                                if clean_text(item)]
+            except ValueError:
+                replacements = []
+        if len(replacements) != len(targets):
+            continue
+
+        previous = list(piece["body"])
+        body = []
+        for part in piece["body"]:
+            for old, new in zip(targets, replacements):
+                if old in part and words(new) <= 20 and new[-1] in ".!?":
+                    part = part.replace(old, new, 1)
+            body.append(part)
+        body = ensure_paragraphs([part for part in body if words(part)], 4)
+        total = words(" ".join(body))
+        if total > MAX_WORDS:
+            trimmed = trim_to_window(body)
+            if not trimmed:
+                continue
+            body, total = trimmed
+        if total < MIN_WORDS:
+            piece["body"] = previous
+            continue
+        piece["body"] = body
+        piece["words"] = total
+        print("[a2] %d Sätze vereinfacht, Rest: %s"
+              % (len(targets), easy_report(piece)["longwords"]),
+              file=sys.stderr, flush=True)
+    return piece
 
 
 # --------------------------------------------------------------------------
@@ -1779,7 +1907,9 @@ def polish_messages(context, piece, problems):
 
 Der Entwurf ist inhaltlich geprüft, aber redaktionell noch nicht gut genug. Repariere genau
 diese Punkte und nichts anderes. Behalte jede Tatsache, jede Zahl, jeden Namen und jedes Datum,
-behalte den Gedanken und die Länge von 190 bis 200 Wörtern:
+behalte den Gedanken und die Länge von 190 bis 200 Wörtern. Bleib bei einfachem
+Deutsch: höchstens 12 Wörter pro Satz, keine langen Komposita, jedes Fachwort einmal
+und direkt erklärt:
 
 %s
 
@@ -1894,7 +2024,8 @@ def write_edition(topic_key):
     # Modell oder die Datenrichtlinie kostet keine Tokens. Überarbeitungen sind
     # die einzigen Zusatzaufrufe, und nur ein brauchbarer Entwurf bekommt einen.
     revisions = {"left": MAX_REVISIONS}
-    simplifications = {"left": 2}
+    simplifications = {"left": 3}
+    easings = {"left": 3}
     polish = {"left": 1}
 
     def spend_revision():
@@ -1913,6 +2044,12 @@ def write_edition(topic_key):
         if polish["left"] <= 0 or time_left() < 30:
             return False
         polish["left"] -= 1
+        return True
+
+    def spend_ease():
+        if easings["left"] <= 0 or time_left() < 30:
+            return False
+        easings["left"] -= 1
         return True
 
     failures = []
@@ -1949,13 +2086,28 @@ def write_edition(topic_key):
                     "Der Entwurf wollte nicht auf 180–200 Wörter kommen.", 502, "length"))
                 drafts_failed += 1
                 continue
-            # Länge stimmt jetzt; danach entscheidet die Sprache, nicht die Uhr.
-            piece = simplify_piece(piece, context, value, model, spend_easy,
-                                   started + WRITE_BUDGET)
+            # Die Reihenfolge ist die halbe Qualität: Länge, Fakten, Redaktion —
+            # und die Sprache zuletzt. Jeder Umbau davor schreibt gern wieder lange
+            # Komposita und Nebensätze hinein. Erst wenn der Text steht, wird er auf
+            # A2 geprüft; danach folgen nur noch mechanische Reparaturen.
             piece = verify_facts(piece, context, value, model, spend_revision,
                                  started + WRITE_BUDGET)
             piece = polish_piece(piece, context, value, model, spend_polish,
                                  started + WRITE_BUDGET)
+            piece = simplify_piece(piece, context, value, model, spend_easy,
+                                   started + WRITE_BUDGET)
+            piece = ease_sentences(piece, context, value, model, spend_ease,
+                                   started + WRITE_BUDGET)
+            # Letzte Mechanik: Form sichern und ein Zitat, das ein ganzer Satz ist.
+            piece["body"] = merge_stubs(piece["body"], floor=4)
+            piece["body"] = ensure_paragraphs(piece["body"], 4)
+            piece = repair_piece(piece)
+            piece["words"] = words(" ".join(piece["body"]))
+            report = easy_report(piece)
+            if not report["ok"]:
+                print("[a2] offen: %s" % report, file=sys.stderr, flush=True)
+            for note in editorial_problems(piece):
+                print("[redaktion] offen: %s" % note, file=sys.stderr, flush=True)
 
             piece.update({
                 "v": PIECE_VERSION,
@@ -2031,7 +2183,7 @@ def shared_ready():
 
 
 def shared_key(topic_key):
-    return "deutsch:magazin:v2:%s" % topic_key
+    return "deutsch:magazin:v3:%s" % topic_key
 
 
 def shared_call(command):
