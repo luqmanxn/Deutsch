@@ -1,43 +1,48 @@
 /* ==========================================================================
-   Lesen — one reading style for every book, chapter and text.
+   Reading type — the one owner.
 
-   Two things were wrong on the screenshots. The text sat in a 600px column in
-   the middle of an 892px card, so the card looked empty on both sides: the
-   measure was capped, the card was not. And the body face fell back to whatever
-   serif the machine had, which on Windows was thin Palatino.
+   Lesen chapters, Verstehen texts, the book readers and everything that sits
+   inside them take the Magazine's type system: Instrument Serif for the
+   display line, Plus Jakarta Sans for the deck, the body, the labels and the
+   small print, 18px on a 1.6 line, left aligned, with 1px tracking on labels
+   and hierarchy from size alone.
 
-   Now the card is only as wide as its text (it hugs the measure and centres in
-   the column), the type is Georgia with EB Garamond behind it, the labels are
-   Lexend, and the paragraphs fill the card.
+   This sheet is the only place reading typography is declared. It used to be
+   split: this file set Lexend body with EB Garamond titles, justified, and a
+   later block in 09-magazin.css answered it with !important. Two owners, two
+   !important chains, one winner by load order. The older declarations are
+   gone, so there is nothing left to fight.
 
-   Body: 17px Lexend on a 1.6 line, justified with German hyphenation, 16px on
-   a phone. The text fills the whole card.
+   Why the rules carry body .detail and !important: 11-reading-type.css loads
+   before mobile-design, 09-magazin and type-system, and type-system.css
+   re-declares the reading faces from bare class selectors. Scoping under
+   body .detail and marking the values important lets this sheet own the
+   reading type from where it sits in the cascade, without editing the other
+   sheets or changing their order.
+
+   What lives here is type plus the reading measure and chapter artwork.
+   Layout of the views is untouched.
    ========================================================================== */
 
-:root{
-  --read-serif:"EB Garamond",Georgia,serif;
-  --read-ui:Lexend,"Open Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-
-/* ---------- the prose ---------- */
+/* ---------- the prose: 18px Plus Jakarta Sans on a 1.6 line ---------- */
 
 body .detail .cafe-reading,
 body .detail .lesson-reader,
 body .detail .story,
+body .detail .thema-reader,
 body .detail .rotewolf-reading,
 body .detail .rotewolf-reading.cafe-reading,
 body .detail .lesson-en-view > .lesson-reader,
 body .detail .lesson-en-view > .cafe-reading{
   max-width:100%!important;
   margin:0!important;
-  font-family:var(--read-ui)!important;
-  font-size:17px!important;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:18px!important;
   font-weight:400!important;
   line-height:1.6!important;
   letter-spacing:normal!important;
-  color:rgba(235,235,245,.88)!important;
-  text-align:justify!important;
-  text-justify:inter-word;
+  color:#f5f5f7!important;
+  text-align:left!important;
   hyphens:auto!important;
   -webkit-hyphens:auto!important;
   overflow-wrap:break-word!important;
@@ -48,50 +53,11 @@ body .detail .lesson-en-view > .cafe-reading{
 body.light .detail .cafe-reading,
 body.light .detail .lesson-reader,
 body.light .detail .story,
+body.light .detail .thema-reader,
 body.light .detail .rotewolf-reading,
+body.light .detail .rotewolf-reading.cafe-reading,
 body.light .detail .lesson-en-view > .lesson-reader,
 body.light .detail .lesson-en-view > .cafe-reading{
-  color:#33333a!important;
-}
-
-/* ---------- the small label above the title ---------- */
-
-body .detail .lesson-book-heading{
-  display:block;
-  max-width:100%!important;
-  margin:0 0 8px!important;
-  font-family:var(--read-ui)!important;
-  font-size:10.5px!important;
-  font-weight:600!important;
-  line-height:1.4!important;
-  letter-spacing:.14em!important;
-  text-transform:uppercase!important;
-  color:rgba(142,142,147,.95)!important;
-}
-
-body.light .detail .lesson-book-heading{
-  color:#86868b!important;
-}
-
-/* ---------- the title ---------- */
-
-body .detail h2.cafe-chapter-heading,
-body .detail h2.story-heading{
-  max-width:100%!important;
-  margin:0 0 15px!important;
-  font-family:var(--read-serif)!important;
-  font-size:clamp(24px,2.2vw,28px)!important;
-  font-weight:700!important;
-  line-height:1.18!important;
-  letter-spacing:-.02em!important;
-  color:rgba(245,245,247,.96)!important;
-  text-align:left!important;
-  hyphens:none!important;
-  overflow-wrap:break-word!important;
-}
-
-body.light .detail h2.cafe-chapter-heading,
-body.light .detail h2.story-heading{
   color:#1d1d1f!important;
 }
 
@@ -100,20 +66,21 @@ body.light .detail h2.story-heading{
 body .detail .cafe-reading p,
 body .detail .lesson-reader p,
 body .detail .story p,
+body .detail .thema-reader p,
 body .detail .rotewolf-reading p,
 body .detail .rotewolf-reading .rotewolf-book-reader p,
 body .detail .rotewolf-reading .rotewolf-special-text,
 body .detail .rotewolf-reading .rotewolf-special-text p,
 body .detail .lesson-en-view > .lesson-reader p,
 body .detail .lesson-en-view > .cafe-reading p{
-  margin:0 0 13px!important;
+  margin:0 0 22px!important;
   padding:0!important;
   font-family:inherit!important;
   font-size:inherit!important;
   font-weight:400!important;
   line-height:inherit!important;
   letter-spacing:normal!important;
-  text-align:justify!important;
+  text-align:left!important;
   hyphens:auto!important;
   -webkit-hyphens:auto!important;
   overflow-wrap:break-word!important;
@@ -121,60 +88,258 @@ body .detail .lesson-en-view > .cafe-reading p{
 
 body .detail .cafe-reading p:last-child,
 body .detail .lesson-reader p:last-child,
+body .detail .thema-reader p:last-child,
 body .detail .story p:last-child{
   margin-bottom:0!important;
 }
 
 body .detail .rotewolf-reading .rotewolf-special-text{
   white-space:normal!important;
-  font-size:17px!important;
+  font-size:18px!important;
   line-height:1.6!important;
 }
 
-/* the lead sentence of a book keeps a little more weight, not more size */
+/* the lead of a book keeps a little more weight, not more size */
 body .detail .rotewolf-reading .rotewolf-book-lead{
-  margin:0 0 16px!important;
+  margin:0 0 22px!important;
   font-family:inherit!important;
-  font-size:17.5px!important;
-  line-height:1.55!important;
+  font-size:18px!important;
+  line-height:1.6!important;
   font-weight:600!important;
   color:inherit!important;
 }
 
-/* ---------- section sub-headings inside a chapter ---------- */
+/* ---------- the label above the title: 12px, 1px tracking, quiet ---------- */
 
+body .detail .lesson-book-heading{
+  display:block;
+  max-width:100%!important;
+  margin:0 0 12px!important;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  line-height:1.4!important;
+  letter-spacing:1px!important;
+  text-transform:uppercase!important;
+  color:#8e8e93!important;
+}
+
+body.light .detail .lesson-book-heading{
+  color:#86868b!important;
+}
+
+/* ---------- the display line: Instrument Serif, never bold ---------- */
+
+body .detail h2.cafe-chapter-heading,
+body .detail h2.story-heading,
+body .detail h2.thema-main-heading,
+body .detail h2.lesson-guide-title{
+  max-width:100%!important;
+  margin:0 0 14px!important;
+  font-family:"Instrument Serif","Iowan Old Style",Georgia,serif!important;
+  font-size:clamp(2.25rem,4.8vw,3rem)!important;
+  font-weight:400!important;
+  line-height:1!important;
+  letter-spacing:1px!important;
+  color:#f5f5f7!important;
+  text-align:left!important;
+  hyphens:none!important;
+  overflow-wrap:break-word!important;
+}
+
+body.light .detail h2.cafe-chapter-heading,
+body.light .detail h2.story-heading,
+body.light .detail h2.thema-main-heading,
+body.light .detail h2.lesson-guide-title{
+  color:#1d1d1f!important;
+}
+
+/* a section break inside a text is a smaller display line, not a UI heading */
 body .detail .cafe-reading .cafe-subheading,
-body .detail .lesson-reader .cafe-subheading{
-  margin:1.5em 0 .45em!important;
-  font-family:var(--read-ui)!important;
-  font-size:16px!important;
-  font-weight:600!important;
-  line-height:1.35!important;
-  letter-spacing:-.01em!important;
+body .detail .lesson-reader .cafe-subheading,
+body .detail .thema-reader .thema-heading,
+body .detail .thema-reader h1,
+body .detail .thema-reader h2,
+body .detail .thema-reader h3.cafe-subheading{
+  margin:1.6em 0 .5em!important;
+  font-family:"Instrument Serif","Iowan Old Style",Georgia,serif!important;
+  font-size:1.75rem!important;
+  font-weight:400!important;
+  line-height:1.1!important;
+  letter-spacing:1px!important;
+  color:inherit!important;
   text-align:left!important;
   hyphens:none!important;
 }
 
 body .detail .cafe-reading .cafe-subheading:first-child,
-body .detail .lesson-reader .cafe-subheading:first-child{
+body .detail .lesson-reader .cafe-subheading:first-child,
+body .detail .thema-reader .thema-heading:first-child{
   margin-top:0!important;
 }
 
-/* ---------- numbered lines and word lists ---------- */
+/* ---------- decks and notes: body-sized sans in the secondary ink ---------- */
+
+body .detail .section-note,
+body .detail .lesson-guide,
+body .detail .instruction-page,
+body .detail .instruction-page p,
+body .detail .speaking-placeholder,
+body .detail .culture-note-text,
+body .detail .lesson-vocab-note{
+  margin:0 0 14px!important;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:16px!important;
+  font-weight:400!important;
+  line-height:1.6!important;
+  letter-spacing:normal!important;
+  color:#a1a1a6!important;
+  text-align:left!important;
+  hyphens:auto!important;
+}
+
+body.light .detail .section-note,
+body.light .detail .lesson-guide,
+body.light .detail .instruction-page,
+body.light .detail .instruction-page p,
+body.light .detail .speaking-placeholder,
+body.light .detail .culture-note-text,
+body.light .detail .lesson-vocab-note{
+  color:#6e6e73!important;
+}
+
+/* ---------- small print: the Magazine's 12px tracked label ---------- */
+
+body .detail .section-title{
+  margin:26px 0 10px!important;
+  padding:0 0 10px!important;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  line-height:1.4!important;
+  letter-spacing:1px!important;
+  color:#8e8e93!important;
+  text-align:left!important;
+}
+
+body.light .detail .section-title{
+  border-bottom-color:rgba(0,0,0,.08);
+  color:#86868b!important;
+}
+
+/* ---------- numbered lines, the translation rows, the questions ---------- */
 
 body .detail .cafe-reading .cafe-reading-list,
-body .detail .lesson-reader .cafe-reading-list{
+body .detail .lesson-reader .cafe-reading-list,
+body .detail .thema-reader .cafe-reading-list{
   display:grid!important;
-  gap:7px!important;
-  margin:0 0 14px!important;
+  gap:9px!important;
+  margin:0 0 22px!important;
+  font-size:18px!important;
+  line-height:1.6!important;
   text-align:left!important;
   hyphens:none!important;
 }
 
 body .detail .cafe-reading .cafe-reading-list > div,
-body .detail .lesson-reader .cafe-reading-list > div{
+body .detail .lesson-reader .cafe-reading-list > div,
+body .detail .thema-reader .cafe-reading-list > div{
+  font-size:18px!important;
+  line-height:1.6!important;
   text-align:left!important;
-  line-height:1.55!important;
+}
+
+body .detail .b1-translation-de{
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:18px!important;
+  line-height:1.6!important;
+}
+
+body .detail .b1-translation-en,
+body .detail .listening-en,
+body .detail .listening-transcript{
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:15px!important;
+  line-height:1.6!important;
+  color:#a1a1a6!important;
+}
+
+body.light .detail .b1-translation-en,
+body.light .detail .listening-en,
+body.light .detail .listening-transcript{
+  color:#6e6e73!important;
+}
+
+body .detail .reading-question-title{
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:16px!important;
+  font-weight:500!important;
+  line-height:1.45!important;
+  letter-spacing:normal!important;
+}
+
+/* exercises, tooltips and tables written into a chapter stay interface, not
+   prose: they keep the UI face and never hyphenate */
+body .detail .cafe-reading .section,
+body .detail .cafe-reading .section-title,
+body .detail .cafe-reading .exercise-toggle,
+body .detail .cafe-reading .cafe-exercise-card,
+body .detail .cafe-reading .cafe-exercise-question,
+body .detail .cafe-reading .cafe-exercise-option,
+body .detail .cafe-reading .data-table,
+body .detail .cafe-reading .term-tip,
+body .detail .lesson-reader .section,
+body .detail .lesson-reader .section-title,
+body .detail .lesson-reader .data-table{
+  font-family:Lexend,"Open Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif!important;
+  text-align:left!important;
+  hyphens:none!important;
+  -webkit-hyphens:none!important;
+}
+
+body .detail .reading-option,
+body .detail .cafe-exercise-question,
+body .detail .cafe-exercise-option,
+body .detail .cafe-exercise-feedback,
+body .detail .exercise-toggle{
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:15px!important;
+  font-weight:400!important;
+  line-height:1.5!important;
+  letter-spacing:normal!important;
+}
+
+body .detail .cafe-exercise-question{
+  font-weight:500!important;
+}
+
+/* ---------- tables keep the UI face, one size down from the prose ---------- */
+
+body .detail .data-table th,
+body .detail .data-table td,
+body .detail .thema-table th,
+body .detail .thema-table td,
+body .detail .dialogue-table th,
+body .detail .dialogue-table td{
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:15px!important;
+  line-height:1.5!important;
+  letter-spacing:normal!important;
+}
+
+body .detail .data-table th,
+body .detail .thema-table th,
+body .detail .dialogue-table th{
+  font-size:12px!important;
+  letter-spacing:1px!important;
+  color:#8e8e93!important;
+}
+
+body.light .detail .data-table th,
+body.light .detail .thema-table th,
+body.light .detail .dialogue-table th{
+  color:#86868b!important;
 }
 
 /* ---------- a chapter image sits inside the measure ---------- */
@@ -197,7 +362,7 @@ body .detail .story-heading + .cafe-chapter-art{
   margin-top:0!important;
 }
 
-/* ---------- hover meanings and audio keep working ---------- */
+/* ---------- hover meanings keep working ---------- */
 
 body .detail .cafe-reading .term-link,
 body .detail .lesson-reader .term-link,
@@ -207,90 +372,47 @@ body .detail .story .term-link{
   cursor:pointer;
 }
 
-/* ---------- exercises and tables inside a chapter stay UI, not prose ---------- */
-
-body .detail .cafe-reading .section,
-body .detail .cafe-reading .section-title,
-body .detail .cafe-reading .exercise-toggle,
-body .detail .cafe-reading .cafe-exercise-card,
-body .detail .cafe-reading .cafe-exercise-question,
-body .detail .cafe-reading .cafe-exercise-option,
-body .detail .cafe-reading .data-table,
-body .detail .cafe-reading .term-tip,
-body .detail .lesson-reader .section,
-body .detail .lesson-reader .section-title,
-body .detail .lesson-reader .data-table{
-  font-family:var(--read-ui)!important;
-  text-align:left!important;
-  hyphens:none!important;
-  -webkit-hyphens:none!important;
-}
-
-/* ---------- Verstehen: same reading faces, calmer measure ---------- */
-
-body .detail .instruction-page,
-body .detail .instruction-page p,
-body .detail .lesson-guide,
-body .detail .lesson-guide-title,
-body .detail .section-note,
-body .detail .speaking-placeholder{
-  font-family:var(--read-ui)!important;
-  font-size:15.5px!important;
-  line-height:1.65!important;
-  letter-spacing:normal!important;
-  text-align:left!important;
-  hyphens:auto!important;
-}
-
-body .detail .lesson-guide-title{
-  font-weight:500!important;
-  color:rgba(235,235,245,.92)!important;
-}
-
-body.light .detail .lesson-guide-title{
-  color:#33333a!important;
-}
-
-/* ---------- phones ---------- */
+/* ---------- phones: the same faces, one step smaller ---------- */
 
 @media (max-width:880px){
   body .detail .cafe-reading,
   body .detail .lesson-reader,
   body .detail .story,
+  body .detail .thema-reader,
   body .detail .rotewolf-reading,
   body .detail .rotewolf-reading.cafe-reading,
   body .detail .lesson-en-view > .lesson-reader,
   body .detail .lesson-en-view > .cafe-reading{
-    font-size:16px!important;
+    font-size:17px!important;
     line-height:1.6!important;
-  }
-
-  body .detail .rotewolf-reading .rotewolf-special-text{
-    font-size:16px!important;
-  }
-
-  body .detail .rotewolf-reading .rotewolf-book-lead{
-    font-size:16.5px!important;
-  }
-
-  body .detail h2.cafe-chapter-heading,
-  body .detail h2.story-heading{
-    margin-bottom:13px!important;
-    line-height:1.22!important;
   }
 
   body .detail .cafe-reading p,
   body .detail .lesson-reader p,
-  body .detail .story p{
-    margin-bottom:12px!important;
+  body .detail .story p,
+  body .detail .thema-reader p,
+  body .detail .rotewolf-reading p{
+    margin-bottom:20px!important;
   }
 
-  body .detail .instruction-page,
-  body .detail .instruction-page p,
-  body .detail .lesson-guide,
-  body .detail .lesson-guide-title,
+  body .detail h2.cafe-chapter-heading,
+  body .detail h2.story-heading,
+  body .detail h2.thema-main-heading,
+  body .detail h2.lesson-guide-title{
+    font-size:2.25rem!important;
+    line-height:1!important;
+  }
+
+  body .detail .cafe-reading .cafe-subheading,
+  body .detail .lesson-reader .cafe-subheading,
+  body .detail .thema-reader .thema-heading{
+    font-size:1.5rem!important;
+  }
+
   body .detail .section-note,
-  body .detail .speaking-placeholder{
+  body .detail .lesson-guide,
+  body .detail .instruction-page,
+  body .detail .instruction-page p{
     font-size:15px!important;
   }
 }
