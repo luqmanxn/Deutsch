@@ -75,12 +75,13 @@ MAX_TOKENS = 900              # das 200-Wörter-Budget, mit Luft zum Denken
 RETRY_TOKENS = 4000           # nur wenn das Nachdenken das Budget gefressen hat
 
 # "nur 200 Wörter": 180 ist die Untergrenze, 200 die harte Obergrenze.
+PIECE_VERSION = 2             # hebt Ausgaben älterer Regeln auf
 MIN_WORDS = 180
 MAX_WORDS = 200
 TARGET_MIN = 190
 TARGET_MAX = 200
 SOFT_LOW = 175                # darunter wird überarbeitet, nicht gekürzt
-SOFT_HIGH = 205               # darüber wird am Satzende gekürzt
+SOFT_HIGH = 220               # bis hierher wird gekürzt, nicht neu geschrieben
 
 SOURCE_COUNT = 5              # so viele Artikel werden je Ressort ganz gelesen
 SOURCE_WORDS = 700            # so viel Fließtext bleibt pro Quelle
@@ -120,44 +121,56 @@ except Exception:  # noqa: BLE001
 TOPICS = {
     "philosophie": {
         "name": "Philosophie",
+        "live": False,
+        "news_window": "30d",
         "feeds": [
             ("https://www.faz.net/rss/aktuell/feuilleton/", "FAZ Feuilleton"),
             ("https://www.faz.net/rss/aktuell/wissen/", "FAZ Wissen"),
             ("https://aeon.co/feed.rss", "Aeon"),
+            ("https://plato.stanford.edu/rss/sep.xml", "Stanford Encyclopedia of Philosophy"),
+            ("https://daily.jstor.org/feed/", "JSTOR Daily"),
         ],
         "queries": ["Philosophie", "Ethik Debatte", "Moralphilosophie"],
         "must": r"philosoph|ethik|ethic|moral|metaphys|erkenntnis|bewusstsein|conscious|existenz|existential|tugend|virtue|kant|aristotel|platon|plato|nietzsche|schopenhauer|sartre|wittgenstein|glück|happiness|wahrheit|truth|gerechtigkeit|justice|identität|identity|liebe|love|tod|death|sinn",
         "skip": r"fussball|fußball|bundesliga|nba|nfl|tennis|olympia|formel 1",
-        "limit": 16,
+        "limit": 18,
         "brief": (
             "Choose ONE idea from ONE thinker and think it through. Kant, Nietzsche, "
             "Schopenhauer, Hannah Arendt, Hegel, Goethe or another classical philosopher you are "
-            "certain about. Say plainly what the idea claims, test it on one everyday situation, "
-            "and give the strongest honest objection. Adult depth in simple words. Never survey "
-            "several thinkers and never invent a quotation."
+            "certain about. Old material is allowed and often better: a 1998 essay or a paragraph "
+            "of Hume can carry the piece if the thinking is sharp. Say plainly what the idea "
+            "claims, test it on one everyday situation, meet the strongest honest objection, and "
+            "end on what changes if it is right. Adult depth in simple words. Never survey several "
+            "thinkers, never invent a quotation."
         ),
     },
     "psychologie": {
         "name": "Psychologie",
+        "live": False,
+        "news_window": "30d",
         "feeds": [
             ("https://www.sciencedaily.com/rss/mind_brain.xml", "ScienceDaily"),
             ("https://www.psychologicalscience.org/feed", "Association for Psychological Science"),
             ("https://www.faz.net/rss/aktuell/wissen/", "FAZ Wissen"),
+            ("https://psyche.co/feed.rss", "Psyche"),
         ],
         "queries": ["Psychologie Studie", "Verhaltensforschung", "Gehirn Gedächtnis"],
         "must": r"psycholog|psych|verhalten|behavio|gehirn|brain|gedächtnis|memory|gefühl|emotion|entscheidung|decision|denken|think|angst|anxiety|einsamkeit|loneliness|schlaf|sleep|studie|study|lernen|learning|glück|happiness|persönlichkeit|personality|sozial|social",
-        "limit": 16,
+        "limit": 18,
         "brief": (
             "Go deep on ONE psychological idea and give the text a surprising headline, not a "
             "label. Work with one real thinker and one of their concepts — Freud (das Unbewusste), "
             "Jung (Schatten, Persona), Viktor Frankl (Sinn), Erich Fromm (Lieben und Haben), "
             "Daniel Kahneman (schnelles und langsames Denken) — only if the concept is certainly "
-            "theirs. Show the idea in one concrete everyday scene, then say what it means for the "
-            "reader's own life. One idea, adult thinking, simple words."
+            "theirs. Research from earlier years is allowed; presenting an old result as this "
+            "week's news is not. Show the idea in one concrete everyday scene, then say what it "
+            "means for the reader's own life. One idea, adult thinking, simple words."
         ),
     },
     "stoizismus": {
         "name": "Stoizismus",
+        "live": False,
+        "news_window": "30d",
         "feeds": [
             ("https://dailystoic.com/feed/", "The Daily Stoic"),
             ("https://modernstoicism.com/feed/", "Modern Stoicism"),
@@ -168,52 +181,67 @@ TOPICS = {
         "limit": 16,
         "brief": (
             "Take ONE situation from the material and look at it through ONE Stoic — Seneca, "
-            "Epiktet or Marc Aurel. Separate what is in our control from what is not, say what a "
-            "person can really do tomorrow, and end with one honest limit of the idea. Name the "
-            "Stoic only for a thought that is certainly his."
+            "Epiktet or Marc Aurel. Ancient texts and recent practice both count; quote only what "
+            "you can quote exactly. Separate what is in our control from what is not, say what a "
+            "person can really do tomorrow, and end with one honest limit of the idea. The piece "
+            "should feel tested, not recited. No self-help tone, no list of habits."
         ),
     },
     "finanzen": {
         "name": "Finanzen",
+        "live": True,
+        "max_age_hours": 72,
+        "news_window": "3d",
+        "focus": r"börse|aktie|dax|dow|nasdaq|zins|ezb|fed|inflation|konjunktur|öl|gold|euro|dollar|anleger|bank|krise|wirtschaft|bip|gdp|gewinn|umsatz|unternehmen|handel|zoll|tarif",
         "feeds": [
             ("https://www.handelsblatt.com/contentexport/feed/finanzen", "Handelsblatt"),
             ("https://www.faz.net/rss/aktuell/wirtschaft/", "FAZ Wirtschaft"),
             ("https://www.tagesschau.de/xml/rss2/", "tagesschau"),
+            ("https://www.spiegel.de/wirtschaft/index.rss", "Spiegel Wirtschaft"),
         ],
         "must": r"börse|markt|market|aktie|stock|dax|aktien|zins|interest|ezb|fed|inflation|öl|oil|gold|euro|dollar|wirtschaft|econom|anleger|investor|konjunktur|gewinn|profit|krise|bank|handel",
         "queries": [
             "Börse heute", "DAX Aktien", "globale Märkte", "EZB Zinsen",
             "Ölpreis", "Goldpreis",
         ],
-        "limit": 28,
+        "limit": 30,
         "brief": (
             "Say what moved in the markets — America, Europe, Asia, the euro, oil, gold — and why, "
-            "in plain German without jargon. Use only the numbers in the snapshot. Say who is "
-            "affected by it: savers, renters, small firms. No ticker list, no advice."
+            "in plain German without jargon. Every number comes from the live snapshot; every cause "
+            "must be traceable to a dated story from the last two days. Say who is affected by it: "
+            "savers, renters, small firms. No ticker list, no advice."
         ),
     },
     "geopolitik": {
         "name": "Geopolitik",
+        "live": True,
+        "max_age_hours": 72,
+        "news_window": "3d",
+        "focus": r"ukraine|russland|russia|china|trump|usa|iran|israel|gaza|nahost|nato|eu-|europa|sanktion|diplomat|gipfel|krieg|waffen|truppen|militär|grenze|migration|asyl|afrika|asien|indien|pakistan|handel|zoll|abkommen|frieden|vereinbarung|außenpolitik|aussenpolitik",
         "feeds": [
             ("https://www.tagesschau.de/xml/rss2/", "tagesschau"),
             ("https://www.faz.net/rss/aktuell/politik/", "FAZ Politik"),
+            ("https://newsfeed.zeit.de/politik/index", "Zeit Politik"),
         ],
         "must": r"politik|politic|diplomat|sanktion|sanction|krieg|war|frieden|peace|regierung|government|bündnis|alliance|nato|handel|trade|energie|energy|wahl|election|grenze|border|migration|china|russland|russia|usa|iran|israel|ukraine|eu\b",
         "queries": [
             "Geopolitik", "Diplomatie", "Sanktionen", "Nahost", "Ukraine",
             "EU Handel",
         ],
-        "limit": 28,
+        "limit": 30,
         "brief": (
-            "Tell today's world news as ONE connected story: what happened today (only what the "
-            "material says), who is affected, how the events hold together through trade, energy, "
-            "security or alliances, and what could come next. Calm and clear, no alarm, no news "
-            "list. Connections matter more than coverage, and no number may appear that is not in "
-            "the material."
+            "Tell today's world news as ONE connected story, from stories published in the last two "
+            "days: what happened today, who is affected, how the events hold together through "
+            "trade, energy, security or alliances, and what could come next. Calm and clear, no "
+            "alarm, no news list. Older history is one clause of context at most. Connections matter "
+            "more than coverage, and no number may appear that is not in the material."
         ),
     },
     "technik": {
         "name": "Technik",
+        "live": True,
+        "max_age_hours": 72,
+        "news_window": "3d",
         "feeds": [
             ("https://www.heise.de/rss/heise-atom.xml", "heise online"),
             ("https://www.golem.de/rss.php?feed=RSS2.0", "Golem"),
@@ -221,15 +249,19 @@ TOPICS = {
         ],
         "queries": ["Technik News", "Künstliche Intelligenz", "Halbleiter Chips", "Start-up"],
         "must": r"technik|technolog|ki\b|künstliche intelligenz|artificial intelligence|\bai\b|software|chip|halbleiter|semiconductor|start-?up|digital|plattform|platform|robot|internet|app\b|daten|data|rechner|computer|smartphone|netz",
-        "limit": 20,
+        "limit": 24,
         "brief": (
             "Name the single technical change that matters and say in plain German what it really "
             "changes for normal people, why it matters beyond the announcement, and who pays for "
-            "it. Sceptical, concrete, no jargon."
+            "it. Sceptical, concrete, no jargon. One product launch is not a shift unless the piece "
+            "shows what it displaces."
         ),
     },
     "cyber": {
         "name": "Cyber",
+        "live": True,
+        "max_age_hours": 72,
+        "news_window": "3d",
         "feeds": [
             ("https://www.heise.de/security/rss/news-atom.xml", "heise security"),
             ("https://netzpolitik.org/feed/", "netzpolitik.org"),
@@ -237,14 +269,16 @@ TOPICS = {
         ],
         "queries": ["Cyberangriff", "Datenleck", "Ransomware", "IT-Sicherheit"],
         "must": r"cyber|sicherheit|security|hacker|angriff|attack|datenleck|breach|ransomware|schwachstelle|vulnerab|passwort|password|betrug|fraud|phishing|verschlüssel|encrypt|malware|trojan|botnet|spam|schutz",
-        "limit": 20,
+        "limit": 24,
         "brief": (
-            "Name the single cyber threat or shift that matters. Explain in plain German what it "
-            "is, who is really affected, and what an ordinary person or a small firm can do this "
-            "week. No acronym soup, no list of vulnerabilities."
+            "Name the single cyber threat or shift that matters, reported in the last two days. "
+            "Explain in plain German what it is, who is really affected, and what an ordinary "
+            "person or a small firm can do this week. No acronym soup, no list of vulnerabilities. "
+            "Say what a defender can actually do on Monday."
         ),
     },
 }
+
 
 DESK_ORDER = ["philosophie", "psychologie", "stoizismus", "finanzen",
               "geopolitik", "technik", "cyber"]
@@ -284,13 +318,29 @@ Shape
 - Pull: one sentence copied word for word out of the body, which can stand alone.
 - No headings, no bullet points, no lists, no boxes, no sign-off, no byline, no note to the reader.
 
+Depth
+- The piece must argue. By the second paragraph the reader knows what you think; by the last,
+  why it matters. Coverage is not depth: one idea, pressed until it yields something.
+- Every paragraph does new work: a fact, a turn, a consequence. If a sentence can be deleted
+  without loss, it should never have been written.
+- Meet the strongest objection to your own case, in its best form, then answer it or concede.
+- Use at least three concrete particulars from the material — a number, a date, a name, a place —
+  accurately. A piece with none is an opinion with nothing behind it.
+- The last line lands on a consequence or an image, never a summary of what you just said.
+
 Facts
 - The source material below is the only record of what happened. Never invent names, dates, numbers, studies or quotations. Any number you use must appear in the material or the market snapshot.
 - Name a person only when the material names them. The exception is a thinker for a thought that is certainly theirs (Kant, Hegel, Nietzsche, Schopenhauer, Arendt, Marc Aurel, Seneca, Epiktet, Freud, Jung, Frankl, Fromm, Kahneman) — and even then without a study, a year, a number or a quotation.
 - No "Forscher X hat gezeigt", no "der Psychologe Y fand". An unnamed "Forscher" is allowed only when the material reports researchers.
 - Never invent a study. If the material reports no study, write the observation without one: no "Forscher haben gezeigt", no "eine Studie zeigt".
 - General background may explain an idea. It may never assert a new fact about today.
-- Never mention sources, an AI, a model, a key, a word count or a summary."""
+- Never mention sources, an AI, a model, a key, a word count or a summary.
+- Never present an old event or study as today's news. Date what you use. The research desks
+  (Philosophy, Psychology, Stoicism) may use work that is years old; the live desks (Finance,
+  Geopolitics, Tech, Cyber) may not.
+- When two sources disagree, that is the story: say so, and say which one the evidence favours.
+- Never write "der Autor", "die Autorin", "der Text" or "der Artikel". If the source's own
+  reporter is part of the story, name them; otherwise keep them out of it."""
 
 
 class MagazineError(Exception):
@@ -585,13 +635,18 @@ def parse_rss(raw, limit):
                     stamp = stamp.replace(tzinfo=timezone.utc)
                 break
 
-        published = ""
+        published, published_at = "", ""
         if stamp:
             hours = max(0, int((datetime.now(timezone.utc) - stamp).total_seconds() // 3600))
-            published = ("gerade eben" if hours < 1
-                         else "vor %d Stunde%s" % (hours, "" if hours == 1 else "n")
-                         if hours < 24
-                         else "vor %d Tag%s" % (hours // 24, "" if hours // 24 == 1 else "en"))
+            if hours < 1:
+                published = "gerade eben"
+            elif hours < 24:
+                published = "vor %d Stunde%s" % (hours, "" if hours == 1 else "n")
+            elif hours < 24 * 14:
+                published = "vor %d Tag%s" % (hours // 24, "" if hours // 24 == 1 else "en")
+            else:
+                published = stamp.strftime("%d.%m.%Y")
+            published_at = stamp.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
         items.append({
             "title": title,
@@ -599,6 +654,7 @@ def parse_rss(raw, limit):
             "url": link,
             "summary": summary,
             "published": published,
+            "published_at": published_at,
             "stamp": stamp.timestamp() if stamp else 0,
         })
         if len(items) >= limit:
@@ -606,9 +662,9 @@ def parse_rss(raw, limit):
     return items
 
 
-def google_news(query, limit=8):
+def google_news(query, limit=8, window="3d"):
     params = urllib.parse.urlencode({
-        "q": query + " when:3d", "hl": "de", "gl": "DE", "ceid": "DE:de",
+        "q": query + " when:" + window, "hl": "de", "gl": "DE", "ceid": "DE:de",
     })
     return parse_rss(http_get("https://news.google.com/rss/search?" + params,
                               accept="application/rss+xml"), limit)
@@ -620,7 +676,7 @@ def bing_news(query, limit=8):
                               accept="application/rss+xml"), limit)
 
 
-def fetch_job(kind, value):
+def fetch_job(kind, value, window="3d"):
     if kind == "feed":
         url, label = value
         items = parse_rss(http_get(url, timeout=15, accept="application/rss+xml, */*"), 10)
@@ -633,7 +689,8 @@ def fetch_job(kind, value):
     collected = []
     for source in (bing_news, google_news):
         try:
-            collected.extend(source(value, 8))
+            collected.extend(source(value, 8) if source is bing_news
+                             else source(value, 8, window))
         except Exception:  # noqa: BLE001
             continue
     return collected
@@ -681,9 +738,19 @@ def collect(topic_key):
     if must and len(matched) >= 3:
         found = matched        # enough on-topic stories: keep the desk clean
 
+    max_age = topic.get("max_age_hours") or 0
+    if max_age:
+        cutoff = time.time() - max_age * 3600
+        found = [item for item in found
+                 if not item["stamp"] or item["stamp"] >= cutoff]
+
+    focus = re.compile(topic["focus"], re.I) if topic.get("focus") else None
+
     def rank(item):
         source = item["source"].lower()
-        return (1 if item.get("match") else 0,
+        return (1 if focus and focus.search(
+                    item["title"] + " " + item.get("summary", "")[:240]) else 0,
+                1 if item.get("match") else 0,
                 1 if any(name in source for name in STRONG) else 0,
                 item["stamp"])
 
@@ -822,6 +889,7 @@ def read_article(item):
         "source": item["source"],
         "url": url,
         "published": item.get("published", ""),
+        "published_at": item.get("published_at", ""),
         "text": body,
         "words": count,
     }
@@ -998,23 +1066,45 @@ def build_context(topic_key):
 def dossier(context):
     blocks = []
     for index, page in enumerate(context["sources"], 1):
-        blocks.append("[%d] %s — %s\n%s\n%s" % (
-            index, page["source"], page["title"], page["url"], page["text"]))
+        when = page.get("published_at") or ""
+        stamp = ("Erschienen: %s (%s)" % (when[:10], page.get("published", ""))
+                 if when else "Erschienen: Datum fehlt")
+        blocks.append("[%d] %s — %s\n%s\n%s\n%s" % (
+            index, page["source"], page["title"], stamp, page.get("url", ""), page["text"]))
     return "\n\n".join(blocks)
+
+
+GERMAN_DAYS = ("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag",
+               "Samstag", "Sonntag")
+GERMAN_MONTHS = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
+                 "August", "September", "Oktober", "November", "Dezember")
 
 
 def build_messages(context):
     topic = TOPICS[context["topic"]]
     now = datetime.now()
-    stamp = "%s, %d. %s %d" % (now.strftime("%A"), now.day,
-                               now.strftime("%B"), now.year)
+    stamp = "%s, %d. %s %d" % (GERMAN_DAYS[now.weekday()], now.day,
+                               GERMAN_MONTHS[now.month - 1], now.year)
 
     market = ""
     if context["markets"]:
         market = "\nAktuelle Kursdaten\n%s\n" % context["markets"]
 
     headlines = "\n".join(
-        "- [%s] %s" % (item["source"], item["title"]) for item in context["headlines"])
+        "- [%s, %s] %s" % (item["source"], (item.get("published_at") or "")[:10], item["title"])
+        for item in context["headlines"])
+
+    if topic.get("live"):
+        freshness = (
+            "Aktualität: Dieses Ressort ist aktuell. Heute ist %s. Berichte nur, was das Material "
+            "auf die letzten zwei Tage datiert; Älteres ist höchstens ein Nebensatz Kontext, nie "
+            "Nachricht. Nenne das Datum jedes Ereignisses, und wenn das Material dünn ist, schreibe "
+            "weniger statt zurückzugreifen." % stamp)
+    else:
+        freshness = (
+            "Aktualität: Dieses Ressort darf Forschung nutzen, die Jahre alt ist, und oft ist das "
+            "besser. Nenne das Jahr, wenn du sie benutzt; trenne, was damals galt, von dem, was du "
+            "heute behauptest, und stelle einen alten Befund nie als Neuigkeit von heute dar.")
 
     # Ein Satz über eine Studie ist schnell erfunden. Das Material entscheidet,
     # ob das Modell überhaupt von einer Studie sprechen darf.
@@ -1032,7 +1122,7 @@ Ressort: %s
 Was zu schreiben ist
 %s
 %s
-Was die Drähte heute brachten
+%sWas die Drähte heute brachten
 %s
 
 Quellmaterial: %d Artikel, %d Wörter Fließtext, aus den Publikationen selbst.
@@ -1043,7 +1133,8 @@ Das ist die einzige Grundlage. Arbeite mit diesen Fakten und Zahlen, nicht aus d
 %s
 
 Länge: 190 bis 200 Wörter in vier oder fünf kurzen Absätzen. Zähle beim Schreiben mit.
-Der Text wird abgelehnt, wenn er unter 180 oder über 200 Wörtern liegt.
+Der Text wird abgelehnt, wenn er unter 180 oder über 200 Wörtern liegt. Danach prüft eine
+Redaktionsstufe Überschrift, Vorspann, Floskeln, den Zitat-Satz und jede Zahl gegen das Material.
 Sprache: Deutsch, A2 bis einfaches B1. Kurze Sätze, ruhiger Ton wie in einer guten
 Zeitschrift: keine Ausrufezeichen, keine Anrede, keine Werbesprache. Der Gedanke bleibt
 erwachsen, einfach wird nur die Sprache.
@@ -1058,6 +1149,7 @@ Antworte nur mit JSON in dieser Form:
         stamp,
         topic["name"],
         topic["brief"],
+        freshness,
         market,
         headlines,
         len(context["sources"]),
@@ -1221,6 +1313,17 @@ def ensure_paragraphs(paragraphs, want=4):
     return body
 
 
+def first_sentence(text, limit=240):
+    """Der Zitat-Satz muss ein ganzer Satz sein; ein Schnitt bei 220 Zeichen
+    druckte zuletzt „... behauptet die Regie“ mitten im Wort."""
+    value = clean_text(text)
+    for sentence in re.split(r"(?<=[.!?])\s+", value):
+        sentence = sentence.strip()
+        if sentence and len(sentence) <= limit:
+            return sentence
+    return ""
+
+
 def parse_piece(text):
     blob = None
     match = re.search(r"\{.*\}", text or "", re.S)
@@ -1273,7 +1376,7 @@ def parse_piece(text):
     return {
         "headline": headline[:120] or "Die Ausgabe von heute",
         "dek": dek[:220],
-        "pull": pull[:220],
+        "pull": first_sentence(pull),
         "body": paragraphs,
         "words": words(" ".join(paragraphs)),
     }
@@ -1608,6 +1711,130 @@ def verify_facts(piece, context, key, model, spend, deadline):
 
 
 # --------------------------------------------------------------------------
+# Die Redaktionsstufe: Floskeln, Form, Zitat-Satz
+# --------------------------------------------------------------------------
+
+BANNED_DE = re.compile(
+    r"in der heutigen welt|in einer welt, in der|es ist wichtig zu beachten|"
+    r"darüber hinaus|nicht nur\b[^.]{0,80}\bsondern auch|am ende des tages|"
+    r"game[- ]changer|zweifelsohne|im zeitalter von|in zeiten von|"
+    r"letztendlich lässt sich sagen", re.I)
+META_DE = re.compile(
+    r"\bals ki\b|sprachmodell|wortzahl|dieser (text|artikel|beitrag) hat \d+ wörter", re.I)
+VOICE_DE = re.compile(
+    r"\bder autor\b|\bdie autorin\b|\bder text\b|\bder artikel\b|\bdieser text\b|\bder beitrag\b",
+    re.I)
+
+
+def normalise(text):
+    return re.sub(r"\s+", " ", str(text or "")).strip().lower()
+
+
+def editorial_problems(piece):
+    """Alles, was vor dem Druck stimmen muss, als einfache Anweisung."""
+    text = " ".join(piece["body"])
+    problems = []
+    if words(piece["headline"]) > 7 or piece["headline"].strip().endswith("?"):
+        problems.append("Überschrift: höchstens sieben einfache Wörter, keine Frage")
+    if words(piece["dek"]) > 18:
+        problems.append("Vorspann: ein Satz, höchstens 18 Wörter")
+    if not 4 <= len(piece["body"]) <= 6:
+        problems.append("Form: vier oder fünf Absätze, nicht %d" % len(piece["body"]))
+    hit = BANNED_DE.search(text)
+    if hit:
+        problems.append("Floskel „%s“: sag es einfach und konkret" % hit.group(0))
+    if META_DE.search(text):
+        problems.append("Meta: nie das Modell, die Wortzahl oder das Schreiben erwähnen")
+    if VOICE_DE.search(text):
+        problems.append("Stimme: nie „der Autor“, „der Text“ oder „der Artikel“ schreiben")
+    pull = (piece.get("pull") or "").strip()
+    if pull and (normalise(pull) not in normalise(text) or pull[-1] not in '.!?"„“'):
+        problems.append("Zitat: ein vollständiger Satz, wörtlich aus dem Text")
+    return problems
+
+
+def repair_piece(piece):
+    """Kleine Reparaturen ohne Modell: Form, Zitat-Satz, Fragezeichen."""
+    body = [part.strip() for part in piece["body"] if words(part)]
+    while len(body) > 5:
+        index = min(range(len(body) - 1),
+                    key=lambda i: words(body[i]) + words(body[i + 1]))
+        body[index:index + 2] = [(body[index] + " " + body[index + 1]).strip()]
+    piece["body"] = body
+
+    pull = (piece.get("pull") or "").strip()
+    if pull and (normalise(pull) not in normalise(" ".join(body))
+                 or pull[-1] not in '.!?"„“'):
+        sentences = [s.strip() for part in body
+                     for s in re.split(r"(?<=[.!?])\s+", part) if s.strip()]
+        ranked = ([s for s in sentences[1:] if 50 <= len(s) <= 200]
+                  or [s for s in sentences if 50 <= len(s) <= 200])
+        piece["pull"] = ranked[0] if ranked else ""
+    piece["headline"] = piece["headline"].strip().rstrip("?").strip()
+    return piece
+
+
+def polish_messages(context, piece, problems):
+    prompt = """Ressort: %s
+
+Der Entwurf ist inhaltlich geprüft, aber redaktionell noch nicht gut genug. Repariere genau
+diese Punkte und nichts anderes. Behalte jede Tatsache, jede Zahl, jeden Namen und jedes Datum,
+behalte den Gedanken und die Länge von 190 bis 200 Wörtern:
+
+%s
+
+Der Entwurf:
+
+%s
+
+Quellmaterial, um jede Zahl zu prüfen oder zu ersetzen:
+
+%s
+
+Antworte nur mit JSON in dieser Form:
+{"headline": "...", "dek": "...", "pull": "ein Satz wörtlich aus dem fertigen Text",
+ "body": ["Absatz", "Absatz"]}""" % (
+        TOPICS[context["topic"]]["name"],
+        "\n".join("- " + note for note in problems),
+        "\n\n".join(piece["body"]),
+        dossier(context)[:8000],
+    )
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": prompt},
+    ]
+
+
+def polish_piece(piece, context, key, model, spend, deadline):
+    """Ein Durchgang für die Redaktionsstufe, danach die mechanischen Reparaturen."""
+    problems = editorial_problems(piece)
+    if not problems:
+        return piece
+    print("[redaktion] %s" % "; ".join(problems), file=sys.stderr, flush=True)
+
+    text = ""
+    if spend():
+        try:
+            text = openrouter_chat(polish_messages(context, piece, problems), key, model,
+                                   deadline=deadline)
+        except MagazineError:
+            text = ""
+    revised = parse_piece(text) if text else None
+    if revised:
+        if revised["words"] > MAX_WORDS:
+            trimmed = trim_to_window(revised["body"])
+            if trimmed:
+                revised["body"], revised["words"] = trimmed
+        if MIN_WORDS <= revised["words"] <= MAX_WORDS:
+            piece = revised
+
+    piece = repair_piece(piece)
+    for note in editorial_problems(piece):
+        print("[redaktion] offen: %s" % note, file=sys.stderr, flush=True)
+    return piece
+
+
+# --------------------------------------------------------------------------
 # Modellwahl
 # --------------------------------------------------------------------------
 
@@ -1668,6 +1895,7 @@ def write_edition(topic_key):
     # die einzigen Zusatzaufrufe, und nur ein brauchbarer Entwurf bekommt einen.
     revisions = {"left": MAX_REVISIONS}
     simplifications = {"left": 2}
+    polish = {"left": 1}
 
     def spend_revision():
         if revisions["left"] <= 0 or time_left() < 30:
@@ -1679,6 +1907,12 @@ def write_edition(topic_key):
         if simplifications["left"] <= 0 or time_left() < 30:
             return False
         simplifications["left"] -= 1
+        return True
+
+    def spend_polish():
+        if polish["left"] <= 0 or time_left() < 30:
+            return False
+        polish["left"] -= 1
         return True
 
     failures = []
@@ -1720,8 +1954,11 @@ def write_edition(topic_key):
                                    started + WRITE_BUDGET)
             piece = verify_facts(piece, context, value, model, spend_revision,
                                  started + WRITE_BUDGET)
+            piece = polish_piece(piece, context, value, model, spend_polish,
+                                 started + WRITE_BUDGET)
 
             piece.update({
+                "v": PIECE_VERSION,
                 "topic": topic_key,
                 "model": model,
                 "key": entry["id"],
@@ -1794,7 +2031,7 @@ def shared_ready():
 
 
 def shared_key(topic_key):
-    return "deutsch:magazin:v1:%s" % topic_key
+    return "deutsch:magazin:v2:%s" % topic_key
 
 
 def shared_call(command):
@@ -1866,7 +2103,10 @@ def usable_piece(data):
         return False
     try:
         count = int(data.get("words") or 0)
+        version = int(data.get("v") or 0)
     except (TypeError, ValueError):
+        return False
+    if version != PIECE_VERSION:
         return False
     return MIN_WORDS <= count <= MAX_WORDS
 

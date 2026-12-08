@@ -31,14 +31,16 @@
     return (/^https?:\/\//i.test(base) ? base : 'https://' + base).replace(/\/+$/, '');
   })();
 
+  /* Die vier aktuellen Ressorts lesen nur Drähte der letzten 72 Stunden; die
+     drei Forschungsressorts dürfen ältere Arbeiten nutzen und datieren sie. */
   var DESKS = [
-    { id: 'philosophie', name: 'Philosophie', blurb: 'Ein Gedanke, zu Ende gedacht.' },
-    { id: 'psychologie', name: 'Psychologie', blurb: 'Eine Studie, und was sie über uns sagt.' },
-    { id: 'stoizismus', name: 'Stoizismus', blurb: 'Ein alter Grundsatz, heute geprüft.' },
-    { id: 'finanzen', name: 'Finanzen', blurb: 'Die Märkte der Welt, mit den Zahlen.' },
-    { id: 'geopolitik', name: 'Geopolitik', blurb: 'Die Welt heute, und wie die Teile zusammenpassen.' },
-    { id: 'technik', name: 'Technik', blurb: 'Die Veränderung, die zählt, und wer sie bezahlt.' },
-    { id: 'cyber', name: 'Cyber', blurb: 'Die Gefahr, die zählt, und wer wirklich betroffen ist.' }
+    { id: 'philosophie', name: 'Philosophie', kind: 'Forschung', blurb: 'Ein Gedanke, zu Ende gedacht, aus den ältesten Fragen.' },
+    { id: 'psychologie', name: 'Psychologie', kind: 'Forschung', blurb: 'Ein Befund, und was er über uns sagt.' },
+    { id: 'stoizismus', name: 'Stoizismus', kind: 'Forschung', blurb: 'Ein alter Grundsatz, heute geprüft.' },
+    { id: 'finanzen', name: 'Finanzen', kind: 'Aktuell', blurb: 'Die Märkte von heute, mit den Zahlen.' },
+    { id: 'geopolitik', name: 'Geopolitik', kind: 'Aktuell', blurb: 'Die Welt heute, und wie die Teile zusammenpassen.' },
+    { id: 'technik', name: 'Technik', kind: 'Aktuell', blurb: 'Die Veränderung dieser Woche, und wer sie bezahlt.' },
+    { id: 'cyber', name: 'Cyber', kind: 'Aktuell', blurb: 'Die Gefahr von heute, und wer wirklich betroffen ist.' }
   ];
 
   var byId = {};
@@ -137,8 +139,8 @@
   }
 
   function page(desk) {
-    return '<h2>' + esc(desk.name) + '</h2>' +
-      '<p class="lead">' + esc(desk.blurb) + '</p>' +
+    return '<h2 class="mz-title">' + esc(desk.name) + '</h2>' +
+      '<p class="lead mz-lead">' + esc(desk.blurb) + '</p>' +
       '<div class="mz" data-topic="' + desk.id + '">' +
         '<div class="mz-bar">' +
           '<span class="mz-day">' + dayLabel() + ' <em class="mz-key-line"></em></span>' +
@@ -174,7 +176,7 @@
       return '<li>' + label + (meta ? '<span class="mz-meta">' + meta + '</span>' : '') + '</li>';
     }).join('');
 
-    var head = sources ? '<div class="mz-src"><h4>Quellen</h4><ul>' + sources + '</ul></div>' : '';
+    var head = sources ? '<div class="mz-src"><h4>Für diesen Text gelesen</h4><ul>' + sources + '</ul></div>' : '';
 
     var note = piece.note ? '<p class="mz-note">' + esc(piece.note) + '</p>' : '';
 
@@ -189,9 +191,11 @@
       (piece.source_words ? ' data-source-words="' + Number(piece.source_words) + '"' : '') +
       '></div>';
 
+    var desk = byId[piece.topic];
     return '<article class="mz-article" lang="de">' +
       '<p class="mz-kicker">' +
-      esc(byId[piece.topic] ? byId[piece.topic].name : '') + ' · ' + dayLabel() + '</p>' +
+      esc(desk ? desk.name : '') + (desk ? ' · ' + esc(desk.kind) : '') +
+      ' · ' + dayLabel() + '</p>' +
       '<h3 class="mz-head">' + esc(piece.headline) + '</h3>' +
       (piece.dek ? '<p class="mz-dek">' + esc(piece.dek) + '</p>' : '') +
       '<div class="mz-text">' + body + '</div>' +

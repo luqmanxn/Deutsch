@@ -1,10 +1,13 @@
 /* ==========================================================================
-   Magazin — the IELTS Magazine's design, moved into Thema as a fifth pill.
+   Magazin — the IELTS Magazine's design, in Thema as a fifth pill.
 
-   The .mz rules below are the IELTS sheet unchanged (same sizes, serif display
-   face, drop cap, letterspaced kicker, wire list, badge). Only the theme
-   variables are mapped onto this site's two modes, and the desk dot lives on
-   Thema's .topic-btn instead of IELTS's .side-item.
+   The type is the IELTS Magazine's, taken from society6.com's own theme:
+   Instrument Serif for the display line, Plus Jakarta Sans for the deck, body,
+   labels and small print, and Society6's sizes for each. Hierarchy comes from
+   size alone; the serif is never bold, and the deck is sans at body size.
+
+   Only the theme variables are mapped onto this site's two modes, and the desk
+   dot lives on Thema's .topic-btn instead of IELTS's .side-item.
    ========================================================================== */
 
 /* IELTS tokens, scoped to the Magazine so no other page changes. */
@@ -35,14 +38,20 @@ body.light .mz{
    Magazine is open, so Thema's own detail headings stay as they are. */
 .detail[data-magazin] h2{
   margin:0 0 8px;
+  font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(2.25rem,4.8vw,3rem);
+  line-height:1;
+  letter-spacing:1px;
   color:var(--text);
 }
 body.light .detail[data-magazin] h2{color:#1d1d1f}
 .detail[data-magazin] .lead{
   margin:0 0 12px;
   max-width:70ch;
-  font-size:13px;
-  line-height:1.55;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.4;
   color:rgba(161,161,166,1);
 }
 body.light .detail[data-magazin] .lead{color:#6e6e73}
@@ -51,8 +60,6 @@ body.light .detail[data-magazin] .lead{color:#6e6e73}
   position:relative;
   margin-top:24px;
 }
-
-.mz-title{display:none}
 
 /* ---------- control bar ---------- */
 
@@ -70,8 +77,8 @@ body.light .detail[data-magazin] .lead{color:#6e6e73}
 }
 
 .mz-day{
-  font-size:12.5px;
-  letter-spacing:.09em;
+  font-size:12px;
+  letter-spacing:1px;
   text-transform:uppercase;
   color:var(--text-3);
   white-space:nowrap;
@@ -94,8 +101,9 @@ body.light .detail[data-magazin] .lead{color:#6e6e73}
 .mz-new{
   padding:9px 16px;
   font:inherit;
-  font-size:13.5px;
-  font-weight:600;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:14px;
+  font-weight:400;
   color:var(--blue);
   background:rgba(10,132,255,.1);
   border:1px solid rgba(10,132,255,.32);
@@ -130,7 +138,7 @@ body.light .mz-new{
   display:block;
   margin-top:16px;
   padding:14px 16px;
-  font-size:14.5px;
+  font-size:16px;
   line-height:1.6;
   color:var(--text-2);
   border:1px solid var(--line);
@@ -217,11 +225,11 @@ body.light .mz-status.is-error{
 
 body .detail .mz-article .mz-kicker{
   margin:24px 0 0;
-  font-family:Lexend,"Open Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:11px;
-  font-weight:500;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:12px;
+  font-weight:400;
   line-height:1.4;
-  letter-spacing:.14em;
+  letter-spacing:1px;
   text-transform:uppercase;
   color:var(--blue);
 }
@@ -229,21 +237,21 @@ body .detail .mz-article .mz-kicker{
 body .detail .mz-article .mz-head{
   max-width:24ch;
   margin:12px 0 0;
-  font-family:"EB Garamond",Georgia,serif;
-  font-size:clamp(32px,3.8vw,46px);
-  font-weight:600;
-  line-height:1.02;
-  letter-spacing:-.008em;
+  font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  font-size:clamp(3rem,7.2vw,4.5rem);
+  font-weight:400;
+  line-height:1;
+  letter-spacing:1px;
   color:var(--text);
 }
 
 body .detail .mz-article .mz-dek{
   max-width:54ch;
   margin:14px 0 0;
-  font-family:"EB Garamond",Georgia,serif;
-  font-size:19px;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:18px;
   font-weight:400;
-  line-height:1.45;
+  line-height:1.6;
   color:var(--text-2);
 }
 
@@ -253,12 +261,12 @@ body .detail .mz-article .mz-text{
 
 body .detail .mz-article .mz-para{
   margin:0 0 22px;
-  font-family:Lexend,"Open Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
   font-size:18px;
   font-weight:400;
-  line-height:1.7;
+  line-height:1.6;
   color:var(--text);
-  text-align:justify;
+  text-align:left;
   text-justify:inter-word;
   hyphens:auto;
   -webkit-hyphens:auto;
@@ -266,24 +274,15 @@ body .detail .mz-article .mz-para{
   -webkit-font-smoothing:antialiased;
 }
 
-body .detail .mz-article .mz-para:first-child::first-letter{
-  float:left;
-  padding:5px 9px 0 0;
-  font-family:"EB Garamond",Georgia,serif;
-  font-size:60px;
-  font-weight:500;
-  line-height:.78;
-  color:var(--text);
-}
-
 body .detail .mz-article .mz-pull{
   margin:30px 0;
   padding-left:20px;
   border-left:2px solid var(--blue);
-  font-family:"EB Garamond",Georgia,serif;
-  font-size:24px;
-  font-weight:500;
-  line-height:1.36;
+  font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  font-size:2rem;
+  font-weight:400;
+  line-height:1.1;
+  letter-spacing:1px;
   color:var(--text);
   text-align:left;
   hyphens:none;
@@ -297,14 +296,14 @@ body .detail .mz-article .mz-pull{
   margin-top:36px;
   padding-top:16px;
   border-top:1px solid var(--line);
-  font-family:Lexend,"Open Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
 }
 
 .mz-src h4{
   margin:0 0 8px;
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:.12em;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:1px;
   text-transform:uppercase;
   color:var(--text-3);
 }
@@ -318,7 +317,7 @@ body .detail .mz-article .mz-pull{
 .mz-src li{
   position:relative;
   padding:7px 0 7px 16px;
-  font-size:13.5px;
+  font-size:13px;
   line-height:1.5;
   border-bottom:1px solid var(--line);
 }
@@ -352,7 +351,7 @@ body .detail .mz-article .mz-pull{
 .mz-meta{
   display:block;
   margin-top:2px;
-  font-size:11.5px;
+  font-size:12px;
   letter-spacing:.04em;
   color:var(--text-3);
 }
@@ -423,14 +422,14 @@ body .detail .mz-article .mz-pull{
 
   body .detail .mz-article .mz-head{
     max-width:none;
-    font-size:28px;
-    line-height:1.1;
+    font-size:3rem;
+    line-height:1;
     margin-bottom:0;
   }
 
   body .detail .mz-article .mz-dek{
     max-width:none;
-    font-size:17px;
+    font-size:18px;
   }
 
   body .detail .mz-article .mz-text{
@@ -438,21 +437,16 @@ body .detail .mz-article .mz-pull{
   }
 
   body .detail .mz-article .mz-para{
-    font-size:17px;
-    line-height:1.7;
+    font-size:18px;
+    line-height:1.6;
     margin-bottom:20px;
-  }
-
-  body .detail .mz-article .mz-para:first-child::first-letter{
-    font-size:48px;
-    padding:4px 7px 0 0;
   }
 
   body .detail .mz-article .mz-pull{
     margin:26px 0;
     padding-left:16px;
-    font-size:20px;
-    line-height:1.4;
+    font-size:2rem;
+    line-height:1.1;
   }
 
   body .detail .mz-src li{
@@ -469,18 +463,45 @@ body .detail .mz-article .mz-pull{
    ".detail h3" with !important. The article keeps its own serif type.
    -------------------------------------------------------------------------- */
 
-body .detail .mz-article .mz-kicker{font-size:11.5px!important;line-height:1.4!important}
-body .detail .mz-article .mz-head{font-size:clamp(30px,3.6vw,44px)!important;line-height:1.05!important}
-body .detail .mz-article .mz-dek{font-size:19px!important;line-height:1.45!important}
-body .detail .mz-article .mz-para{font-size:18px!important;line-height:1.7!important}
-body .detail .mz-article .mz-pull{font-size:22px!important;line-height:1.42!important}
-body .detail .mz-src li{font-size:13.5px!important;line-height:1.5!important}
-body .detail .mz-src h4{font-size:11px!important}
+body .detail .mz-article .mz-kicker{font-size:12px!important;line-height:1.4!important}
+body .detail .mz-article .mz-head{font-size:clamp(3rem,7.2vw,4.5rem)!important;line-height:1!important}
+body .detail .mz-article .mz-dek{font-size:18px!important;line-height:1.6!important}
+body .detail .mz-article .mz-para{font-size:18px!important;line-height:1.6!important}
+body .detail .mz-article .mz-pull{font-size:2rem!important;line-height:1.1!important}
+body .detail .mz-src li{font-size:13px!important;line-height:1.5!important}
+body .detail .mz-src h4{font-size:12px!important}
+
+/* side-menu.css sets 13px on every .detail .lead with !important; the magazine
+   standfirst is body-sized sans, like the IELTS deck. */
+body .main > .topic-shell > .detail#detail[data-magazin] .lead{
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:16px!important;
+  line-height:1.4!important;
+  letter-spacing:0!important;
+}
 
 @media (max-width:640px){
-  body .detail .mz-article .mz-head{font-size:28px!important;line-height:1.1!important}
-  body .detail .mz-article .mz-dek{font-size:17px!important}
-  body .detail .mz-article .mz-para{font-size:17px!important;line-height:1.7!important;margin-bottom:20px!important}
-  body .detail .mz-article .mz-pull{font-size:20px!important;line-height:1.4!important}
+  body .detail .mz-article .mz-head{font-size:3rem!important;line-height:1!important}
+  body .detail .mz-article .mz-dek{font-size:18px!important;line-height:1.6!important}
+  body .detail .mz-article .mz-para{font-size:18px!important;line-height:1.6!important;margin-bottom:20px!important}
+  body .detail .mz-article .mz-pull{font-size:2rem!important;line-height:1.1!important}
   body .detail .mz-src li{font-size:13px!important}
 }
+
+/* Shared stylesheet rules for h4 and list labels are more specific; the magazine
+   keeps the IELTS sans on its small print too. */
+body .detail .mz-article .mz-src h4{
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-weight:400!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+  letter-spacing:1px!important;
+}
+
+body .detail .mz-article .mz-src li,
+body .detail .mz-article .mz-meta{
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif!important;
+}
+
+body .detail .mz-article .mz-src li{font-size:13px!important;line-height:1.5!important}
+body .detail .mz-article .mz-meta{font-size:12px!important}
