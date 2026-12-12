@@ -13,9 +13,14 @@
    container. `hidden` here would stop `position:sticky` from working. */
 html,body{overflow-x:clip}
 
-/* The sticky level bar starts below the fixed navigation. Page sheets set an
-   older value (70px), so this file states the shared one again. */
-.top-area{top:var(--nav-height,76px)}
+/* The level bar is not sticky on any page. It scrolls away with the page,
+   so only the fixed top navigation stays at the top. Page sheets set
+   position:sticky on .top-area, so this rule states the shared value again.
+   The sidebar (.topic-list) keeps its own sticky position. */
+.top-area{
+  position:relative !important;
+  top:auto !important;
+}
 
 /* ==========================================================================
    nav.css — the single source of truth for the top navigation.
