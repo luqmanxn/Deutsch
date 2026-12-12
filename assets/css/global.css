@@ -3,6 +3,20 @@
    Every page loads this file last; no page defines these parts itself.
    ========================================================================== */
 
+/* Height of the fixed navigation. The sticky level bar and the sticky
+   sidebar start below it, so the two never share one band. */
+:root{--nav-height:76px}
+@media (max-width:768px){:root{--nav-height:64px}}
+@media (max-width:620px){:root{--nav-height:56px}}
+
+/* A clamped root hides horizontal overflow without becoming a scroll
+   container. `hidden` here would stop `position:sticky` from working. */
+html,body{overflow-x:clip}
+
+/* The sticky level bar starts below the fixed navigation. Page sheets set an
+   older value (70px), so this file states the shared one again. */
+.top-area{top:var(--nav-height,76px)}
+
 /* ==========================================================================
    nav.css — the single source of truth for the top navigation.
 
@@ -90,7 +104,7 @@
   position:relative !important;
   color:rgba(235,235,245,.6) !important;
   text-decoration:none !important;
-  font-size:13.5px !important;
+  font-size:14px !important;
   font-weight:500 !important;
   line-height:1.2 !important;
   letter-spacing:normal !important;
@@ -221,7 +235,7 @@ body.light #site-nav .nav-toggle:hover{background:rgba(20,24,35,.14) !important}
   #site-nav .nav-links a{font-size:12px !important;white-space:nowrap !important}
   #site-nav .logo,
   #site-nav .logo .logo-main{font-size:17px !important}
-  #site-nav .logo .logo-sub{font-size:8.5px !important;letter-spacing:1.2px !important}
+  #site-nav .logo .logo-sub{font-size:10px !important;letter-spacing:1.2px !important}
   #site-nav .nav-toggle{width:26px !important;height:26px !important;margin-left:2px !important}
   #site-nav .nav-toggle svg{width:13px !important;height:13px !important}
 }
@@ -428,7 +442,7 @@ body.light #hero .subtitle{color:#424245 !important}
 
 #hero .desc,
 #hero .hero-philosophy{
-  font-size:12px !important;
+  font-size:13px !important;
   font-weight:400 !important;
   line-height:1.62 !important;
   letter-spacing:-.016em !important;
@@ -499,11 +513,11 @@ footer{
   margin-top:auto;
   padding:24px 0 46px;
   text-align:center;
-  color:rgba(245,245,247,.52);   /* 4.9:1 — AA for 11px text */
-  font-size:11px;
+  color:rgba(245,245,247,.62);
+  font-size:12px;
   line-height:1.6;
 }
-body.light footer{color:rgba(29,29,31,.62)}
+body.light footer{color:rgba(29,29,31,.72)}
 
 /* Visually hidden, still read by screen readers and crawlers. */
 .sr-only{
@@ -517,3 +531,10 @@ body.light footer{color:rgba(29,29,31,.62)}
   white-space:nowrap !important;
   border:0 !important;
 }
+
+/* Skip link: first tab stop on every page. */
+.skip-link{position:fixed;top:-60px;left:16px;z-index:200;background:#0a84ff;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:12px}
+
+/* Touch target: at least 44px, icon stays small. */
+#site-nav .nav-toggle{width:44px !important;height:44px !important;min-width:44px;min-height:44px}

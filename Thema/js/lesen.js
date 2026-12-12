@@ -744,45 +744,9 @@ async function translateTextReliable(source, cache, prefix='translation'){
       translatedChunks.push(cachedChunk);
       continue;
     }
-    if(cache.has(chunkKey)) cache.delete?.(chunkKey);
-    let translated='';
-    const providers=[
-      async()=>{
-        const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=de&tl=en&dt=t&q='+encodeURIComponent(chunk);
-        const controller=new AbortController();
-        const timer=setTimeout(()=>controller.abort(),8000);
-        try{
-          const response=await fetch(url,{mode:'cors',headers:{Accept:'application/json'},signal:controller.signal});
-          if(!response.ok) throw new Error('Google translation request failed');
-          const data=await response.json();
-          const out=Array.isArray(data?.[0])?data[0].map(x=>String(x?.[0]||'')).join('').trim():'';
-          if(!out || out===chunk || /QUERY LENGTH LIMIT EXCEEDED|MAX ALLOWED QUERY/i.test(out)) throw new Error('Invalid Google translation');
-          return out;
-        }finally{clearTimeout(timer);}
-      },
-      async()=>{
-        const url='https://api.mymemory.translated.net/get?langpair=de|en&q='+encodeURIComponent(chunk);
-        const controller=new AbortController();
-        const timer=setTimeout(()=>controller.abort(),8000);
-        try{
-          const response=await fetch(url,{mode:'cors',headers:{Accept:'application/json'},signal:controller.signal});
-          if(!response.ok) throw new Error('MyMemory translation request failed');
-          const data=await response.json();
-          const out=String(data?.responseData?.translatedText||'').trim();
-          const status=String(data?.responseStatus??'200');
-          if(status!=='200' || !out || out===chunk || /QUERY LENGTH LIMIT EXCEEDED|MAX ALLOWED QUERY/i.test(out)) throw new Error('Invalid MyMemory translation');
-          return out;
-        }finally{clearTimeout(timer);}
-      }
-    ];
-    for(let attempt=0;attempt<2 && !translated;attempt++){
-      for(const provider of providers){
-        try{translated=await provider(); if(translated) break;}catch(err){/* try next provider */}
-      }
-    }
-    if(!translated) throw new Error('English translation unavailable');
-    cache.set(chunkKey,translated);
-    translatedChunks.push(translated);
+    /* Privacy: never send lesson text to an outside service. Only bundled
+       or browser-cached translations are shown; callers fall back to German. */
+    throw new Error('English translation unavailable');
   }
   const result=translatedChunks.join(' ').replace(/\s+([,.!?;:])/g,'$1').trim();
   if(!result || result.toLocaleLowerCase()===plain.toLocaleLowerCase()) throw new Error('English translation unavailable');

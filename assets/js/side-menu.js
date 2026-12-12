@@ -97,8 +97,8 @@
     body.classList.toggle('is-open', open);
     toggle.textContent = open ? '\u00d7' : '\u2630';
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-    toggle.setAttribute('title', open ? 'Menü schließen' : 'Menü öffnen');
+    toggle.setAttribute('aria-label', open ? 'Themen schließen' : 'Themen öffnen');
+    toggle.setAttribute('title', open ? 'Themen schließen' : 'Themen öffnen');
   }
 
   function withoutTransition(work) {

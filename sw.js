@@ -1,4 +1,6 @@
-const CACHE = 'deutsch-v40';
+const CACHE = 'deutsch-v44';
+const MAX_BYTES = 2 * 1024 * 1024;
+function cacheable(res){const ct=(res.headers.get('content-type')||'');if(ct.includes('video/')||ct.includes('audio/'))return false;const len=Number(res.headers.get('content-length')||0);return !len||len<=MAX_BYTES;}
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html'])));
@@ -20,7 +22,7 @@ self.addEventListener('fetch', e => {
       cache.match(e.request).then(cached => {
         const network = fetch(e.request)
           .then(res => {
-            if (res && res.status === 200 && new URL(e.request.url).origin === location.origin) {
+            if (res && res.status === 200 && cacheable(res) && new URL(e.request.url).origin === location.origin) {
               cache.put(e.request, res.clone());
             }
             return res;

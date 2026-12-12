@@ -26,22 +26,32 @@
         const structureModalGotItBtn = document.getElementById('structureModalGotItBtn');
         const structureModalCloseIcon = document.getElementById('structureModalCloseIcon');
 
-        function openModalTarget(targetModal) {
+        let lastOpener = null;
+        let lastModal = null;
+
+        function openModalTarget(targetModal, opener) {
             if (!targetModal) return;
+            lastModal = targetModal;
+            lastOpener = opener || document.activeElement;
             targetModal.classList.add('active');
             targetModal.setAttribute('aria-hidden', 'false');
+            targetModal.removeAttribute('inert');
             document.body.style.overflow = 'hidden';
+            const first = targetModal.querySelector('button, [href], input, [tabindex]:not([tabindex="-1"])');
+            if (first) first.focus();
         }
 
         function closeModalTarget(targetModal) {
             if (!targetModal) return;
             targetModal.classList.remove('active');
             targetModal.setAttribute('aria-hidden', 'true');
+            targetModal.setAttribute('inert', '');
             document.body.style.overflow = '';
+            if (lastModal === targetModal && lastOpener) lastOpener.focus();
         }
 
-        if (openModalBtn) openModalBtn.addEventListener('click', () => openModalTarget(instructionsModal));
-        if (openStructureModalBtn) openStructureModalBtn.addEventListener('click', () => openModalTarget(structureModal));
+        if (openModalBtn) openModalBtn.addEventListener('click', () => openModalTarget(instructionsModal, openModalBtn));
+        if (openStructureModalBtn) openStructureModalBtn.addEventListener('click', () => openModalTarget(structureModal, openStructureModalBtn));
 
         if (modalGotItBtn) modalGotItBtn.addEventListener('click', () => closeModalTarget(instructionsModal));
         if (modalCloseIcon) modalCloseIcon.addEventListener('click', () => closeModalTarget(instructionsModal));
@@ -59,9 +69,17 @@
         });
 
         document.addEventListener('keydown', (e) => {
+            const activeModal = [instructionsModal, structureModal].find(m => m && m.classList.contains('active'));
             if (e.key === 'Escape') {
                 closeModalTarget(instructionsModal);
                 closeModalTarget(structureModal);
+            }
+            if (e.key === 'Tab' && activeModal) {
+                const items = Array.from(activeModal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+                if (!items.length) return;
+                const firstEl = items[0], lastEl = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === firstEl) { e.preventDefault(); lastEl.focus(); }
+                else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); firstEl.focus(); }
             }
         });
 

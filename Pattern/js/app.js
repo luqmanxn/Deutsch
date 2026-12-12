@@ -16,7 +16,7 @@ function renderMain(){
 function selectTopic(topic){
   currentTopic = topic;
   currentSub = TOPICS[topic].subs[0];
-  if(search) search.value = "";
+  if (typeof search !== "undefined" && search) search.value = "";
   renderAll();
   document.getElementById("detail").classList.remove("content-enter");
   void document.getElementById("detail").offsetWidth;

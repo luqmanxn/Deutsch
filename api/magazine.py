@@ -27,9 +27,17 @@ class handler(magazine.ApiHandler):
         self.send_json(*magazine.read_payload(topic))
 
     def do_POST(self):
+        if not magazine.origin_allowed(self):
+            self.send_json({"error": "Origin nicht erlaubt.", "code": "bad-origin"}, 403)
+            return
+        if magazine.write_rate_limited(self):
+            self.send_json({"error": "Zu viele Anfragen.", "code": "rate-limited"}, 429)
+            return
         try:
-            length = int(self.headers.get("Content-Length") or 0)
-            body = json.loads(self.rfile.read(length).decode("utf-8", "replace") or "{}")
+            body = magazine.read_json_body(self)
+        except magazine.BodyTooLarge:
+            self.send_json({"error": "Anfrage zu groß.", "code": "body-too-large"}, 413)
+            return
         except Exception:  # noqa: BLE001
             self.send_json({"error": "Ungültige Anfrage.", "code": "bad-request"}, 400)
             return

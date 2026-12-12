@@ -98,6 +98,41 @@ MAX_REVISIONS = 2
 # Material in Ordnung; ALLOWED_ORIGIN auf dem Host grenzt es auf eine Domain ein.
 ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "").strip() or "*"
 
+# --- API safety: small bodies only, one origin (when configured), few writes ---
+MAX_BODY_BYTES = 16384
+WRITE_LIMIT = 10
+WRITE_WINDOW = 60
+_write_hits = {}
+_write_hits_lock = threading.Lock()
+
+def client_ip(handler):
+    try: return handler.client_address[0]
+    except Exception: return "unknown"
+
+def write_rate_limited(handler):
+    ip = client_ip(handler); now = time.time()
+    with _write_hits_lock:
+        hits = [x for x in _write_hits.get(ip, []) if now - x < WRITE_WINDOW]
+        if len(hits) >= WRITE_LIMIT:
+            _write_hits[ip] = hits; return True
+        hits.append(now); _write_hits[ip] = hits; return False
+
+def origin_allowed(handler):
+    origin = (handler.headers.get("Origin") or "").strip()
+    if not origin: return True
+    if ALLOWED_ORIGIN == "*": return True
+    return origin.rstrip("/") == ALLOWED_ORIGIN.rstrip("/")
+
+class BodyTooLarge(ValueError):
+    pass
+
+def read_json_body(handler):
+    length = int(handler.headers.get("Content-Length") or 0)
+    if length > MAX_BODY_BYTES: raise BodyTooLarge("body-too-large")
+    raw = handler.rfile.read(length) if length > 0 else b""
+    return json.loads(raw.decode("utf-8", "replace") or "{}")
+
+
 # Ein Schreiber pro Ressort: zwei Klicks gleichzeitig dürfen nicht zwei
 # Modellaufrufe kosten.
 WRITE_LOCKS = {}
@@ -2380,6 +2415,13 @@ class ApiHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         sys.stderr.write("%s %s\n" % (self.log_date_time_string(), fmt % args))
 
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        super().end_headers()
+
     def send_json(self, payload, status=200):
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
@@ -2463,9 +2505,17 @@ class Handler(ApiHandler, SimpleHTTPRequestHandler):
         if path != "/api/magazine":
             self.send_json({"error": "Unbekannter Endpunkt."}, 404)
             return
+        if not origin_allowed(self):
+            self.send_json({"error": "Origin nicht erlaubt.", "code": "bad-origin"}, 403)
+            return
+        if write_rate_limited(self):
+            self.send_json({"error": "Zu viele Anfragen.", "code": "rate-limited"}, 429)
+            return
         try:
-            length = int(self.headers.get("Content-Length") or 0)
-            body = json.loads(self.rfile.read(length).decode("utf-8", "replace") or "{}")
+            body = read_json_body(self)
+        except BodyTooLarge:
+            self.send_json({"error": "Anfrage zu groß.", "code": "body-too-large"}, 413)
+            return
         except Exception:  # noqa: BLE001
             self.send_json({"error": "Ungültige Anfrage.", "code": "bad-request"}, 400)
             return

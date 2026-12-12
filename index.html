@@ -5,15 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Deutsch lernen mit Berliner Geschichten, echten Alltagssituationen, Wortschatz und Grammatik – vom Ankommen bis zum ersten eigenen Gespräch." />
     <meta name="theme-color" content="#08090c" />
-    <title>Deutsch</title>
+    <title>Deutsch lernen — Geschichten, Wortschatz &amp; Grammatik</title>
+    <link rel="canonical" href="https://luqmanxn.github.io/Deutsch/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Deutsch lernen — Geschichten, Wortschatz &amp; Grammatik">
+    <meta property="og:description" content="Deutsch lernen mit Berliner Geschichten, echten Alltagssituationen, Wortschatz und Grammatik.">
+    <meta property="og:url" content="https://luqmanxn.github.io/Deutsch/">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" href="assets/images/logo.png" />
-    <link rel="apple-touch-icon" href="assets/images/icon.png" />
-    
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
 
     <link rel="stylesheet" href="assets/css/fonts.css?v=20261204b" />
 <!-- Stylesheets: preserved home design, then the shared navigation. -->
-    <link rel="stylesheet" href="assets/css/home.css?v=20261204a" />
-    <link rel="stylesheet" href="assets/css/global.css?v=20261204a" />
+    <link rel="stylesheet" href="assets/css/home.css?v=20261212l" />
+    <link rel="stylesheet" href="assets/css/global.css?v=20261212l" />
   <link rel="stylesheet" href="assets/css/type-system.css?v=202612050a">
     <script>
   if ('serviceWorker' in navigator) {
@@ -23,6 +28,8 @@
 
 </head>
 <body>
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+<main id="main-content">
 <!-- theme bootstrap: must run before the page paints (no flash between pages) -->
 <script>
 (function(){try{
@@ -44,7 +51,8 @@
 
     <section id="hero" class="container">
         <h1 class="sr-only">Deutsch lernen mit Geschichten, Wortschatz und Grammatik</h1>
-        <h2><span>Deutsch</span></h2>
+        <h2 class="sr-only">Deutsch</h2>
+        <p class="hero-word" aria-hidden="true"><span>Deutsch</span></p>
         <p class="desc">
             Nichts ist kompliziert, wenn wir von etwas begeistert sind und es lieben. Wenn man etwas lernt und es als schwierig empfindet, bedeutet das, dass man es nur aus einem bestimmten Grund lernt, nicht weil man es liebt oder davon begeistert ist.
         </p>
@@ -58,11 +66,11 @@
         </div>
     </section>
 
-    <div id="structureModal" class="modal-overlay" aria-hidden="true" role="dialog">
+    <div id="structureModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="structureTitle" inert>
         <div class="modal-card compact-card">
             <button class="modal-close-icon" id="structureModalCloseIcon" type="button" aria-label="Close modal">&times;</button>
             <div class="modal-section">
-                <h3 class="modal-title">Platform Structure &amp; Content</h3>
+                <h3 class="modal-title" id="structureTitle">Platform Structure &amp; Content</h3>
                 <p class="modal-intro">Explore the main sections of the German learning platform.</p>
                 <div class="content-links">
                     <a href="Thema/" class="content-link-box">
@@ -85,12 +93,12 @@
         </div>
     </div>
 
-    <div id="instructionsModal" class="modal-overlay" aria-hidden="true" role="dialog">
+    <div id="instructionsModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="instructionsTitle" inert>
         <div class="modal-card compact-card">
             <button class="modal-close-icon" id="modalCloseIcon" type="button" aria-label="Close modal">&times;</button>
             
             <div class="modal-section">
-                <h3 class="modal-title">Instructions</h3>
+                <h3 class="modal-title" id="instructionsTitle">Instructions</h3>
                 <div class="simple-instructions">
                     <p><strong>Browser:</strong> Use Microsoft Edge for the most reliable experience.</p>
                     <p><strong>Audio:</strong> Click a heading to hear the full text. Click a word to hear that word.</p>
@@ -106,6 +114,7 @@
         </div>
     </div>
 
+</main>
     <footer>
         Developed with ♥ by Luqman Habib
     </footer>

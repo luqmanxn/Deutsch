@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<base href="/Deutsch/" />
+<title>Seite nicht gefunden · Deutsch</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#08090c" />
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261212e" />
+<link rel="stylesheet" href="assets/css/global.css?v=20261212l" />
+<link rel="stylesheet" href="assets/css/type-system.css?v=20261212e" />
+<style>
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;color:#f8f8fb}
+  body.light{color:#1d1d1f}
+  h1{color:inherit;font-family:var(--font-ui);font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 10px}
+  .code{font-family:var(--font-display);font-size:clamp(68px,16vw,140px);line-height:1;color:#f8f8fb;margin:0}
+  body.light .code{color:#1d1d1f}
+  .lead{max-width:46ch;margin:12px auto 26px;color:rgba(248,248,251,.72);font-size:16px;line-height:1.65}
+  body.light .lead{color:#6e6e73}
+  .home-btn{display:inline-block;padding:11px 20px;border-radius:999px;background:#0a84ff;color:#fff;text-decoration:none;font-family:var(--font-ui);font-size:14px;font-weight:600}
+  .home-btn:focus-visible{outline:3px solid rgba(10,132,255,.6);outline-offset:3px}
+</style>
+</head>
+<body>
+<script>
+(function(){try{
+  var K=['site-theme','theme','thema-theme','germanPatternTheme'],v=null,i;
+  for(i=0;i<K.length;i++){var r=localStorage.getItem(K[i]);if(r==='light'||r==='dark'){v=r;break}}
+  if(!v)v='dark';
+  document.body.classList.toggle('light',v==='light');
+}catch(e){}})();
+</script>
+  <main>
+    <p class="code">404</p>
+    <h1>Diese Seite gibt es nicht</h1>
+    <p class="lead">Der Link ist falsch oder die Seite wurde verschoben. Zurück zur Startseite und weiterlernen.</p>
+    <a class="home-btn" href="./">Zur Startseite</a>
+  </main>
+</body>
+</html>

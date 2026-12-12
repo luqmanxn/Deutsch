@@ -9,7 +9,7 @@ const DIALOGUE_SPEAKERS=[["Paul","Anna"],["Ali","Lisa"],["Müller","Schmidt"],["
 const A2_SPEAKING_HTML = `
 <div class="sprechen-copy a2-speaking">
   <div class="speaking-section speaking-exam-structure">
-    <button class="speaking-section-title" type="button" data-speaking-heading="1">📋 GOETHE-ZERTIFIKAT A2 SPRECHEN <span>🔊</span></button>
+    <button class="speaking-section-title" type="button" data-speaking-heading="1">📋 GOETHE-ZERTIFIKAT A2 SPRECHEN <span aria-hidden="true">🔊</span></button>
     <p><em>Orientierung: Goethe-Institut Modellsatz</em></p>
     <p><strong>Gesamtaufbau:</strong> Das Sprechen besteht aus drei Teilen.</p>
     <div class="table-wrap"><table class="speaking-table"><thead><tr><th>Teil</th><th>Aufgabe</th><th>Was Sie tun</th></tr></thead><tbody>
@@ -20,7 +20,7 @@ const A2_SPEAKING_HTML = `
   </div>
 
   <div class="speaking-section">
-    <button class="speaking-section-title" type="button" data-speaking-heading="1">🗣️ TEIL 1 – FRAGEN ZUR PERSON <span>🔊</span></button>
+    <button class="speaking-section-title" type="button" data-speaking-heading="1">🗣️ TEIL 1 – FRAGEN ZUR PERSON <span aria-hidden="true">🔊</span></button>
     <p><em>Beispielkarten nach dem offiziellen Aufgabenformat: Sie formulieren aus dem Stichwort eine Frage.</em></p>
     <div class="table-wrap"><table class="speaking-table"><thead><tr><th>Karte</th><th>Mögliche Frage + Beispielantwort</th></tr></thead><tbody>
       <tr><td><strong>Geburtstag?</strong></td><td>Wann hast du Geburtstag? – Ich habe am 12. Mai Geburtstag.</td></tr>
@@ -31,7 +31,7 @@ const A2_SPEAKING_HTML = `
   </div>
 
   <div class="speaking-section">
-    <button class="speaking-section-title" type="button" data-speaking-heading="1">🗣️ TEIL 2 – ÜBER SICH ERZÄHLEN <span>🔊</span></button>
+    <button class="speaking-section-title" type="button" data-speaking-heading="1">🗣️ TEIL 2 – ÜBER SICH ERZÄHLEN <span aria-hidden="true">🔊</span></button>
     <p><em>Beispielkarten nach dem offiziellen Aufgabenformat: Erzählen Sie zu einer Frage mit vier Stichwörtern etwas über Ihr Leben.</em></p>
     <div class="table-wrap"><table class="speaking-table"><thead><tr><th>Karte</th><th>Beispiel</th></tr></thead><tbody>
       <tr><td><strong>Was machen Sie mit Ihrem Geld?</strong><br>Kleidung? · Lebensmittel, Miete? · Sparen? · Reisen?</td><td>Ich gebe mein Geld für Lebensmittel und Miete aus. Etwas Geld spare ich jeden Monat. Wenn ich genug habe, reise ich gern.</td></tr>
@@ -40,7 +40,7 @@ const A2_SPEAKING_HTML = `
   </div>
 
   <div class="speaking-section">
-    <button class="speaking-section-title" type="button" data-speaking-heading="1">🗣️ TEIL 3 – GEMEINSAM PLANEN <span>🔊</span></button>
+    <button class="speaking-section-title" type="button" data-speaking-heading="1">🗣️ TEIL 3 – GEMEINSAM PLANEN <span aria-hidden="true">🔊</span></button>
     <p><em>Sie planen etwas mit Ihrem Partner/Ihrer Partnerin und finden gemeinsam eine Lösung.</em></p>
     <p><strong>Situation:</strong> Ihr Freund Patrick hat Geburtstag. Sie möchten ein Geschenk für ihn kaufen. Finden Sie einen Termin.</p>
     <div class="table-wrap"><table class="speaking-table"><thead><tr><th>PAUL</th><th>ANNA</th></tr></thead><tbody>
@@ -55,7 +55,7 @@ const A2_SPEAKING_HTML = `
   </div>
 
   <div class="speaking-section">
-    <button class="speaking-section-title" type="button" data-speaking-heading="1">📚 WEITERE MÖGLICHE TEIL-3-SITUATIONEN <span>🔊</span></button>
+    <button class="speaking-section-title" type="button" data-speaking-heading="1">📚 WEITERE MÖGLICHE TEIL-3-SITUATIONEN <span aria-hidden="true">🔊</span></button>
     <div class="table-wrap"><table class="speaking-table"><thead><tr><th>THEMA</th><th>SITUATION</th></tr></thead><tbody>
       <tr><td>Ausflug planen</td><td>Sie möchten mit Ihrem Partner/Ihrer Partnerin einen Tagesausflug machen. Planen Sie: Wohin? Wann? Wie kommen Sie hin? Was nehmen Sie mit?</td></tr>
       <tr><td>Party organisieren</td><td>Sie möchten eine Party für einen Freund organisieren. Planen Sie: Wo? Wann? Wer kommt? Was gibt es zu essen und zu trinken?</td></tr>

@@ -1,7 +1,7 @@
 :root{
   --pattern-shadow:0 24px 70px rgba(0,0,0,.22);
 }body{
-  min-height:100vh;overflow-x:hidden;
+  min-height:100vh;overflow-x:clip;
   background:
     radial-gradient(900px 520px at 50% -12%,rgba(255,255,255,.095),transparent 62%),
     radial-gradient(800px 500px at 100% 24%,rgba(126,136,255,.055),transparent 68%),

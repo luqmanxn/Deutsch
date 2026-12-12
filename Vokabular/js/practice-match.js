@@ -293,13 +293,18 @@
   /* ---------- round state -------------------------------------------------- */
 
   let round = null;
-  const speak = text => playGerman(text);
+  let soundOn = false;   // off by default; the speaker button turns it on
+  const speak = text => { if (soundOn) playGerman(text); };
 
   function startRound(category, opts) {
     const pairs = pickPairs(category, opts?.keys);
+    const prevRoundNo = round ? (round.no || 1) : 0;
+    const roundNo = opts?.roundNo != null ? opts.roundNo : prevRoundNo + 1;
     const order = pairs.map((p, i) => ({...p, id: i}));
     round = {
       category,
+      no: roundNo,
+      leftIsGerman: !(roundNo % 2 === 0),
       order,
       matched: new Set(),
       selected: null,
@@ -310,6 +315,8 @@
       de: shuffle(order),
       en: shuffle(order)
     };
+    if (round.leftIsGerman) { round.left = round.de; round.right = round.en; }
+    else { round.left = round.en; round.right = round.de; }
     if (opts?.title) round.title = opts.title;
     /* Remember what was shown so the next round can avoid it. */
     const mem = memory(category);
@@ -342,7 +349,7 @@
   }
 
   function paint() {
-    const {category, order, de, en} = round;
+    const {category, order, left, right, leftIsGerman} = round;
     const m = mastery(category);
     detailContainer.innerHTML = `
 <div class="mw" data-category="${esc(category)}">
@@ -350,8 +357,9 @@
     <div class="mw-intro">
       <p class="mw-kicker">Practice · ${esc(contextLabel(category))}</p>
       <h2 class="mw-title">Match the words</h2>
-      <p class="mw-note">${round.title ? 'Wiederholung — dieselben Wörter, neuer Versuch.' : 'Deutsches Wort wählen, dann die englische Bedeutung.'}</p>
+      <p class="mw-note">${round.title ? 'Wiederholung — dieselben Wörter, neuer Versuch.' : (leftIsGerman ? 'Deutsches Wort wählen, dann die englische Bedeutung.' : 'Englisches Wort wählen, dann die deutsche Bedeutung.')}</p>
     </div>
+    <button type="button" class="mw-sound" id="mwSound" aria-pressed="false" aria-label="Aussprache ein- oder ausschalten" title="Aussprache"></button>
     <p class="mw-score" aria-live="polite">
       <span class="mw-score-figure"><span class="mw-score-value" id="mwScore">0</span><span class="mw-score-total">/${order.length}</span></span>
       <span class="mw-score-label">Treffer</span>
@@ -365,18 +373,16 @@
   </div>
 
   <div class="mw-board" id="mwBoard">
-    <section class="mw-col" aria-label="Deutsch">
-      <h3 class="mw-col-label">Deutsch <span>${de.length}</span></h3>
-      <div class="mw-cards" data-side="de">${de.map(x => cardMarkup(x, 'de')).join('')}</div>
+    <section class="mw-col" aria-label="${leftIsGerman ? 'Deutsch' : 'English'}">
+      <div class="mw-cards" data-side="left">${left.map(x => cardMarkup(x, leftIsGerman ? 'de' : 'en')).join('')}</div>
     </section>
-    <section class="mw-col" aria-label="English">
-      <h3 class="mw-col-label">English <span>${en.length}</span></h3>
-      <div class="mw-cards" data-side="en">${en.map(x => cardMarkup(x, 'en')).join('')}</div>
+    <section class="mw-col" aria-label="${leftIsGerman ? 'English' : 'Deutsch'}">
+      <div class="mw-cards" data-side="right">${right.map(x => cardMarkup(x, leftIsGerman ? 'en' : 'de')).join('')}</div>
     </section>
   </div>
 
   <div class="mw-bar" id="mwBar">
-    <p class="mw-msg" id="mwMsg" role="status" aria-live="polite" aria-atomic="true">Wähle ein deutsches Wort.</p>
+    <p class="mw-msg" id="mwMsg" role="status" aria-live="polite" aria-atomic="true">${leftIsGerman ? 'Wähle ein deutsches Wort.' : 'Wähle ein englisches Wort.'}</p>
     <div class="mw-actions">
       <button type="button" class="mw-ghost" id="mwList">Wörter ansehen</button>
       <button type="button" class="mw-primary" id="mwNext">Neue Runde</button>
@@ -390,6 +396,13 @@
     const root = detailContainer.querySelector('.mw');
     if (!root) return;
     root.addEventListener('click', event => {
+      if (event.target.closest('#mwSound')) {
+        soundOn = !soundOn;
+        const b = event.target.closest('#mwSound');
+        b.setAttribute('aria-pressed', String(soundOn));
+        if (!soundOn && window.speechSynthesis) window.speechSynthesis.cancel();
+        return;
+      }
       const card = event.target.closest('.mw-card');
       if (card) { onCard(card); return; }
       if (event.target.closest('#mwNext')) { startRound(round.category); return; }
@@ -426,9 +439,9 @@
     const side = btn.dataset.side, id = Number(btn.dataset.id);
     if (s.matched.has(id)) return;
 
-    if (side === 'de') {
+    if (side === (s.leftIsGerman ? 'de' : 'en')) {
       if (s.selected === id) { clearSelection(); return; }
-      cardsOf('de').forEach(b => { b.classList.remove('is-selected'); b.setAttribute('aria-pressed', 'false'); });
+      cardsOf(s.leftIsGerman ? 'de' : 'en').forEach(b => { b.classList.remove('is-selected'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('is-selected');
       btn.setAttribute('aria-pressed', 'true');
       s.selected = id;
@@ -440,8 +453,8 @@
 
     if (s.selected === null) {
       shake(btn);
-      msg('Zuerst ein deutsches Wort wählen.', 'warn');
-      const first = cardsOf('de')[0];
+      msg(s.leftIsGerman ? 'Zuerst ein deutsches Wort wählen.' : 'Zuerst ein englisches Wort wählen.', 'warn');
+      const first = cardsOf(s.leftIsGerman ? 'de' : 'en')[0];
       if (first) first.focus({preventScroll: true});
       return;
     }
@@ -505,8 +518,8 @@
 
   function clearSelection() {
     round.selected = null;
-    cardsOf('de').forEach(b => { b.classList.remove('is-selected'); b.setAttribute('aria-pressed', 'false'); });
-    msg('Wähle ein deutsches Wort.', '');
+    cardsOf(round.leftIsGerman ? 'de' : 'en').forEach(b => { b.classList.remove('is-selected'); b.setAttribute('aria-pressed', 'false'); });
+    msg(round.leftIsGerman ? 'Wähle ein deutsches Wort.' : 'Wähle ein englisches Wort.', '');
   }
 
   function updateProgress() {
@@ -560,7 +573,7 @@
       return `<li class="mw-review-row">
         <span class="mw-review-mark ${ok ? 'is-ok' : 'is-work'}" aria-hidden="true">${ok ? '✓' : '↻'}</span>
         <span class="mw-review-words"><strong>${esc(x.de)}</strong><span>${esc(x.en)}</span></span>
-        <button type="button" class="mw-audio" data-word="${esc(x.de)}" aria-label="Aussprache: ${esc(x.de)}">🔊</button>
+        <button type="button" class="mw-audio" data-word="${esc(x.de)}" aria-label="Aussprache: ${esc(x.de)}"><span aria-hidden="true">🔊</span></button>
       </li>`;
     }).join('')}
   </ul>
@@ -677,7 +690,7 @@
 
   /* ---------- entry points ------------------------------------------------- */
 
-  function openPractice(category) { needsWork = []; startRound(category); }
+  function openPractice(category) { needsWork = []; startRound(category, {roundNo: 1}); }
 
   function practiceEntry(category) {
     const btn = document.createElement('button');

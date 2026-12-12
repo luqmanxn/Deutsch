@@ -14,7 +14,7 @@ function renderCinemaStyleRows(rows, host, title, intro='') {
         const meaning = r[1] || '';
         const sentence = r[2] || '';
         const translation = r[3] || '';
-        html += `<tr><td><strong>${escapeHtml(word)}</strong></td><td>${escapeHtml(meaning)}</td><td>${escapeHtml(sentence)}<span class="cinema-translation"> ${escapeHtml(translation)}</span></td><td><button class="cinema-speaker" type="button" title="Say the word, then the sentence" data-word="${escapeHtml(word)}" data-sentence="${escapeHtml(sentence)}">🔊</button></td></tr>`;
+        html += `<tr><td><strong>${escapeHtml(word)}</strong></td><td>${escapeHtml(meaning)}</td><td>${escapeHtml(sentence)}<span class="cinema-translation"> ${escapeHtml(translation)}</span></td><td><button class="cinema-speaker" type="button" title="Say the word, then the sentence" data-word="${escapeHtml(word)}" data-sentence="${escapeHtml(sentence)}"><span aria-hidden="true">🔊</span></button></td></tr>`;
     });
     html += '</tbody></table></div>';
     host.innerHTML = html;
@@ -115,7 +115,7 @@ function renderCinemaTopic(category, sub){
             <td>${escapeHtml(r.sentence)}<span class="cinema-translation"> ${escapeHtml(r.translation)}</span></td>
             <td><button class="cinema-speaker" type="button" title="Say the word, then the sentence"
                 data-word="${escapeHtml(r.german)}"
-                data-sentence="${escapeHtml(r.sentence)}">🔊</button></td>
+                data-sentence="${escapeHtml(r.sentence)}"><span aria-hidden="true">🔊</span></button></td>
         </tr>`;
     });
 
@@ -169,7 +169,7 @@ function addImportedTopics() {
                         <tbody>
                             ${[
                               ['WAS?','WHAT?',"Was fehlt noch für die Suppe?","What else do we need for the soup?"],['WO?','WHERE?',"Wo liegt mein blauer Schal?","Where is my blue scarf?"],['WANN?','WHEN?',"Wann kommt der nächste Bus?","When does the next bus arrive?"],['WARUM?','WHY?',"Warum ist die Küche so kalt?","Why is the kitchen so cold?"],['WER?','WHO?',"Wer holt heute die Kinder ab?","Who is picking up the children today?"],['WIE?','HOW?',"Wie öffne ich diese Flasche?","How do I open this bottle?"],['WIE VIEL?','HOW MUCH?',"Wie viel Zucker brauchst du?","How much sugar do you need?"],['WIE VIELE?','HOW MANY?',"Wie viele Gäste kommen morgen?","How many guests are coming tomorrow?"],['WOHER?','WHERE FROM?',"Woher hast du diese Tasche?","Where did you get this bag?"],['WOHIN?','WHERE TO?',"Wohin fahren wir am Samstag?","Where are we going on Saturday?"],['WELCHE?','WHICH?',"Welche Jacke nimmst du mit?","Which jacket are you taking with you?"],['WEM?','TO WHOM?',"Wem gehört das rote Fahrrad?","Who does the red bicycle belong to?"],['WOFÜR?','FOR WHAT?',"Wofür brauchst du drei Koffer?","What do you need three suitcases for?"],['WORÜBER?','ABOUT WHAT?',"Worüber lacht ihr denn so?","What are you laughing so much about?"],['WESSEN?','WHOSE?',"Wessen Handy klingelt da ständig?","Whose phone keeps ringing over there?"]
-                            ].map(r=>`<tr><td class="question-word-de">${r[0]}</td><td class="question-word-en">${r[1]}</td><td class="question-example-cell"><div class="question-example-de">${r[2]}</div><div class="question-example-en">${r[3]}</div></td><td><button class="cinema-speaker" type="button" data-sentence="${escapeHtml(r[2])}" aria-label="Listen">🔊</button></td></tr>`).join('')}
+                            ].map(r=>`<tr><td class="question-word-de">${r[0]}</td><td class="question-word-en">${r[1]}</td><td class="question-example-cell"><div class="question-example-de">${r[2]}</div><div class="question-example-en">${r[3]}</div></td><td><button class="cinema-speaker" type="button" data-sentence="${escapeHtml(r[2])}" aria-label="Listen"><span aria-hidden="true">🔊</span></button></td></tr>`).join('')}
                         </tbody>
                     </table>
                 </div>
@@ -182,7 +182,7 @@ function addImportedTopics() {
                         <tbody>
                             ${[
                               ['an','woran',"Woran denkst du gerade?","What are you thinking about right now?"],['auf','worauf',"Worauf wartest du?","What are you waiting for?"],['aus','woraus',"Woraus besteht der Ring? Aus Silber?","What is the ring made of? Silver?"],['bei','wobei',"Wobei kann ich dir helfen?","What can I help you with?"],['durch','wodurch',"Wodurch ersetzt du den Zucker, durch Honig?","What are you replacing the sugar with, honey?"],['für','wofür',"Wofür sparst du? Für ein Fahrrad?","What are you saving for? A bicycle?"],['gegen','wogegen',"Gegen Husten hilft Tee. Wogegen hilft Honig?","Tea helps with a cough. What does honey help with?"],['in','worin',"Worin unterscheiden sich die Zimmer in diesem Hotel?","How do the rooms in this hotel differ?"],['mit','womit',"Womit bezahlst du, mit Karte oder bar?","How are you paying, by card or in cash?"],['nach','wonach',"Wonach riecht es hier?","What does it smell like in here?"],['über','worüber',"Worüber ärgerst du dich? Über die Rechnung?","What are you annoyed about? The bill?"],['um','worum',"Worum geht es beim Treffen?","What is the meeting about?"],['unter','worunter',"Worunter leiden die Tiere?","What do the animals suffer from?"],['von','wovon',"Wovon handelt das Buch?","What is the book about?"],['vor','wovor',"Wovor hat Mia Angst?","What is Mia afraid of?"],['zu','wozu',"Wozu soll ich zu dir kommen?","What should I come to your place for?"],['mit','mit wem',"Mit wem teilst du die Wohnung?","Who do you share the apartment with?"],['für','für wen',"Für wen backst du den Kuchen?","Who are you baking the cake for?"],['von','von wem',"Von wem hast du die Blumen?","Who gave you the flowers?"],['zu','zu wem',"Zu wem fährt Oma morgen?","Who is Grandma going to visit tomorrow?"],['bei','bei wem',"Bei wem lassen wir den Schlüssel?","Who are we leaving the key with?"],['an','an wen / an wem',"An wen geht das Paket? An wem liegt die Verspätung?","Who is the package for? Who is responsible for the delay?"],['über','über wen',"Über wen schreibt die Zeitung heute?","Who is the newspaper writing about today?"]
-                            ].map(r=>`<tr><td>${r[0]}</td><td class="question-word-de">${r[1]}</td><td class="question-example-cell"><div class="question-example-de">${r[2]}</div><div class="question-example-en">${r[3]}</div></td><td><button class="cinema-speaker" type="button" data-sentence="${escapeHtml(r[2])}" aria-label="Listen">🔊</button></td></tr>`).join('')}
+                            ].map(r=>`<tr><td>${r[0]}</td><td class="question-word-de">${r[1]}</td><td class="question-example-cell"><div class="question-example-de">${r[2]}</div><div class="question-example-en">${r[3]}</div></td><td><button class="cinema-speaker" type="button" data-sentence="${escapeHtml(r[2])}" aria-label="Listen"><span aria-hidden="true">🔊</span></button></td></tr>`).join('')}
                         </tbody>
                     </table>
                 </div>
@@ -470,7 +470,7 @@ function renderGesamtHosts(host){
     if (heading) heading.textContent = label ? `${icon} Gesamt · ${label}` : `${icon} Gesamt`;
 }
 
-function renderSharedVocabularyTable(title,note,rows,host){host=host||detailContainer;let h=`<h2 class="similar-topic-title">${headingEmoji(title)} ${escapeHtml(title)}</h2><p class="similar-topic-note">${escapeHtml(note)}</p><div class="similar-table-wrap"><table class="similar-table"><thead><tr><th>Word</th><th>Meaning</th><th>Example sentence</th><th aria-label="Audio"></th></tr></thead><tbody>`;rows.forEach(r=>h+=`<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}<span class="similar-example-translation"> ${escapeHtml(r[3])}</span></td><td><button class="similar-speaker" type="button" title="Say the word, then the sentence" data-word="${escapeHtml(r[0])}" data-sentence="${escapeHtml(r[2])}">🔊</button></td></tr>`);h+='</tbody></table></div>';host.innerHTML=h;host.querySelectorAll('.similar-speaker').forEach(b=>b.addEventListener('click',()=>speakSequence(b.dataset.word,b.dataset.sentence)));}
+function renderSharedVocabularyTable(title,note,rows,host){host=host||detailContainer;let h=`<h2 class="similar-topic-title">${headingEmoji(title)} ${escapeHtml(title)}</h2><p class="similar-topic-note">${escapeHtml(note)}</p><div class="similar-table-wrap"><table class="similar-table"><thead><tr><th>Word</th><th>Meaning</th><th>Example sentence</th><th aria-label="Audio"></th></tr></thead><tbody>`;rows.forEach(r=>h+=`<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}<span class="similar-example-translation"> ${escapeHtml(r[3])}</span></td><td><button class="similar-speaker" type="button" title="Say the word, then the sentence" data-word="${escapeHtml(r[0])}" data-sentence="${escapeHtml(r[2])}"><span aria-hidden="true">🔊</span></button></td></tr>`);h+='</tbody></table></div>';host.innerHTML=h;host.querySelectorAll('.similar-speaker').forEach(b=>b.addEventListener('click',()=>speakSequence(b.dataset.word,b.dataset.sentence)));}
 function patchVocabularyNavigation(){
     const other=VOCAB_DATA.other?.topics||[];
     const adv=other.find(t=>t.title==='Adverbs & Other Words');
@@ -523,7 +523,7 @@ function renderVerbTopic(topic, host) {
         const formsHtml = sourceRow?.querySelector('.verb-forms')?.innerHTML || escapeHtml(forms);
         const meaningHtml = sourceRow?.querySelector('.verb-meaning')?.innerHTML || escapeHtml(meaning);
         const spokenForm = forms.replace(/\s*\/\s*/g, ' / ').split(' / ')[0].trim();
-        html += `<tr><td><div class="verb-forms">${formsHtml}</div></td><td>${meaningHtml}</td><td>${escapeHtml(sentence)}<span class="cinema-translation"> ${escapeHtml(translation)}</span></td><td><button class="cinema-speaker" type="button" title="Say the verb form, then the sentence" data-word="${escapeHtml(spokenForm)}" data-sentence="${escapeHtml(sentence)}">🔊</button></td></tr>`;
+        html += `<tr><td><div class="verb-forms">${formsHtml}</div></td><td>${meaningHtml}</td><td>${escapeHtml(sentence)}<span class="cinema-translation"> ${escapeHtml(translation)}</span></td><td><button class="cinema-speaker" type="button" title="Say the verb form, then the sentence" data-word="${escapeHtml(spokenForm)}" data-sentence="${escapeHtml(sentence)}"><span aria-hidden="true">🔊</span></button></td></tr>`;
     });
     html += '</tbody></table></div>';
     host.innerHTML = html;
@@ -664,7 +664,7 @@ function renderKompositaTopic(key,host){
         return `${safeWord.slice(0,idx).replace(/\s+$/,'')}<strong class="komposita-root">${safeWord.slice(idx)}</strong>`;
     };
     let h=`<h2 class="komposita-title">${escapeHtml(key)}</h2><p class="komposita-note">Start from the end: the last word determines the gender and the core meaning.</p><div class="komposita-table-wrap"><table class="komposita-table komposita-words-table"><thead><tr><th>Compound word</th><th>Meaning</th><th>Example sentence</th><th aria-label="Audio"></th></tr></thead><tbody>`;
-    rows.forEach(r=>{const translation=KOMPOSITA_TRANSLATIONS[r[3]]||"";h+=`<tr><td>${formatCompoundWord(r[0],r[1])}</td><td>${escapeHtml(r[2])}</td><td><span class="komposita-example-de">${escapeHtml(r[3])}</span>${translation?`<span class="komposita-example-en"> ${escapeHtml(translation)}</span>`:""}</td><td><button class="komposita-speaker" type="button" title="Say the word, then the sentence" data-word="${escapeHtml(r[0])}" data-sentence="${escapeHtml(r[3])}">🔊</button></td></tr>`});
+    rows.forEach(r=>{const translation=KOMPOSITA_TRANSLATIONS[r[3]]||"";h+=`<tr><td>${formatCompoundWord(r[0],r[1])}</td><td>${escapeHtml(r[2])}</td><td><span class="komposita-example-de">${escapeHtml(r[3])}</span>${translation?`<span class="komposita-example-en"> ${escapeHtml(translation)}</span>`:""}</td><td><button class="komposita-speaker" type="button" title="Say the word, then the sentence" data-word="${escapeHtml(r[0])}" data-sentence="${escapeHtml(r[3])}"><span aria-hidden="true">🔊</span></button></td></tr>`});
     h+='</tbody></table></div>';
     host.innerHTML=h;
     host.querySelectorAll('.komposita-speaker').forEach(b=>b.addEventListener('click',()=>speakSequence(b.dataset.word,b.dataset.sentence)));
@@ -789,7 +789,7 @@ function renderSimilarTopic(type, category, host) {
                                 <button class="similar-speaker" type="button"
                                     title="Say the word, then the sentence"
                                     data-word="${escapeHtml(r.german)}"
-                                    data-sentence="${escapeHtml(r.sentence)}">🔊</button>
+                                    data-sentence="${escapeHtml(r.sentence)}"><span aria-hidden="true">🔊</span></button>
                             </td>
                         </tr>`).join('')}
                 </tbody>
@@ -837,7 +837,7 @@ function renderEndingTopic(key, host) {
             <td>${renderEndingWord(r[1], key)}<span class="ending-root">${escapeHtml(r[0])}</span></td>
             <td><span class="ending-en">${escapeHtml(r[2])}</span></td>
             <td>${escapeHtml(r[3])}<span class="ending-translation">${escapeHtml(r[4])}</span></td>
-            <td><button class="ending-speaker" type="button" title="Say the word, then the sentence" data-word="${escapeHtml(r[1]).replace(/&quot;/g, '&quot;')}" data-sentence="${escapeHtml(r[3]).replace(/&quot;/g, '&quot;')}">🔊</button></td>
+            <td><button class="ending-speaker" type="button" title="Say the word, then the sentence" data-word="${escapeHtml(r[1]).replace(/&quot;/g, '&quot;')}" data-sentence="${escapeHtml(r[3]).replace(/&quot;/g, '&quot;')}"><span aria-hidden="true">🔊</span></button></td>
         </tr>`;
     });
 
