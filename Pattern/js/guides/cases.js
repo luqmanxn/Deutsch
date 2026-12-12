@@ -243,7 +243,7 @@ function renderCasesGuide(){
   </section>`;
 }
 function renderGrammarCheat(){
-  const q=search.value.trim().toLowerCase();
+  const q="";
   if(q && !TOPICS[currentTopic].searchable.some(x=>x.toLowerCase().includes(q)))return emptyState();
 
   const definite=[

@@ -1,5 +1,5 @@
 function renderTimeGuide(){
-  const query=search.value.trim().toLowerCase();
+  const query="";
   if(query && !TOPICS[currentTopic].searchable.some(x=>x.toLowerCase().includes(query)))return emptyState();
 
   const weekdays=[

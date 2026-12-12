@@ -77,7 +77,7 @@ function renderAdjectiveGuide(){
       </section>`;
   }
 
-  const query=search.value.trim().toLowerCase();
+  const query="";
   const validSearch=!query ||
     TOPICS[currentTopic].searchable.some(x=>x.toLowerCase().includes(query)) ||
     "adjective endings german adjective declension clear article weak article".includes(query);

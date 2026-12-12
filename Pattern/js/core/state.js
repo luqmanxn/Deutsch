@@ -17,5 +17,4 @@ themeToggle.addEventListener("click",()=>{
 
 updateThemeButton();
 
-search.addEventListener("input",renderAll);
 renderAll();
