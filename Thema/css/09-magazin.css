@@ -288,9 +288,40 @@ body .detail .mz-article .mz-pull{
   hyphens:none;
 }
 
-/* ---------- wires ---------- */
+/* --------------------------------------------------------------------------
+   Leitbild — das echte Titelbild der Hauptquelle. Es sitzt zwischen dem
+   Vorspann (dek) und dem Fließtext: wie in einer Zeitung, wo das Bild die
+   Geschichte öffnet und der Text darunter läuft.
+   -------------------------------------------------------------------------- */
+body .detail .mz-article .mz-art{
+  margin:26px 0 0!important;
+  padding:0;
+}
+body .detail .mz-article .mz-art img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:460px;
+  object-fit:cover;
+  filter:saturate(1.12) contrast(1.04) brightness(1.03);
+  border:1px solid var(--line)!important;
+  border-radius:var(--radius-md)!important;
+  background:var(--fill);
+}
+body .detail .mz-article .mz-art figcaption{
+  margin-top:8px;
+  font-family:"Open Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+  color:var(--text-3)!important;
+}
+body .detail .mz-article .mz-art-src{display:block;margin-top:2px;font-size:11px!important;color:var(--text-3)!important;text-transform:uppercase;letter-spacing:1px}
+@media (max-width:640px){
+  body .detail .mz-article .mz-art{margin-top:20px!important}
+  body .detail .mz-article .mz-art img{max-height:300px}
+}
 
-/* ---------- wires: small and quiet ---------- */
+/* ---------- wires ---------- */
 
 .mz-src{
   margin-top:36px;

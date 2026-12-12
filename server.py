@@ -37,6 +37,7 @@ nie den Browser.
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -75,7 +76,7 @@ MAX_TOKENS = 900              # das 200-Wörter-Budget, mit Luft zum Denken
 RETRY_TOKENS = 4000           # nur wenn das Nachdenken das Budget gefressen hat
 
 # "nur 200 Wörter": 180 ist die Untergrenze, 200 die harte Obergrenze.
-PIECE_VERSION = 3             # hebt Ausgaben älterer Regeln auf (A2-Gate zuletzt)
+PIECE_VERSION = 4             # v4: jede Ausgabe trägt das Leitbild ihrer Hauptquelle
 MIN_WORDS = 180
 MAX_WORDS = 200
 TARGET_MIN = 190
@@ -617,6 +618,119 @@ def looks_like_outlet(text):
     return bool(re.search(r"\.(com|org|net|de|at|ch)$", low))
 
 
+# --------------------------------------------------------------------------
+# Leitbilder — das echte Titelbild der Hauptquelle, nie ein generiertes Bild
+# --------------------------------------------------------------------------
+
+IMAGE_BAD_RE = re.compile(
+    r"logo|icon|favicon|avatar|sprite|placeholder|spacer|pixel|tracking|"
+    r"advert|banner|promo|social|share|facebook|twitter|instagram|"
+    r"youtube|play\.png|blank\.gif|1x1|noscript", re.I)
+
+def _clean_img_url(url, base=""):
+    """Eine brauchbare, absolute Bildadresse — oder leer. Logo, Tracker und
+    Seitenadressen fallen raus; das Titelbild einer Geschichte bleibt."""
+    value = html.unescape(str(url or "")).strip().strip("\"' ")
+    if not value or value.startswith(("data:", "javascript:", "blob:")):
+        return ""
+    if base:
+        value = urllib.parse.urljoin(base, value)
+    parts = urllib.parse.urlparse(value)
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        return ""
+    path = parts.path or ""
+    low = (path + " " + (parts.query or "")).lower()
+    if IMAGE_BAD_RE.search(low):
+        return ""
+    if re.search(r"\.(?:html?|php|aspx?|jsp|asp)$", path.lower()):
+        return ""
+    query = urllib.parse.parse_qs(parts.query or "")
+    for key in ("w", "width", "wid"):
+        try:
+            if query.get(key) and int(query[key][0]) < 300:
+                return ""
+        except ValueError:
+            pass
+    if not re.search(r"\.(?:jpe?g|png|webp|gif|avif)(?:$|[?#])", (path or "").lower()):
+        # Manche Häuser liefern Bilder ohne Endung aus. Eine Adresse, die nach
+        # einer Seite aussieht, ist trotzdem kein Bild.
+        if re.search(r"/(?:article|story|news|beitrag|artikel)(?:/|$)", path.lower()):
+            return ""
+    return value
+
+def _image_dict(url, source="", alt=""):
+    if not url:
+        return None
+    return {"url": url, "source": clean_text(source),
+            "alt": clean_text(alt)[:220]}
+
+def _page_image_ok(page):
+    """True, wenn das Bild von der Artikelseite selbst kommt (og:image oder
+    ein Bild im Text) — diese Quelle steht vor einem reinen Feed-Bild."""
+    img = page.get("image") or {}
+    return bool(img.get("from_page"))
+
+def _rss_image(node, base=""):
+    """Das Titelbild eines Feed-Eintrags: media:content/-thumbnail, enclosure
+    oder das erste große <img> im Vorspann-HTML."""
+    candidates = []
+    for element in node.iter():
+        tag = element.tag.rsplit("}", 1)[-1].lower()
+        if tag in ("content", "thumbnail") and element.get("url"):
+            medium = (element.get("medium") or "").lower()
+            if medium in ("", "image"):
+                candidates.append(element.get("url"))
+        elif tag == "enclosure" and element.get("url"):
+            if (element.get("type") or "").startswith("image"):
+                candidates.append(element.get("url"))
+        elif tag == "image" and element.get("href"):
+            candidates.append(element.get("href"))
+    for field in ("{*}encoded", "description"):
+        blob = node.findtext(field) or ""
+        for match in re.finditer(r"<img[^>]+src=[\"']([^\"']+)[\"']", blob, re.I):
+            candidates.append(match.group(1))
+    for candidate in candidates:
+        cleaned = _clean_img_url(candidate, base)
+        if cleaned:
+            return cleaned
+    return ""
+
+def _page_image(page_html, base_url):
+    """Das Leitbild einer Artikelseite: og:image zuerst, dann das erste große
+    Bild in der Geschichte. Gibt (Adresse, Bildunterschrift aus alt) zurück."""
+    text = page_html or ""
+    patterns = (
+        r"<meta[^>]+(?:property|name)=[\"'](?:og:image(?::secure_url)?|twitter:image)[\"'][^>]*content=[\"']([^\"']+)[\"']",
+        r"<meta[^>]+content=[\"']([^\"']+)[\"'][^>]*(?:property|name)=[\"'](?:og:image(?::secure_url)?|twitter:image)[\"']",
+        r"<link[^>]+rel=[\"']image_src[\"'][^>]*href=[\"']([^\"']+)[\"']",
+        r"<link[^>]+href=[\"']([^\"']+)[\"'][^>]*rel=[\"']image_src[\"']",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match:
+            cleaned = _clean_img_url(match.group(1), base_url)
+            if cleaned:
+                return cleaned, ""
+    # Dann das erste ordentliche Bild im Textkörper, figure zuerst.
+    for scope in (r"<figure[\s\S]*?</figure>", r"<article[\s\S]*?</article>", r"<main[\s\S]*?</main>"):
+        block_match = re.search(scope, text, re.I)
+        scope_text = block_match.group(0) if block_match else ""
+        for match in re.finditer(r"<img[^>]+>", scope_text, re.I):
+            tag = match.group(0)
+            src_match = re.search(r"(?:src|data-src)=[\"']([^\"']+)[\"']", tag, re.I)
+            if not src_match:
+                continue
+            cleaned = _clean_img_url(src_match.group(1), base_url)
+            if not cleaned:
+                continue
+            size = re.search(r"(?:width|height)=[\"']?(\d+)", tag, re.I)
+            if size and int(size.group(1)) < 300:
+                continue
+            alt_match = re.search(r"alt=[\"']([^\"']*)[\"']", tag, re.I)
+            return cleaned, html.unescape(alt_match.group(1)) if alt_match else ""
+    return "", ""
+
+
 def parse_rss(raw, limit):
     items = []
     try:
@@ -691,6 +805,7 @@ def parse_rss(raw, limit):
             "published": published,
             "published_at": published_at,
             "stamp": stamp.timestamp() if stamp else 0,
+            "image": _rss_image(node, link),
         })
         if len(items) >= limit:
             break
@@ -919,6 +1034,12 @@ def read_article(item):
     body, count = trim_prose(body, SOURCE_WORDS)
     if count < 120:
         return None
+    page_image, page_alt = _page_image(html, url)
+    lead_image = _image_dict(
+        page_image or item.get("image") or "", item.get("source", ""),
+        page_alt)
+    if lead_image:
+        lead_image["from_page"] = bool(page_image)
     return {
         "title": item["title"],
         "source": item["source"],
@@ -927,6 +1048,8 @@ def read_article(item):
         "published_at": item.get("published_at", ""),
         "text": body,
         "words": count,
+        "image": lead_image,
+        "image_alt": page_alt,
     }
 
 
@@ -1086,6 +1209,8 @@ def build_context(topic_key):
             "title": item["title"], "source": item["source"], "url": item["url"],
             "published": item["published"], "text": item["summary"],
             "words": words(item["summary"]), "summary_only": True,
+            "image": _image_dict(item.get("image") or "", item["source"], ""),
+            "image_alt": "",
         } for item in summaries]
         total = sum(page["words"] for page in sources)
 
@@ -2160,6 +2285,10 @@ def write_edition(topic_key):
                     "published": page.get("published", ""),
                     "words": page["words"],
                 } for page in context["sources"]],
+                "image": next((page.get("image") for page in context["sources"]
+                               if _page_image_ok(page)), None)
+                or next((page.get("image") for page in context["sources"]
+                         if page.get("image")), None),
                 "source_words": context["words"],
                 "markets": bool(context["markets"]),
             })
@@ -2218,7 +2347,7 @@ def shared_ready():
 
 
 def shared_key(topic_key):
-    return "deutsch:magazin:v3:%s" % topic_key
+    return "deutsch:magazin:v4:%s" % topic_key
 
 
 def shared_call(command):

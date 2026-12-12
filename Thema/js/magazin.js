@@ -180,6 +180,21 @@
 
     var note = piece.note ? '<p class="mz-note">' + esc(piece.note) + '</p>' : '';
 
+    /* Das echte Leitbild der Hauptquelle, direkt unter dem Vorspann. Es ist
+       nie ein generiertes Bild und nie ein festes Bild: jede Ausgabe zeigt
+       das Titelbild ihrer eigenen Quelle, mit Quellenangabe darunter. */
+    var image = piece.image && safeUrl(piece.image.url)
+      ? '<figure class="mz-art">' +
+          '<img src="' + safeUrl(piece.image.url) + '" alt="' +
+          esc(piece.image.alt || piece.headline || '') +
+          '" loading="lazy" referrerpolicy="no-referrer"' +
+          ' onerror="this.closest(\'figure\').remove()">' +
+          '<figcaption>' + esc(piece.image.alt || piece.headline || '') +
+          (piece.image.source ? '<span class="mz-art-src">Foto: ' +
+            esc(piece.image.source) + '</span>' : '') +
+          '</figcaption></figure>'
+      : '';
+
     /* The count, the level, the model and the key stay in the page for checks;
        the reader never sees them. */
     var data = '<div class="mz-data" hidden' +
@@ -198,6 +213,7 @@
       ' · ' + dayLabel() + '</p>' +
       '<h3 class="mz-head">' + esc(piece.headline) + '</h3>' +
       (piece.dek ? '<p class="mz-dek">' + esc(piece.dek) + '</p>' : '') +
+      image +
       '<div class="mz-text">' + body + '</div>' +
       note + head + data + '</article>';
   }
