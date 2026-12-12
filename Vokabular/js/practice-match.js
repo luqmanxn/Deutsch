@@ -446,8 +446,8 @@
       btn.setAttribute('aria-pressed', 'true');
       s.selected = id;
       const pair = s.order[id];
-      speak(pair.de);
-      msg('Und jetzt die englische Bedeutung.', 'hint');
+      if (s.leftIsGerman) speak(pair.de);
+      msg(s.leftIsGerman ? 'Und jetzt die englische Bedeutung.' : 'Und jetzt die deutsche Bedeutung.', 'hint');
       return;
     }
 
@@ -465,15 +465,15 @@
     else missed(pair, btn);
   }
 
-  function matched(pair, englishBtn) {
+  function matched(pair, targetBtn) {
     const s = round;
-    const germanBtn = card(`.mw-card[data-side="de"][data-id="${pair.id}"]`);
+    const firstBtn = card(`.mw-card[data-side="${s.leftIsGerman ? 'de' : 'en'}"][data-id="${pair.id}"]`);
     const misses = s.misses.get(pair.id) || 0;
     grade(s.category, pair, true, misses > 0);
     if (misses === 0) s.firstTry.add(pair.id);
     s.matched.add(pair.id);
     s.selected = null;
-    [germanBtn, englishBtn].forEach(b => {
+    [firstBtn, targetBtn].forEach(b => {
       if (!b) return;
       b.classList.remove('is-selected', 'is-hint');
       b.classList.add('is-matched');
@@ -491,19 +491,19 @@
     msg(`Richtig — noch ${rest} Paar${rest === 1 ? '' : 'e'}.`, 'good');
   }
 
-  function missed(pair, englishBtn) {
+  function missed(pair, targetBtn) {
     const s = round;
     const count = (s.misses.get(pair.id) || 0) + 1;
     s.misses.set(pair.id, count);
     grade(s.category, pair, false);
-    shake(englishBtn);
+    shake(targetBtn);
     if (count >= 2) {
-      const right = card(`.mw-card[data-side="en"][data-id="${pair.id}"]`);
+      const right = card(`.mw-card[data-side="${s.leftIsGerman ? 'en' : 'de'}"][data-id="${pair.id}"]`);
       if (right) {
         right.classList.add('is-hint');
         setTimeout(() => right.classList.remove('is-hint'), 2200);
       }
-      msg(`Fast. Die richtige Bedeutung ist markiert.`, 'warn');
+      msg(s.leftIsGerman ? 'Fast. Die richtige Bedeutung ist markiert.' : 'Fast. Das richtige deutsche Wort ist markiert.', 'warn');
     } else {
       msg('Nicht diese Bedeutung — probier eine andere.', 'warn');
     }
