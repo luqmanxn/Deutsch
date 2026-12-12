@@ -1,4 +1,4 @@
-const CACHE = 'deutsch-v44';
+const CACHE = 'deutsch-v45';
 const MAX_BYTES = 2 * 1024 * 1024;
 function cacheable(res){const ct=(res.headers.get('content-type')||'');if(ct.includes('video/')||ct.includes('audio/'))return false;const len=Number(res.headers.get('content-length')||0);return !len||len<=MAX_BYTES;}
 
