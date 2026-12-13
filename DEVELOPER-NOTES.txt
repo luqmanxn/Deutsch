@@ -5,7 +5,11 @@ Project : Deutsch lernen (static learning site: Home, Thema, Vokabular, Pattern)
 Repo    : https://github.com/luqmanxn/Deutsch
 Live    : https://deutsch-eight-eta.vercel.app/
 Stack   : Plain HTML + CSS + vanilla JS. No framework, no build step, no npm.
-Updated : 2026-12-03
+Updated : 2026-12-13
+
+CSS     : Read CSS-GUIDE.md before you touch a stylesheet. One rule: no
+          !important. Check with: python tools/csscheck.py
+          Formatter:          python tools/cssfmt.py <file.css>
 
 --------------------------------------------------------------------------------
 1. HOW TO RUN AND DEPLOY

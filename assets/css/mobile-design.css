@@ -1,4 +1,5 @@
 /* ==========================================================================
+   assets/css/mobile-design.css
    Phone design — clean, calm, Apple-like
    --------------------------------------------------------------------------
    Loaded last on Thema, Vokabular and Pattern. One rhythm for phones:
@@ -6,102 +7,200 @@
      44px tap targets · tight display type · 16px reading text
    Everything is driven by the page tokens (--panel, --line, --text, --muted),
    so dark and light mode follow automatically.
-   ========================================================================== */
-@media (max-width:700px){
-  /* ---- spacing rhythm ---- */
-  body .container{width:calc(100% - 32px);max-width:none}
-  body .main{padding:8px 0 40px}
-  body .top-area{padding:8px 0;border-top:0}
-
-  /* ---- masthead: smaller, tighter, quieter ---- */
-  body #hero{padding:48px 4px 12px;text-align:center}
-  body #hero h1{font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:0 0 6px}
-  body #hero .subtitle{font-size:14.5px;line-height:1.4;color:var(--muted);margin:0}
-  body #hero .hero-philosophy,
-  body #hero .desc{max-width:36em;margin:8px auto 0;font-size:12.5px;line-height:1.55;color:var(--dim)}
-
-  /* ---- pills: one calm, centred group with real radius and one accent ---- */
-  body :is(.level-pills,#categoryPills){gap:7px;justify-content:center;flex-wrap:wrap;padding:0;margin:0}
-  body :is(.level-pills,#categoryPills) .pill{flex:0 0 auto}
-  /* one calm, swipeable row of chips on every page */
-  body :is(#categoryPills,.level-pills){
-    flex-wrap:nowrap;justify-content:flex-start;
-    overflow-x:auto;overflow-y:hidden;
-    padding:2px 2px 4px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+   ========================================================================== */ @media (max-width:700px){
+  /* ---- spacing rhythm ---- */ body .container{
+    width:calc(100% - 32px);
+    max-width:none
   }
-  body :is(#categoryPills,.level-pills)::-webkit-scrollbar{display:none}
-  body .top-area .search-trigger{width:34px;min-width:34px;height:34px;border-radius:999px}
+  body .main{
+    padding:8px 0 40px
+  }
+  body .top-area{
+    padding:8px 0;
+    border-top:0
+  }
+  /* ---- masthead: smaller, tighter, quieter ---- */ body #hero{
+    padding:48px 4px 12px;
+    text-align:center
+  }
+  body #hero h1{
+    font-size:30px;
+    line-height:1.05;
+    letter-spacing:-.03em;
+    margin:0 0 6px
+  }
+  body #hero .subtitle{
+    font-size:14.5px;
+    line-height:1.4;
+    color:var(--muted);
+    margin:0
+  }
+  body #hero .hero-philosophy,body #hero .desc{
+    max-width:36em;
+    margin:8px auto 0;
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--dim)
+  }
+  /* ---- pills: one calm,
+  centred group with real radius and one accent ---- */ body :is(.level-pills,#categoryPills){
+    gap:7px;
+    justify-content:center;
+    flex-wrap:wrap;
+    padding:0;
+    margin:0
+  }
   body :is(.level-pills,#categoryPills) .pill{
-    display:inline-flex;align-items:center;justify-content:center;
-    height:34px;padding:0 13px;margin:0;
-    border:1px solid transparent;border-radius:999px;
-    background:var(--soft-panel);color:var(--text-soft);
-    font-size:12.5px;font-weight:600;letter-spacing:0;
-    box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+    flex:0 0 auto
+  }
+  /* one calm, swipeable row of chips on every page */ body :is(#categoryPills,.level-pills){
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:2px 2px 4px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+
+  }
+  body :is(#categoryPills,.level-pills)::-webkit-scrollbar{
+    display:none
+  }
+  body .top-area .search-trigger{
+    width:34px;
+    min-width:34px;
+    height:34px;
+    border-radius:999px
+  }
+  body :is(.level-pills,#categoryPills) .pill{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    height:34px;
+    padding:0 13px;
+    margin:0;
+    border:1px solid transparent;
+    border-radius:999px;
+    background:var(--soft-panel);
+    color:var(--text-soft);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0;
+    box-shadow:none;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+
   }
   body :is(.level-pills,#categoryPills) .pill.active{
-    background:#0a84ff;color:#fff;border-color:transparent;
+    background:#0a84ff;
+    color:#fff;
+    border-color:transparent;
+
   }
-  /* light mode: the same soft grey fill on every page, not white outlines */
-  body.light :is(#categoryPills,.level-pills) .pill{
-    background:rgba(118,118,128,.14);border-color:transparent;color:#1d1d1f;
+  /* light mode: the same soft grey fill on every page,
+  not white outlines */ body.light :is(#categoryPills,.level-pills) .pill{
+    background:rgba(118,118,128,.14);
+    border-color:transparent;
+    color:#1d1d1f;
+
   }
   body.light :is(#categoryPills,.level-pills) .pill.active{
-    background:#007aff;color:#fff;
-  }
+    background:#007aff;
+    color:#fff;
 
+  }
   /* the navigation is fixed, so scrolled text ran visibly through the logo on a
-     phone; it needs its own translucent bar there */
-  #site-nav{
+     phone; it needs its own translucent bar there */ #site-nav{
     background:rgba(10,10,12,.74);
     -webkit-backdrop-filter:saturate(180%) blur(18px);
     backdrop-filter:saturate(180%) blur(18px);
-  }
-  body.light #site-nav{background:rgba(255,255,255,.78)}
 
-  /* ---- chapter switch inside a book: one nowrap capsule row ---- */
-  body .detail>.chapter-strip{
-    display:flex;align-items:center;gap:8px;
-    width:100%;max-width:100%;margin:0 0 14px;
-    padding:0 0 6px;overflow-x:auto;overflow-y:hidden;
-    flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
-  body .detail>.chapter-strip::-webkit-scrollbar{display:none}
+  body.light #site-nav{
+    background:rgba(255,255,255,.78)
+  }
+  /* ---- chapter switch inside a book: one nowrap capsule row ---- */ body .detail>.chapter-strip{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    width:100%;
+    max-width:100%;
+    margin:0 0 14px;
+    padding:0 0 6px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    flex-wrap:nowrap;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+
+  }
+  body .detail>.chapter-strip::-webkit-scrollbar{
+    display:none
+  }
   body .detail>.chapter-strip>.chapter-chip{
-    flex:0 0 auto;display:block;
-    max-width:min(300px,76vw);overflow:hidden;
-    text-overflow:ellipsis;line-height:32px;
-    height:32px;padding:0 14px;margin:0;
-    border:0;border-radius:999px;
-    background:rgba(118,118,128,.22);color:inherit;
-    font:inherit;font-size:13.5px;font-weight:500;
-    white-space:nowrap;text-align:center;box-shadow:none;
-  }
-  body .detail>.chapter-strip>.chapter-chip.active{background:#0a84ff;color:#fff}
-  body.light .detail>.chapter-strip>.chapter-chip{background:rgba(118,118,128,.14);color:#1d1d1f}
-  body.light .detail>.chapter-strip>.chapter-chip.active{background:#007aff;color:#fff}
+    flex:0 0 auto;
+    display:block;
+    max-width:min(300px,76vw);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    line-height:32px;
+    height:32px;
+    padding:0 14px;
+    margin:0;
+    border:0;
+    border-radius:999px;
+    background:rgba(118,118,128,.22);
+    color:inherit;
+    font:inherit;
+    font-size:13.5px;
+    font-weight:500;
+    white-space:nowrap;
+    text-align:center;
+    box-shadow:none;
 
-  /* ---- content cards: flat panels with hairlines ---- */
-  body .main>.topic-shell>.detail{
-    padding:20px 18px;border:1px solid var(--line);border-radius:20px;
-    background:var(--panel);box-shadow:none;
   }
-  /* the practice view brings its own panels — no card inside a card */
-  body .main>.topic-shell>.detail:has(.mw){
-    padding:0;border:0;border-radius:0;
-    background:transparent;box-shadow:none;
+  body .detail>.chapter-strip>.chapter-chip.active{
+    background:#0a84ff;
+    color:#fff
   }
-  body .detail .section,
-  body .detail .lesson-reader-shell,
-  body .detail .speaking-section{border:0;background:transparent;box-shadow:none;padding:0}
+  body.light .detail>.chapter-strip>.chapter-chip{
+    background:rgba(118,118,128,.14);
+    color:#1d1d1f
+  }
+  body.light .detail>.chapter-strip>.chapter-chip.active{
+    background:#007aff;
+    color:#fff
+  }
+  /* ---- content cards: flat panels with hairlines ---- */ body .main>.topic-shell>.detail{
+    padding:20px 18px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:var(--panel);
+    box-shadow:none;
 
-  /* ---- type: the scale comes from assets/css/type-system.css ---- */
-  body .detail h2{margin:0 0 12px}
-  body .detail h3{margin:22px 0 8px}
+  }
+  /* the practice view brings its own panels — no card inside a card */ body .main>.topic-shell>.detail:has(.mw){
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
 
-  /* ---- rows and cards inside the content: 44px targets, hairline dividers ---- */
-  body .detail .table-wrap,
+  }
+  body .detail .section,body .detail .lesson-reader-shell,body .detail .speaking-section{
+    border:0;
+    background:transparent;
+    box-shadow:none;
+    padding:0
+  }
+  /* ---- type: the scale comes from assets/css/type-system.css ---- */ body .detail h2{
+    margin:0 0 12px
+  }
+  body .detail h3{
+    margin:22px 0 8px
+  }
+  /* ---- rows and cards inside the content: 44px targets,
+  hairline dividers ---- */ body .detail .table-wrap,
   body .detail .bank-table-wrap,
   body .detail .similar-table-wrap,
   body .detail .cinema-table-wrap,
@@ -109,10 +208,20 @@
   body .detail .komposita-table-wrap,
   body .detail .verb-table-wrap,
   body .detail .adj-reference-wrap,
-  body .detail .vocab-grid{border:0;border-radius:0;background:transparent;box-shadow:none}
-  body .detail .back,
-  body .detail .lesson-translate-btn{min-height:36px;border-radius:999px}
+  body .detail .vocab-grid{
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none
+  }
+  body .detail .back,body .detail .lesson-translate-btn{
+    min-height:36px;
+    border-radius:999px
+  }
+  /* ---- footer ---- */ body footer{
+    padding:28px 16px 36px;
+    font-size:12px;
+    color:var(--dim)
+  }
 
-  /* ---- footer ---- */
-  body footer{padding:28px 16px 36px;font-size:12px;color:var(--dim)}
 }

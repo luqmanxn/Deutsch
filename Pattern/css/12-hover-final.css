@@ -1,88 +1,229 @@
-.pattern-topic:hover:not(.active), .topic-btn:hover:not(.active), .a2-nav-card:hover:not(.active), .vocab-item:hover, .speakable:hover, .speaker:hover, .back:hover, .qa-bubble:hover, .cafe-exercise-option:hover, .exercise-toggle:hover, .sprecher-btn:hover, .sprechen-level-btn:hover:not(.active), .schreiben-level-btn:hover:not(.active){
+/* ==========================================================================
+   Pattern/css/12-hover-final.css
+   Layer 12 of the Pattern stack — owns: hover and focus states for pills, cards and links.
+   Change here for: what an element looks like under the pointer.
+   Page order and the one rule: see CSS-GUIDE.md. Nothing is forced here.
+   ========================================================================== */ .pattern-topic:hover:not(.active),
+   .topic-btn:hover:not(.active),
+   .a2-nav-card:hover:not(.active),
+   .vocab-item:hover,
+   .speakable:hover,
+   .speaker:hover,
+   .back:hover,
+   .qa-bubble:hover,
+   .cafe-exercise-option:hover,
+   .exercise-toggle:hover,
+   .sprecher-btn:hover,
+   .sprechen-level-btn:hover:not(.active),
+   .schreiben-level-btn:hover:not(.active){
   background:#fff;
   color:#000;
   border-color:#fff;
   box-shadow:none;
   transform:none;
-}.pattern-topic:hover:not(.active) *, .topic-btn:hover:not(.active) *, .a2-nav-card:hover:not(.active) *, .vocab-item:hover *, .speakable:hover *, .speaker:hover *, .back:hover *, .qa-bubble:hover *, .cafe-exercise-option:hover *, .exercise-toggle:hover *, .sprecher-btn:hover *, .sprechen-level-btn:hover:not(.active) *, .schreiben-level-btn:hover:not(.active) *{
+
+}
+.pattern-topic:hover:not(.active) *,
+.topic-btn:hover:not(.active) *,
+.a2-nav-card:hover:not(.active) *,
+.vocab-item:hover *,
+.speakable:hover *,
+.speaker:hover *,
+.back:hover *,
+.qa-bubble:hover *,
+.cafe-exercise-option:hover *,
+.exercise-toggle:hover *,
+.sprecher-btn:hover *,
+.sprechen-level-btn:hover:not(.active) *,
+.schreiben-level-btn:hover:not(.active) *{
   color:#000;
-}.branch:hover, .case-block:hover, .time-block:hover, .grammar-box:hover, .inner-card:hover, .topic-card:hover{
+
+}
+.branch:hover,
+.case-block:hover,
+.time-block:hover,
+.grammar-box:hover,
+.inner-card:hover,
+.topic-card:hover{
   background:rgba(255,255,255,.09);
   border-color:rgba(255,255,255,.16);
   box-shadow:0 8px 24px rgba(0,0,0,.08);
   transform:none;
-}body.light .pattern-topic:hover:not(.active), body.light .topic-btn:hover:not(.active), body.light .a2-nav-card:hover:not(.active), body.light .vocab-item:hover, body.light .speakable:hover, body.light .speaker:hover, body.light .back:hover, body.light .qa-bubble:hover, body.light .cafe-exercise-option:hover, body.light .exercise-toggle:hover, body.light .sprechen-level-btn:hover:not(.active), body.light .schreiben-level-btn:hover:not(.active){
+
+}
+body.light .pattern-topic:hover:not(.active),
+body.light .topic-btn:hover:not(.active),
+body.light .a2-nav-card:hover:not(.active),
+body.light .vocab-item:hover,
+body.light .speakable:hover,
+body.light .speaker:hover,
+body.light .back:hover,
+body.light .qa-bubble:hover,
+body.light .cafe-exercise-option:hover,
+body.light .exercise-toggle:hover,
+body.light .sprechen-level-btn:hover:not(.active),
+body.light .schreiben-level-btn:hover:not(.active){
   background:#000;
   color:#fff;
   border-color:#000;
   box-shadow:none;
   transform:none;
-}body.light .pattern-topic:hover:not(.active) *, body.light .topic-btn:hover:not(.active) *, body.light .a2-nav-card:hover:not(.active) *, body.light .vocab-item:hover *, body.light .speakable:hover *, body.light .speaker:hover *, body.light .back:hover *, body.light .qa-bubble:hover *, body.light .cafe-exercise-option:hover *, body.light .exercise-toggle:hover *, body.light .sprechen-level-btn:hover:not(.active) *, body.light .schreiben-level-btn:hover:not(.active) *{
+
+}
+body.light .pattern-topic:hover:not(.active) *,
+body.light .topic-btn:hover:not(.active) *,
+body.light .a2-nav-card:hover:not(.active) *,
+body.light .vocab-item:hover *,
+body.light .speakable:hover *,
+body.light .speaker:hover *,
+body.light .back:hover *,
+body.light .qa-bubble:hover *,
+body.light .cafe-exercise-option:hover *,
+body.light .exercise-toggle:hover *,
+body.light .sprechen-level-btn:hover:not(.active) *,
+body.light .schreiben-level-btn:hover:not(.active) *{
   color:#fff;
-}body.light .branch:hover, body.light .case-block:hover, body.light .time-block:hover, body.light .grammar-box:hover, body.light .inner-card:hover, body.light .topic-card:hover{
+
+}
+body.light .branch:hover,
+body.light .case-block:hover,
+body.light .time-block:hover,
+body.light .grammar-box:hover,
+body.light .inner-card:hover,
+body.light .topic-card:hover{
   background:#fff;
   border-color:rgba(20,24,35,.14);
   box-shadow:0 8px 24px rgba(25,35,55,.06);
   transform:none;
-}#content .adjectives-cheat-title, #content .adjective-cheat-title, #content .adjectives-cheat-sheet-title, #content .adjective-cheat-sheet-title, #content .grammar-cheat-title.adjective-title, #content .cases-sheet-title.adjective-title{
+
+}
+#content .adjectives-cheat-title,
+#content .adjective-cheat-title,
+#content .adjectives-cheat-sheet-title,
+#content .adjective-cheat-sheet-title,
+#content .grammar-cheat-title.adjective-title,
+#content .cases-sheet-title.adjective-title{
   display:none;
-}.pattern-topic, .topic-btn, .a2-nav-card, .vocab-item, .speakable, .speaker, .back, .qa-bubble, .cafe-exercise-option, .exercise-toggle, .sprechen-level-btn, .schreiben-level-btn{
-  transition:
-    transform .22s cubic-bezier(.22,1,.36,1),
-    background .22s ease,
-    color .22s ease,
-    border-color .22s ease,
-    box-shadow .22s ease;
-}.pattern-topic:hover:not(.active), .topic-btn:hover:not(.active), .a2-nav-card:hover:not(.active){
+
+}
+.pattern-topic,
+.topic-btn,
+.a2-nav-card,
+.vocab-item,
+.speakable,
+.speaker,
+.back,
+.qa-bubble,
+.cafe-exercise-option,
+.exercise-toggle,
+.sprechen-level-btn,
+.schreiben-level-btn{
+  transition: transform .22s cubic-bezier(.22,1,.36,1),background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease;
+
+}
+.pattern-topic:hover:not(.active),.topic-btn:hover:not(.active),.a2-nav-card:hover:not(.active){
   background:rgba(255,255,255,.075);
   color:#fff;
   border-color:rgba(255,255,255,.15);
   transform:translateX(4px);
   box-shadow:0 8px 22px rgba(0,0,0,.10);
-}.speaking-level-btn:hover:not(.active), .sprechen-level-btn:hover:not(.active), .schreiben-level-btn:hover:not(.active), .exercise-toggle:hover{
+
+}
+.speaking-level-btn:hover:not(.active),
+.sprechen-level-btn:hover:not(.active),
+.schreiben-level-btn:hover:not(.active),
+.exercise-toggle:hover{
   background:rgba(255,255,255,.09);
   color:#fff;
   border-color:rgba(255,255,255,.18);
   transform:translateY(-2px);
   box-shadow:0 8px 22px rgba(0,0,0,.10);
-}.vocab-item:hover, .speakable:hover, .speaker:hover, .back:hover, .qa-bubble:hover, .cafe-exercise-option:hover{
+
+}
+.vocab-item:hover,
+.speakable:hover,
+.speaker:hover,
+.back:hover,
+.qa-bubble:hover,
+.cafe-exercise-option:hover{
   background:rgba(255,255,255,.09);
   color:#fff;
   border-color:rgba(255,255,255,.16);
   transform:translateY(-2px);
   box-shadow:0 12px 28px rgba(0,0,0,.14);
-}.pattern-topic:hover:not(.active) *, .topic-btn:hover:not(.active) *, .a2-nav-card:hover:not(.active) *{
+
+}
+.pattern-topic:hover:not(.active) *,
+.topic-btn:hover:not(.active) *,
+.a2-nav-card:hover:not(.active) *{
   color:#fff;
-}body.light .pattern-topic:hover:not(.active), body.light .topic-btn:hover:not(.active), body.light .a2-nav-card:hover:not(.active){
+
+}
+body.light .pattern-topic:hover:not(.active),
+body.light .topic-btn:hover:not(.active),
+body.light .a2-nav-card:hover:not(.active){
   background:rgba(20,24,35,.065);
   color:#171b24;
   border-color:rgba(20,24,35,.13);
   transform:translateX(4px);
   box-shadow:0 8px 22px rgba(25,35,55,.07);
-}body.light .speaking-level-btn:hover:not(.active), body.light .sprechen-level-btn:hover:not(.active), body.light .schreiben-level-btn:hover:not(.active), body.light .exercise-toggle:hover{
+
+}
+body.light .speaking-level-btn:hover:not(.active),
+body.light .sprechen-level-btn:hover:not(.active),
+body.light .schreiben-level-btn:hover:not(.active),
+body.light .exercise-toggle:hover{
   background:rgba(20,24,35,.065);
   color:#171b24;
   border-color:rgba(20,24,35,.14);
   transform:translateY(-2px);
   box-shadow:0 8px 22px rgba(25,35,55,.07);
-}body.light .vocab-item:hover, body.light .speakable:hover, body.light .speaker:hover, body.light .back:hover, body.light .qa-bubble:hover, body.light .cafe-exercise-option:hover{
+
+}
+body.light .vocab-item:hover,
+body.light .speakable:hover,
+body.light .speaker:hover,
+body.light .back:hover,
+body.light .qa-bubble:hover,
+body.light .cafe-exercise-option:hover{
   background:rgba(20,24,35,.065);
   color:#171b24;
   border-color:rgba(20,24,35,.14);
   transform:translateY(-2px);
   box-shadow:0 12px 28px rgba(25,35,55,.09);
-}body.light .pattern-topic:hover:not(.active) *, body.light .topic-btn:hover:not(.active) *, body.light .a2-nav-card:hover:not(.active) *{
+
+}
+body.light .pattern-topic:hover:not(.active) *,
+body.light .topic-btn:hover:not(.active) *,
+body.light .a2-nav-card:hover:not(.active) *{
   color:#171b24;
-}.branch:hover, .case-block:hover, .time-block:hover, .grammar-box:hover, .inner-card:hover, .topic-card:hover{
+
+}
+.branch:hover,
+.case-block:hover,
+.time-block:hover,
+.grammar-box:hover,
+.inner-card:hover,
+.topic-card:hover{
   background:rgba(255,255,255,.09);
   border-color:rgba(255,255,255,.16);
   box-shadow:0 12px 28px rgba(0,0,0,.14);
   transform:translateY(-2px);
-}body.light .branch:hover, body.light .case-block:hover, body.light .time-block:hover, body.light .grammar-box:hover, body.light .inner-card:hover, body.light .topic-card:hover{
+
+}
+body.light .branch:hover,
+body.light .case-block:hover,
+body.light .time-block:hover,
+body.light .grammar-box:hover,
+body.light .inner-card:hover,
+body.light .topic-card:hover{
   background:rgba(20,24,35,.04);
   border-color:rgba(20,24,35,.13);
   box-shadow:0 12px 28px rgba(25,35,55,.075);
   transform:translateY(-2px);
-}.pattern-topic.active, .topic-btn.active, .a2-nav-card.active{
+
+}
+.pattern-topic.active,.topic-btn.active,.a2-nav-card.active{
   transform:none;
+
 }

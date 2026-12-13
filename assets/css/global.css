@@ -1,27 +1,35 @@
 /* ==========================================================================
+   assets/css/global.css
    global.css — the one place for shared chrome: top nav, capsules, footer.
    Every page loads this file last; no page defines these parts itself.
-   ========================================================================== */
+   ========================================================================== */ /* Height of the fixed navigation. The sticky level bar and the sticky
+   sidebar start below it, so the two never share one band. */ :root{
+  --nav-height:76px
+}
+@media (max-width:768px){
+  :root{
+    --nav-height:64px
+  }
 
-/* Height of the fixed navigation. The sticky level bar and the sticky
-   sidebar start below it, so the two never share one band. */
-:root{--nav-height:76px}
-@media (max-width:768px){:root{--nav-height:64px}}
-@media (max-width:620px){:root{--nav-height:56px}}
+}
+@media (max-width:620px){
+  :root{
+    --nav-height:56px
+  }
 
+}
 /* A clamped root hides horizontal overflow without becoming a scroll
-   container. `hidden` here would stop `position:sticky` from working. */
-html,body{overflow-x:clip}
-
+   container. `hidden` here would stop `position:sticky` from working. */ html,body{
+  overflow-x:clip
+}
 /* The level bar is not sticky on any page. It scrolls away with the page,
    so only the fixed top navigation stays at the top. Page sheets set
    position:sticky on .top-area, so this rule states the shared value again.
-   The sidebar (.topic-list) keeps its own sticky position. */
-.top-area{
+   The sidebar (.topic-list) keeps its own sticky position. */ .top-area{
   position:relative;
   top:auto;
-}
 
+}
 /* ==========================================================================
    nav.css — the single source of truth for the top navigation.
 
@@ -32,9 +40,7 @@ html,body{overflow-x:clip}
    circular icon button at the top right, driven by assets/js/theme.js).
 
    Scoped by #site-nav so legacy per-page nav rules cannot drift from it.
-   ========================================================================== */
-
-#site-nav{
+   ========================================================================== */ #site-nav{
   position:fixed;
   top:0;
   left:0;
@@ -57,11 +63,9 @@ html,body{overflow-x:clip}
   font-family:Inter,sans-serif;
   font-weight:400;
   transition:background .28s ease,border-color .28s ease,color .28s ease;
+
 }
-
-/* ---- wordmark ---------------------------------------------------------- */
-
-#site-nav .logo{
+/* ---- wordmark ---------------------------------------------------------- */ #site-nav .logo{
   display:block;
   flex-shrink:0;
   min-width:0;
@@ -72,8 +76,8 @@ html,body{overflow-x:clip}
   font-weight:700;
   letter-spacing:-.5px;
   line-height:1.15;
-}
 
+}
 #site-nav .logo .logo-main{
   display:block;
   margin:0;
@@ -83,8 +87,8 @@ html,body{overflow-x:clip}
   letter-spacing:-.5px;
   line-height:1.15;
   text-transform:none;
-}
 
+}
 #site-nav .logo .logo-sub{
   display:block;
   margin:2px 0 0;
@@ -94,17 +98,15 @@ html,body{overflow-x:clip}
   letter-spacing:1.8px;
   text-transform:uppercase;
   line-height:1.2;
+
 }
-
-/* ---- links ------------------------------------------------------------- */
-
-#site-nav .nav-links{
+/* ---- links ------------------------------------------------------------- */ #site-nav .nav-links{
   display:flex;
   align-items:center;
   gap:28px;
   margin-left:auto;
-}
 
+}
 #site-nav .nav-links a{
   position:relative;
   color:rgba(235,235,245,.6);
@@ -115,28 +117,28 @@ html,body{overflow-x:clip}
   letter-spacing:normal;
   cursor:pointer;
   transition:color .25s ease;
+
 }
-
-#site-nav .nav-links a:hover,
-#site-nav .nav-links a.active{color:#fff}
-
+#site-nav .nav-links a:hover,#site-nav .nav-links a.active{
+  color:#fff
+}
 /* hover/press must never move, pill-shape or fill a nav link on any page:
-   only the colour changes and the underline grows. */
-#site-nav .nav-links a:hover,
-#site-nav .nav-links a:active,
-#site-nav .nav-links a.active{
+   only the colour changes and the underline grows. */ #site-nav .nav-links a:hover,
+   #site-nav .nav-links a:active,
+   #site-nav .nav-links a.active{
   transform:none;
   background:transparent;
   border-radius:0;
   box-shadow:none;
   padding:0;
+
 }
 #site-nav .nav-links a{
   transition:color .25s ease;
   border-radius:0;
   background:transparent;
-}
 
+}
 #site-nav .nav-links a::after{
   content:"";
   position:absolute;
@@ -149,14 +151,12 @@ html,body{overflow-x:clip}
   opacity:1;
   transform:none;
   transition:width .9s cubic-bezier(.4,0,.2,1);
+
 }
-
-#site-nav .nav-links a:hover::after,
-#site-nav .nav-links a.active::after{width:100%}
-
-/* ---- light/dark button ------------------------------------------------- */
-
-#site-nav .nav-toggle{
+#site-nav .nav-links a:hover::after,#site-nav .nav-links a.active::after{
+  width:100%
+}
+/* ---- light/dark button ------------------------------------------------- */ #site-nav .nav-toggle{
   position:static;
   flex:0 0 auto;
   display:inline-flex;
@@ -180,12 +180,18 @@ html,body{overflow-x:clip}
   -webkit-backdrop-filter:none;
   transition:background-color .25s ease,color .25s ease,transform .5s cubic-bezier(.32,.72,0,1);
   -webkit-tap-highlight-color:transparent;
+
 }
-
-#site-nav .nav-toggle:hover{background:rgba(118,118,128,.36)}
-#site-nav .nav-toggle:active{transform:scale(.94)}
-#site-nav .nav-toggle:focus-visible{outline:3px solid rgba(10,132,255,.6);outline-offset:2px}
-
+#site-nav .nav-toggle:hover{
+  background:rgba(118,118,128,.36)
+}
+#site-nav .nav-toggle:active{
+  transform:scale(.94)
+}
+#site-nav .nav-toggle:focus-visible{
+  outline:3px solid rgba(10,132,255,.6);
+  outline-offset:2px
+}
 #site-nav .nav-toggle svg{
   display:block;
   width:16px;
@@ -196,71 +202,106 @@ html,body{overflow-x:clip}
   stroke-linecap:round;
   stroke-linejoin:round;
   pointer-events:none;
+
 }
-
-/* ---- bright mode ------------------------------------------------------- */
-
-body.light #site-nav{
+/* ---- bright mode ------------------------------------------------------- */ body.light #site-nav{
   background:transparent;
   border:0;
   box-shadow:none;
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
-}
-body.light #site-nav .logo,
-body.light #site-nav .logo .logo-main{color:#000}
-body.light #site-nav .logo .logo-sub{color:rgba(0,0,0,.46)}
-body.light #site-nav .nav-links a{color:rgba(0,0,0,.55)}
-body.light #site-nav .nav-links a:hover,
-body.light #site-nav .nav-links a.active{color:#000}
-body.light #site-nav .nav-links a::after{background:#000}
 
+}
+body.light #site-nav .logo,body.light #site-nav .logo .logo-main{
+  color:#000
+}
+body.light #site-nav .logo .logo-sub{
+  color:rgba(0,0,0,.46)
+}
+body.light #site-nav .nav-links a{
+  color:rgba(0,0,0,.55)
+}
+body.light #site-nav .nav-links a:hover,body.light #site-nav .nav-links a.active{
+  color:#000
+}
+body.light #site-nav .nav-links a::after{
+  background:#000
+}
 body.light #site-nav .nav-toggle{
   background:rgba(20,24,35,.08);
   color:#111827;
+
 }
-body.light #site-nav .nav-toggle:hover{background:rgba(20,24,35,.14)}
-
-/* ---- responsive -------------------------------------------------------- */
-
-@media (max-width:768px){
-  #site-nav{padding:14px 18px;gap:16px}
-  #site-nav .nav-links{gap:16px}
-  #site-nav .logo,
-  #site-nav .logo .logo-main{font-size:20px}
-  #site-nav .logo .logo-sub{font-size:9px;letter-spacing:1.4px}
-  #site-nav .nav-toggle{width:30px;height:30px;margin-left:4px}
+body.light #site-nav .nav-toggle:hover{
+  background:rgba(20,24,35,.14)
 }
+/* ---- responsive -------------------------------------------------------- */ @media (max-width:768px){
+  #site-nav{
+    padding:14px 18px;
+    gap:16px
+  }
+  #site-nav .nav-links{
+    gap:16px
+  }
+  #site-nav .logo,#site-nav .logo .logo-main{
+    font-size:20px
+  }
+  #site-nav .logo .logo-sub{
+    font-size:9px;
+    letter-spacing:1.4px
+  }
+  #site-nav .nav-toggle{
+    width:30px;
+    height:30px;
+    margin-left:4px
+  }
 
+}
 /* Small phones: the wordmark, four links and the mode button have to share
-   one row, so everything steps down together instead of colliding. */
-@media (max-width:620px){
-  #site-nav{padding:12px 14px;gap:10px}
-  #site-nav .nav-links{gap:11px;flex-wrap:nowrap}
-  #site-nav .nav-links a{font-size:12px;white-space:nowrap}
-  #site-nav .logo,
-  #site-nav .logo .logo-main{font-size:17px}
-  #site-nav .logo .logo-sub{font-size:10px;letter-spacing:1.2px}
-  #site-nav .nav-toggle{width:26px;height:26px;margin-left:2px}
-  #site-nav .nav-toggle svg{width:13px;height:13px}
-}
+   one row, so everything steps down together instead of colliding. */ @media (max-width:620px){
+  #site-nav{
+    padding:12px 14px;
+    gap:10px
+  }
+  #site-nav .nav-links{
+    gap:11px;
+    flex-wrap:nowrap
+  }
+  #site-nav .nav-links a{
+    font-size:12px;
+    white-space:nowrap
+  }
+  #site-nav .logo,#site-nav .logo .logo-main{
+    font-size:17px
+  }
+  #site-nav .logo .logo-sub{
+    font-size:10px;
+    letter-spacing:1.2px
+  }
+  #site-nav .nav-toggle{
+    width:26px;
+    height:26px;
+    margin-left:2px
+  }
+  #site-nav .nav-toggle svg{
+    width:13px;
+    height:13px
+  }
 
+}
 /* ==========================================================================
    Capsules (level buttons) — one definition for every page.
    Values are exactly what Thema renders. Literal colours on purpose: pages
    carry their own --ios-* tokens and a shared file must not depend on them.
-   ========================================================================== */
-
-.level-pills,
-#categoryPills{
+   ========================================================================== */ .level-pills,
+   #categoryPills{
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
   gap:7px;
-}
 
-.level-pills .pill,
-#categoryPills .pill{
+}
+.level-pills .pill,#categoryPills .pill{
   padding:9px 16px;
   border:1px solid transparent;
   border-radius:999px;
@@ -275,71 +316,70 @@ body.light #site-nav .nav-toggle:hover{background:rgba(20,24,35,.14)}
   height:auto;
   transform:none;
   cursor:pointer;
-  transition:transform .5s cubic-bezier(.32,.72,0,1),
-             background-color .25s ease,
-             color .25s ease,
-             opacity .25s ease;
+  transition:transform .5s cubic-bezier(.32,.72,0,1),background-color .25s ease,color .25s ease,opacity .25s ease;
   -webkit-tap-highlight-color:transparent;
-}
-.level-pills .pill,
-#categoryPills .pill{color:rgba(235,235,245,.72)}
 
-/* hover: Thema's colour change and vanished hairline, but no vertical move */
-.level-pills .pill:hover:not(.active),
+}
+.level-pills .pill,#categoryPills .pill{
+  color:rgba(235,235,245,.72)
+}
+/* hover: Thema's colour change and vanished hairline,
+but no vertical move */ .level-pills .pill:hover:not(.active),
 #categoryPills .pill:hover:not(.active){
   background:rgba(118,118,128,.36);
   border:0;
   color:#fff;
   transform:none;
-}
 
-/* selected: system blue, white label, no border */
-.level-pills .pill.active,
-#categoryPills .pill.active{
+}
+/* selected: system blue,
+white label,
+no border */ .level-pills .pill.active,#categoryPills .pill.active{
   background:#0a84ff;
   border:0;
   color:#fff;
   box-shadow:none;
   transform:none;
+
 }
 .level-pills .pill.active *,
 #categoryPills .pill.active *,
 .level-pills .pill:hover *,
-#categoryPills .pill:hover *{color:#fff}
-
-.level-pills .pill:active,
-#categoryPills .pill:active{
+#categoryPills .pill:hover *{
+  color:#fff
+}
+.level-pills .pill:active,#categoryPills .pill:active{
   transform:scale(.95);
   transition-duration:.12s;
+
 }
-
-.level-pills .pill:disabled,
-#categoryPills .pill:disabled{opacity:.42;cursor:not-allowed}
-
-.level-pills .pill:focus-visible,
-#categoryPills .pill:focus-visible{
+.level-pills .pill:disabled,#categoryPills .pill:disabled{
+  opacity:.42;
+  cursor:not-allowed
+}
+.level-pills .pill:focus-visible,#categoryPills .pill:focus-visible{
   outline:3px solid rgba(10,132,255,.6);
   outline-offset:2px;
-}
 
+}
 /* ==========================================================================
    Active buttons in bright mode — the design authority is Thema.
    Level buttons (A1/A2/B1/B2, sprechen/schreiben, Start Learning) go blue;
    sidebar menu rows stay soft grey. Centralised here so no page can drift.
-   ========================================================================== */
-
-body.light .sprechen-level-btn.active,
-body.light .schreiben-level-btn.active,
-body.light .btn-start{
+   ========================================================================== */ body.light .sprechen-level-btn.active,
+   body.light .schreiben-level-btn.active,
+   body.light .btn-start{
   background:#0a84ff;
   border-color:#0a84ff;
   color:#fff;
   box-shadow:none;
+
 }
 body.light .sprechen-level-btn.active *,
 body.light .schreiben-level-btn.active *,
-body.light .btn-start *{color:#fff}
-
+body.light .btn-start *{
+  color:#fff
+}
 body.light .topic-btn.active,
 body.light .a2-nav-card.active,
 body.light .pattern-topic.active,
@@ -348,15 +388,13 @@ body.light .vocab-item.active{
   border-color:rgba(0,0,0,.08);
   color:#1d1d1f;
   box-shadow:none;
+
 }
-
-/* ---- bright mode -------------------------------------------------------- */
-
-body.light .level-pills,
-body.light #categoryPills{gap:8px}
-
-body.light .level-pills .pill,
-body.light #categoryPills .pill{
+/* ---- bright mode -------------------------------------------------------- */ body.light .level-pills,
+body.light #categoryPills{
+  gap:8px
+}
+body.light .level-pills .pill,body.light #categoryPills .pill{
   padding:9px 15px;
   background:rgba(255,255,255,.58);
   border:1px solid rgba(0,0,0,.1);
@@ -364,42 +402,39 @@ body.light #categoryPills .pill{
   color:#6e6e73;
   font-weight:600;
   transform:none;
-}
 
-body.light .level-pills .pill:hover:not(.active),
-body.light #categoryPills .pill:hover:not(.active){
+}
+body.light .level-pills .pill:hover:not(.active),body.light #categoryPills .pill:hover:not(.active){
   background:rgba(255,255,255,.86);
   border:0;
   color:#1d1d1f;
   transform:none;
-}
 
-body.light .level-pills .pill.active,
-body.light #categoryPills .pill.active{
+}
+body.light .level-pills .pill.active,body.light #categoryPills .pill.active{
   background:#0a84ff;
   border:0;
   color:#fff;
   box-shadow:none;
-}
-body.light .level-pills .pill.active *,
-body.light #categoryPills .pill.active *{color:#fff}
 
+}
+body.light .level-pills .pill.active *,body.light #categoryPills .pill.active *{
+  color:#fff
+}
 /* ==========================================================================
    One page surface for every page — Thema's values.
    Vokabular shipped its own body tint and opaque panels, which read as grey
    patches in bright mode and white patches in dark mode.
-   ========================================================================== */
-
-body,
-body:not(.light){
+   ========================================================================== */ body,
+   body:not(.light){
   background:linear-gradient(180deg,#090a0f 0%,#08090d 55%,#07080b 100%);
+
 }
 body.light{
   background:linear-gradient(180deg,#fbfcfe 0%,#f4f6f9 55%,#eef1f5 100%);
-}
 
-/* particle canvas — the same layer Home always had, now on every page */
-#particleCanvas{
+}
+/* particle canvas — the same layer Home always had, now on every page */ #particleCanvas{
   position:fixed;
   top:0;
   left:0;
@@ -407,21 +442,19 @@ body.light{
   height:100%;
   pointer-events:none;
   z-index:1;
-}
 
+}
 /* ==========================================================================
    Hero typography — Thema's measurements, used by every page.
    Page 1 (Thema): 40/700 · subtitle 15/500 · paragraph 12/400.
-   ========================================================================== */
-
-#hero h1,
-#hero .subtitle,
-#hero .desc,
-#hero .hero-philosophy,
-#hero .eyebrow{
+   ========================================================================== */ #hero h1,
+   #hero .subtitle,
+   #hero .desc,
+   #hero .hero-philosophy,
+   #hero .eyebrow{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
-}
 
+}
 #hero h1{
   font-size:40px;
   font-weight:700;
@@ -430,11 +463,14 @@ body.light{
   margin:0 0 14px;
   white-space:nowrap;
   color:#f8f8fb;
-}
-#hero h1 span{color:#f8f8fb}
-body.light #hero h1,
-body.light #hero h1 span{color:#1d1d1f}
 
+}
+#hero h1 span{
+  color:#f8f8fb
+}
+body.light #hero h1,body.light #hero h1 span{
+  color:#1d1d1f
+}
 #hero .subtitle{
   font-size:15px;
   font-weight:500;
@@ -442,11 +478,12 @@ body.light #hero h1 span{color:#1d1d1f}
   letter-spacing:-.02em;
   margin:0;
   color:rgba(248,248,251,.86);
-}
-body.light #hero .subtitle{color:#424245}
 
-#hero .desc,
-#hero .hero-philosophy{
+}
+body.light #hero .subtitle{
+  color:#424245
+}
+#hero .desc,#hero .hero-philosophy{
   font-size:13px;
   font-weight:400;
   line-height:1.62;
@@ -454,78 +491,94 @@ body.light #hero .subtitle{color:#424245}
   margin:12px auto 0;
   max-width:680px;
   color:rgba(248,248,251,.72);
-}
-body.light #hero .desc,
-body.light #hero .hero-philosophy{color:#6e6e73}
 
+}
+body.light #hero .desc,body.light #hero .hero-philosophy{
+  color:#6e6e73
+}
 @media (max-width:380px){
-  #hero h1{font-size:34px}
+  #hero h1{
+    font-size:34px
+  }
+
 }
-
-/* Same hero offset on every page and every width. */
-body header#hero,
-body #hero{padding-top:132px}
-
+/* Same hero offset on every page and every width. */ body header#hero,body #hero{
+  padding-top:132px
+}
 /* ==========================================================================
    Phone layout: the hero sits in the middle of the screen on every page,
    the way Pattern already did, instead of hugging the top edge.
-   ========================================================================== */
-
-@media (max-width:700px){
+   ========================================================================== */ @media (max-width:700px){
   /* A comfortable top offset instead of a tall centred box: the heading sits
-     well below the bar without leaving an empty band under the text. */
-  body header#hero,
-  body #hero{
+     well below the bar without leaving an empty band under the text. */ body header#hero,
+     body #hero{
     min-height:0;
     height:auto;
     display:block;
     padding:132px 14px 26px;
-  }
-}
 
-/* ---- mobile nav --------------------------------------------------------- */
-@media (max-width:620px){
-  #site-nav{padding:13px 16px}
-  #site-nav .nav-links{gap:15px}
-  #site-nav .nav-links a{font-size:12px}
-  #site-nav .logo{font-size:18px}
-  #site-nav .logo .logo-main{font-size:18px}
-  #site-nav .logo .logo-sub{font-size:9px;letter-spacing:1.4px}
+  }
+
+}
+/* ---- mobile nav --------------------------------------------------------- */ @media (max-width:620px){
+  #site-nav{
+    padding:13px 16px
+  }
+  #site-nav .nav-links{
+    gap:15px
+  }
+  #site-nav .nav-links a{
+    font-size:12px
+  }
+  #site-nav .logo{
+    font-size:18px
+  }
+  #site-nav .logo .logo-main{
+    font-size:18px
+  }
+  #site-nav .logo .logo-sub{
+    font-size:9px;
+    letter-spacing:1.4px
+  }
+
 }
 body.light .level-pills .pill:hover:not(.active) *,
-body.light #categoryPills .pill:hover:not(.active) *{color:#1d1d1f}
-
+body.light #categoryPills .pill:hover:not(.active) *{
+  color:#1d1d1f
+}
 /* Systems that ask for less motion: keep the colour change, drop the lift
-   (an instant 1px jump reads as a glitch), and keep the underline animation. */
-@media (prefers-reduced-motion:reduce){
-  .level-pills .pill,
-  #categoryPills .pill{
-    transition:background-color .15s ease, color .15s ease, opacity .15s ease;
+   (an instant 1px jump reads as a glitch),
+   and keep the underline animation. */ @media (prefers-reduced-motion:reduce){
+  .level-pills .pill,#categoryPills .pill{
+    transition:background-color .15s ease,color .15s ease,opacity .15s ease;
+
   }
   .level-pills .pill:hover:not(.active),
   #categoryPills .pill:hover:not(.active),
   body.light .level-pills .pill:hover:not(.active),
-  body.light #categoryPills .pill:hover:not(.active){transform:none}
-  .level-pills .pill:active,
-  #categoryPills .pill:active{transform:none}
-}
+  body.light #categoryPills .pill:hover:not(.active){
+    transform:none
+  }
+  .level-pills .pill:active,#categoryPills .pill:active{
+    transform:none
+  }
 
+}
 /* ==========================================================================
    Footer — one definition for every page
-   ========================================================================== */
-
-footer{
+   ========================================================================== */ footer{
   margin-top:auto;
   padding:24px 0 46px;
   text-align:center;
   color:rgba(245,245,247,.62);
   font-size:12px;
   line-height:1.6;
-}
-body.light footer{color:rgba(29,29,31,.72)}
 
-/* Visually hidden, still read by screen readers and crawlers. */
-.sr-only{
+}
+body.light footer{
+  color:rgba(29,29,31,.72)
+}
+/* Visually hidden, still read by screen readers and crawlers. */ .sr-only{
   position:absolute;
   width:1px;
   height:1px;
@@ -535,11 +588,28 @@ body.light footer{color:rgba(29,29,31,.72)}
   clip:rect(0,0,0,0);
   white-space:nowrap;
   border:0;
+
 }
-
-/* Skip link: first tab stop on every page. */
-.skip-link{position:fixed;top:-60px;left:16px;z-index:200;background:#0a84ff;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;transition:top .15s ease}
-.skip-link:focus{top:12px}
-
-/* Touch target: at least 44px, icon stays small. */
-#site-nav .nav-toggle{width:44px;height:44px;min-width:44px;min-height:44px}
+/* Skip link: first tab stop on every page. */ .skip-link{
+  position:fixed;
+  top:-60px;
+  left:16px;
+  z-index:200;
+  background:#0a84ff;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  transition:top .15s ease
+}
+.skip-link:focus{
+  top:12px
+}
+/* Touch target: at least 44px, icon stays small. */ #site-nav .nav-toggle{
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px
+}

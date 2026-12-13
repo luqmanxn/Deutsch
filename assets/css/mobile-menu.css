@@ -1,4 +1,5 @@
 /* ==========================================================================
+   assets/css/mobile-menu.css
    One mobile subtopic menu for Thema, Vokabular and Pattern
    --------------------------------------------------------------------------
    Loaded last on all three pages and deliberately one class more specific than
@@ -17,154 +18,281 @@
            > #topicButtons / #patternTopics
        > .mobile-topic-pill          "☰ Themen" (the closed state)
        > .detail
-   ========================================================================== */
-
-/* both controls only exist in the stacked (mobile) layout */
-.mobile-topic-pill, .mobile-topic-close{display:none}
-
+   ========================================================================== */ /* both controls only exist in the stacked (mobile) layout */ .mobile-topic-pill,
+   .mobile-topic-close{
+  display:none
+}
 @media (max-width:900px){
-  /* ---------- closed state ---------- */
-  .main>.topic-shell{display:block;position:relative;min-width:0;gap:0}
-  .main>.topic-shell>.topic-list{display:none}
-  .main>.topic-shell.mobile-topics-collapsed>.topic-list{display:none}
-
+  /* ---------- closed state ---------- */ .main>.topic-shell{
+    display:block;
+    position:relative;
+    min-width:0;
+    gap:0
+  }
+  .main>.topic-shell>.topic-list{
+    display:none
+  }
+  .main>.topic-shell.mobile-topics-collapsed>.topic-list{
+    display:none
+  }
   .main>.topic-shell>.mobile-topic-pill{
     display:none;
-    width:100%;max-width:none;height:44px;
-    margin:0 0 12px;padding:0 20px;
-    align-items:center;justify-content:center;gap:8px;
-    border:1px solid transparent;border-radius:999px;
-    background:var(--soft-panel);color:var(--text);
-    font-size:14px;font-weight:600;letter-spacing:0;
-    box-shadow:none;text-align:center;
-  }
-  .main>.topic-shell.mobile-topics-collapsed>.mobile-topic-pill{display:flex}
-  /* the welcome screen has no subtopics to choose */
-  .main>.topic-shell.welcome-only>.mobile-topic-pill{display:none}
-  body.light .main>.topic-shell>.mobile-topic-pill{background:rgba(118,118,128,.14);color:#1d1d1f}
+    width:100%;
+    max-width:none;
+    height:44px;
+    margin:0 0 12px;
+    padding:0 20px;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:1px solid transparent;
+    border-radius:999px;
+    background:var(--soft-panel);
+    color:var(--text);
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0;
+    box-shadow:none;
+    text-align:center;
 
-  /* the content is never pushed down or centred in the leftover space */
-  .main>.topic-shell>.detail{
-    display:block;justify-content:flex-start;flex:0 0 auto;
-    width:100%;max-width:none;margin:0;
   }
+  .main>.topic-shell.mobile-topics-collapsed>.mobile-topic-pill{
+    display:flex
+  }
+  /* the welcome screen has no subtopics to choose */ .main>.topic-shell.welcome-only>.mobile-topic-pill{
+    display:none
+  }
+  body.light .main>.topic-shell>.mobile-topic-pill{
+    background:rgba(118,118,128,.14);
+    color:#1d1d1f
+  }
+  /* the content is never pushed down or centred in the leftover space */ .main>.topic-shell>.detail{
+    display:block;
+    justify-content:flex-start;
+    flex:0 0 auto;
+    width:100%;
+    max-width:none;
+    margin:0;
 
-  /* ---------- open state: a sheet over the page ---------- */
-  .main>.topic-shell:not(.mobile-topics-collapsed)::before{
-    content:"";position:fixed;inset:0;z-index:140;
+  }
+  /* ---------- open state: a sheet over the page ---------- */ .main>.topic-shell:not(.mobile-topics-collapsed)::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:140;
     background:rgba(0,0,0,.45);
-  }
-  body.light .main>.topic-shell:not(.mobile-topics-collapsed)::before{background:rgba(15,20,30,.22)}
 
+  }
+  body.light .main>.topic-shell:not(.mobile-topics-collapsed)::before{
+    background:rgba(15,20,30,.22)
+  }
   .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list{
-    display:flex;flex-direction:column;
-    /* centred on screen, not stuck to the bottom */
-    position:fixed;left:12px;right:12px;top:0;bottom:0;
+    display:flex;
+    flex-direction:column;
+    /* centred on screen, not stuck to the bottom */ position:fixed;
+    left:12px;
+    right:12px;
+    top:0;
+    bottom:0;
     margin:auto;
-    width:auto;max-width:none;
+    width:auto;
+    max-width:none;
     max-height:70vh;
     max-height:min(70vh,70svh);
-    min-height:0;height:max-content;
-    overflow-y:auto;overflow-x:hidden;
-    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    min-height:0;
+    height:max-content;
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
     scrollbar-width:none;
     padding:8px;
-    border:1px solid var(--line);border-radius:22px;
-    background:var(--panel,#11131a);   /* opaque: nothing shows through the sheet */
-    box-shadow:0 22px 48px rgba(0,0,0,.45);
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:var(--panel,#11131a);
+    /* opaque: nothing shows through the sheet */ box-shadow:0 22px 48px rgba(0,0,0,.45);
     z-index:150;
     animation:tts-sheet-in .26s cubic-bezier(.32,.72,0,1) both;
+
   }
   @keyframes tts-sheet-in{
-    from{opacity:0;transform:translateY(14px) scale(.985)}
-    to{opacity:1;transform:none}
+    from{
+      opacity:0;
+      transform:translateY(14px) scale(.985)
+    }
+    to{
+      opacity:1;
+      transform:none
+    }
+
   }
   @media (prefers-reduced-motion:reduce){
-    .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list{animation:none}
+    .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list{
+      animation:none
+    }
+
   }
-  .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list::-webkit-scrollbar{width:0;height:0}
+  .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list::-webkit-scrollbar{
+    width:0;
+    height:0
+  }
   body.light .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list{
     border-color:rgba(20,24,35,.12);
     box-shadow:0 26px 60px rgba(20,30,45,.22);
-  }
 
-  /* ---------- the close control: a small × tucked into the corner ---------- */
-  .main>.topic-shell>.topic-list>.mobile-topic-close{
-    position:absolute;top:6px;right:6px;
-    display:block;width:28px;height:28px;
-    margin:0;padding:0;
-    background:transparent;z-index:5;
+  }
+  /* ---------- the close control: a small × tucked into the corner ---------- */ .main>.topic-shell>.topic-list>.mobile-topic-close{
+    position:absolute;
+    top:6px;
+    right:6px;
+    display:block;
+    width:28px;
+    height:28px;
+    margin:0;
+    padding:0;
+    background:transparent;
+    z-index:5;
+
   }
   .main>.topic-shell>.topic-list>.mobile-topic-close>button{
-    display:inline-flex;align-items:center;justify-content:center;
-    position:static;top:auto;right:auto;bottom:auto;
-    width:26px;min-width:26px;max-width:26px;height:26px;
-    margin:0;padding:0;
-    border:1px solid var(--line);border-radius:999px;
-    background:var(--soft-panel);color:var(--text);
-    font-size:15px;font-weight:400;line-height:1;
-    box-shadow:none;pointer-events:auto;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    position:static;
+    top:auto;
+    right:auto;
+    bottom:auto;
+    width:26px;
+    min-width:26px;
+    max-width:26px;
+    height:26px;
+    margin:0;
+    padding:0;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--soft-panel);
+    color:var(--text);
+    font-size:15px;
+    font-weight:400;
+    line-height:1;
+    box-shadow:none;
+    pointer-events:auto;
+
   }
   body.light .main>.topic-shell>.topic-list>.mobile-topic-close>button{
-    background:rgba(118,118,128,.14);border-color:transparent;color:#1d1d1f;
-  }
+    background:rgba(118,118,128,.14);
+    border-color:transparent;
+    color:#1d1d1f;
 
-  /* ---------- the list inside the sheet ---------- */
-  .main>.topic-shell>.topic-list>.topic-label{
-    position:static;top:auto;
-    margin:0;padding:4px 44px 6px 10px;
-    background:transparent;
-    font-size:10.5px;font-weight:600;letter-spacing:.06em;
   }
-  .main>.topic-shell>.topic-list>#topicButtons, .main>.topic-shell>.topic-list>#patternTopics{
-    display:block;max-height:none;overflow:visible;padding:0;
+  /* ---------- the list inside the sheet ---------- */ .main>.topic-shell>.topic-list>.topic-label{
+    position:static;
+    top:auto;
+    margin:0;
+    padding:4px 44px 6px 10px;
+    background:transparent;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.06em;
+
+  }
+  .main>.topic-shell>.topic-list>#topicButtons,.main>.topic-shell>.topic-list>#patternTopics{
+    display:block;
+    max-height:none;
+    overflow:visible;
+    padding:0;
+
   }
   .main>.topic-shell>.topic-list .topic-btn{
-    display:flex;align-items:center;
-    width:100%;max-width:none;
-    min-height:38px;margin:1px 0;padding:8px 12px;
+    display:flex;
+    align-items:center;
+    width:100%;
+    max-width:none;
+    min-height:38px;
+    margin:1px 0;
+    padding:8px 12px;
     border-radius:10px;
-    font-size:14.5px;line-height:1.3;font-weight:500;
+    font-size:14.5px;
+    line-height:1.3;
+    font-weight:500;
+
   }
-  /* level chooser inside the sheet: a proper 4-segment control, not tiny chips */
-  .main>.topic-shell>.topic-list .sprechen-levels{
-    display:flex;flex-wrap:nowrap;gap:4px;
-    width:100%;margin:0 0 8px;
+  /* level chooser inside the sheet: a proper 4-segment control,
+  not tiny chips */ .main>.topic-shell>.topic-list .sprechen-levels{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:4px;
+    width:100%;
+    margin:0 0 8px;
+
   }
   .main>.topic-shell>.topic-list .sprechen-level-btn{
-    flex:1 1 0;min-width:0;min-height:32px;
-    padding:0 6px;border-radius:999px;
-    font-size:12.5px;font-weight:600;line-height:1;
-    background:var(--soft-panel);color:var(--text-soft);border:1px solid transparent;
+    flex:1 1 0;
+    min-width:0;
+    min-height:32px;
+    padding:0 6px;
+    border-radius:999px;
+    font-size:12.5px;
+    font-weight:600;
+    line-height:1;
+    background:var(--soft-panel);
+    color:var(--text-soft);
+    border:1px solid transparent;
+
   }
   .main>.topic-shell>.topic-list .sprechen-level-btn.active{
-    background:#0a84ff;color:#fff;border-color:transparent;
+    background:#0a84ff;
+    color:#fff;
+    border-color:transparent;
+
   }
   body.light .main>.topic-shell>.topic-list .sprechen-level-btn.active{
-    background:#007aff;color:#fff;
+    background:#007aff;
+    color:#fff;
+
   }
-  .main>.topic-shell>.topic-list .topic-btn.active{font-weight:600}
+  .main>.topic-shell>.topic-list .topic-btn.active{
+    font-weight:600
+  }
   .main>.topic-shell>.topic-list .speaking-placeholder{
-    border:0;background:transparent;box-shadow:none;border-radius:0;
-    margin:4px 0 0;padding:4px 10px;text-align:center;
-    font-size:12.5px;line-height:1.45;color:var(--muted);
+    border:0;
+    background:transparent;
+    box-shadow:none;
+    border-radius:0;
+    margin:4px 0 0;
+    padding:4px 10px;
+    text-align:center;
+    font-size:12.5px;
+    line-height:1.45;
+    color:var(--muted);
+
   }
   .main>.topic-shell>.topic-list .empty{
-    border:0;background:transparent;
-    padding:20px 8px;text-align:center;
-    font-size:13px;line-height:1.5;color:var(--muted);
-  }
-}
+    border:0;
+    background:transparent;
+    padding:20px 8px;
+    text-align:center;
+    font-size:13px;
+    line-height:1.5;
+    color:var(--muted);
 
+  }
+
+}
 /* ---- small tablets / split screen: the same menu, but a control-sized button
-   and a sheet that does not stretch across the whole width ---- */
-@media (min-width:701px) and (max-width:900px){
+   and a sheet that does not stretch across the whole width ---- */ @media (min-width:701px) and (max-width:900px){
   .main>.topic-shell>.mobile-topic-pill{
-    width:max-content;min-width:240px;max-width:320px;
-    margin:0 auto 12px;padding:0 22px;
+    width:max-content;
+    min-width:240px;
+    max-width:320px;
+    margin:0 auto 12px;
+    padding:0 22px;
+
   }
   .main>.topic-shell:not(.mobile-topics-collapsed)>.topic-list{
     left:max(12px,calc(50% - 220px));
     right:max(12px,calc(50% - 220px));
+
   }
+
 }

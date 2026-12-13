@@ -1,4 +1,5 @@
 /* ==========================================================================
+   assets/css/side-menu.css
    The sidebar menu, shared by every page of the site (Thema, Vokabular,
    Pattern, …). One design, one behaviour, so they cannot drift apart.
 
@@ -16,19 +17,13 @@
    The page markup only needs `.main > .topic-shell > aside.topic-list`
    (`.pattern-list` included) with a label and a button list; side-menu.js
    builds the head and the sliding body when a page does not have them.
-   ========================================================================== */
-
-/* ---------- layout: sidebar + panel ---------- */
-
-body .main > .topic-shell{
+   ========================================================================== */ /* ---------- layout: sidebar + panel ---------- */ body .main > .topic-shell{
   grid-template-columns:264px minmax(0,1fr);
   gap:20px;
   align-items:start;
+
 }
-
-/* ---------- the card ---------- */
-
-body .main > .topic-shell > .topic-list{
+/* ---------- the card ---------- */ body .main > .topic-shell > .topic-list{
   position:sticky;
   top:116px;
   padding:22px 12px 16px;
@@ -40,22 +35,20 @@ body .main > .topic-shell > .topic-list{
   box-shadow:none;
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
-}
 
+}
 body.light .main > .topic-shell > .topic-list{
   background:#ffffff;
   box-shadow:0 10px 30px rgba(0,0,0,.34);
+
 }
-
-/* ---------- head: label + the IELTS round toggle ---------- */
-
-body .main > .topic-shell > .topic-list > .side-head{
+/* ---------- head: label + the IELTS round toggle ---------- */ body .main > .topic-shell > .topic-list > .side-head{
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
   gap:8px;
-}
 
+}
 body .main > .topic-shell > .topic-list .side-head > .side-label,
 body .main > .topic-shell > .topic-list .side-head > .topic-label,
 body .main > .topic-shell > .topic-list .side-head > .pattern-label{
@@ -73,29 +66,26 @@ body .main > .topic-shell > .topic-list .side-head > .pattern-label{
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
-}
 
+}
 body.light .main > .topic-shell > .topic-list .side-head > div{
   color:#86868b;
-}
 
+}
 body .main > .topic-shell > .topic-list > .side-head > .side-toggle{
   display:none;
-}
 
-/* the old phone sheet controls are replaced by the head toggle */
-body .mobile-topic-pill,
+}
+/* the old phone sheet controls are replaced by the head toggle */ body .mobile-topic-pill,
 body .mobile-topic-close{
   display:none;
+
 }
-
-/* ---------- items ---------- */
-
-body .main > .topic-shell > .topic-list > .side-body{
+/* ---------- items ---------- */ body .main > .topic-shell > .topic-list > .side-body{
   display:block;
   min-width:0;
-}
 
+}
 body .main > .topic-shell > .topic-list .topic-btn,
 body .main > .topic-shell > .topic-list .pattern-topic{
   display:flex;
@@ -120,50 +110,47 @@ body .main > .topic-shell > .topic-list .pattern-topic{
   box-shadow:none;
   cursor:pointer;
   transition:background .18s ease,color .18s ease;
-}
 
+}
 body .main > .topic-shell > .topic-list .topic-btn:hover:not(.active),
 body .main > .topic-shell > .topic-list .pattern-topic:hover:not(.active){
   background:rgba(118,118,128,.22);
   color:#f5f5f7;
-}
 
+}
 body .main > .topic-shell > .topic-list .topic-btn.active,
 body .main > .topic-shell > .topic-list .pattern-topic.active{
   background:#2c2c2e;
   color:#ffffff;
   font-weight:600;
-}
 
+}
 body.light .main > .topic-shell > .topic-list .topic-btn,
 body.light .main > .topic-shell > .topic-list .pattern-topic{
   color:#6e6e73;
-}
 
+}
 body.light .main > .topic-shell > .topic-list .topic-btn:hover:not(.active),
 body.light .main > .topic-shell > .topic-list .pattern-topic:hover:not(.active){
   background:rgba(118,118,128,.12);
   color:#1d1d1f;
-}
 
+}
 body.light .main > .topic-shell > .topic-list .topic-btn.active,
 body.light .main > .topic-shell > .topic-list .pattern-topic.active{
   background:#f2f2f7;
   color:#1d1d1f;
   font-weight:600;
-}
 
-/* nested level choosers (Sprechen/Schreiben, Vokabular groups) keep small pills */
-body .main > .topic-shell > .topic-list .buttons-row{
+}
+/* nested level choosers (Sprechen/Schreiben, Vokabular groups) keep small pills */ body .main > .topic-shell > .topic-list .buttons-row{
   display:flex;
   flex-wrap:wrap;
   gap:6px;
   padding:2px 8px 10px;
+
 }
-
-/* ---------- the content panel ---------- */
-
-body .main > .topic-shell > .detail#detail{
+/* ---------- the content panel ---------- */ body .main > .topic-shell > .detail#detail{
   min-height:320px;
   padding:28px 30px 30px;
   border:0;
@@ -173,38 +160,36 @@ body .main > .topic-shell > .detail#detail{
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
   scroll-margin-top:118px;
-}
 
+}
 body.light .main > .topic-shell > .detail#detail{
   background:#ffffff;
   box-shadow:0 10px 30px rgba(0,0,0,.34);
-}
 
+}
 body .main > .topic-shell > .detail#detail h2{
   margin:0 0 8px;
-}
 
+}
 body .main > .topic-shell > .detail#detail .lead{
   margin:0 0 12px;
   max-width:70ch;
   font-size:13px;
   line-height:1.55;
   color:#a1a1a6;
-}
 
+}
 body.light .main > .topic-shell > .detail#detail .lead{
   color:#6e6e73;
+
 }
-
-/* ---------- phones and small tablets ---------- */
-
-@media (max-width:880px){
+/* ---------- phones and small tablets ---------- */ @media (max-width:880px){
   body .main > .topic-shell{
     grid-template-columns:minmax(0,1fr);
     gap:14px;
     display:grid;
-  }
 
+  }
   body .main > .topic-shell:not(.welcome-only) > .topic-list{
     display:block;
     position:static;
@@ -215,19 +200,19 @@ body.light .main > .topic-shell > .detail#detail .lead{
     border-radius:24px;
     max-height:none;
     overflow:visible;
-  }
 
+  }
   body .main > .topic-shell > .topic-list > .side-head{
     align-items:center;
     padding:0 6px 8px 0;
-  }
 
+  }
   body .main > .topic-shell > .topic-list .side-head > .side-label,
   body .main > .topic-shell > .topic-list .side-head > .topic-label,
   body .main > .topic-shell > .topic-list .side-head > .pattern-label{
     padding:0 0 0 12px;
-  }
 
+  }
   body .main > .topic-shell > .topic-list > .side-head > .side-toggle{
     display:grid;
     place-items:center;
@@ -239,33 +224,31 @@ body.light .main > .topic-shell > .detail#detail .lead{
     border-radius:50%;
     background:rgba(118,118,128,.22);
     color:#a1a1a6;
-      font-size:14px;
+    font-size:14px;
     font-weight:400;
     line-height:1;
     cursor:pointer;
-  }
 
+  }
   body.light .main > .topic-shell > .topic-list > .side-head > .side-toggle{
     background:rgba(118,118,128,.12);
     color:#6e6e73;
-  }
 
+  }
   /* The slide: the list opens inside the card, from under the head. The height
      is measured by side-menu.js and animated, so it moves at the speed of the
-     content instead of jumping to a guessed max-height. */
-  body .main > .topic-shell > .topic-list > .side-body{
+     content instead of jumping to a guessed max-height. */ body .main > .topic-shell > .topic-list > .side-body{
     overflow:hidden;
     height:0;
     opacity:0;
-    transition:height .34s cubic-bezier(.32,.72,0,1),
-               opacity .24s ease;
+    transition:height .34s cubic-bezier(.32,.72,0,1),opacity .24s ease;
     will-change:height;
-  }
 
+  }
   body .main > .topic-shell > .topic-list > .side-body.is-open{
     opacity:1;
-  }
 
+  }
   body .main > .topic-shell > .topic-list .topic-btn,
   body .main > .topic-shell > .topic-list .pattern-topic{
     min-height:38px;
@@ -273,17 +256,17 @@ body.light .main > .topic-shell > .detail#detail .lead{
     border-radius:11px;
     font-size:13px;
     font-weight:400;
-  }
 
+  }
   body .main > .topic-shell > .detail#detail{
     padding:22px 18px 24px;
     border-radius:24px;
     scroll-margin-top:112px;
+
   }
 
 }
-
-/* the Magazine's desk dot needs its own right gutter on top of the item padding */
-body .main > .topic-shell > .topic-list .topic-btn[data-mz]{
+/* the Magazine's desk dot needs its own right gutter on top of the item padding */ body .main > .topic-shell > .topic-list .topic-btn[data-mz]{
   padding-right:28px;
+
 }

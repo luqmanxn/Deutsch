@@ -98,6 +98,20 @@ write. A shared token is the real fix.
    all behave as before.
 5. Local HTTP: all pages `200`, missing path `404`, API rules as listed above.
 
+## 6. CSS structure for future work
+
+- `CSS-GUIDE.md` is the new reference: the one rule (no `!important`), how to
+  change a value, how to win a conflict with weight instead of force, the load
+  order of every page, and which sheet owns which part.
+- Every one of the 39 CSS files now starts with a header: the file path, what it
+  owns, and what to change there.
+- Six sheets were single lines of up to 14,900 characters. All 39 sheets are
+  now one declaration per line, two-space indent, long selector lists split.
+  The formatter proves it changed no token.
+- `tools/csscheck.py` fails the build if `!important` comes back, if a file loses
+  its header, or if a line passes 320 characters.
+- `tools/cssfmt.py` re-indents a sheet and proves the token stream is unchanged.
+
 ## Open items (not changed)
 
 - Interface language is mixed: home buttons "Start Learning" / "Instructions",

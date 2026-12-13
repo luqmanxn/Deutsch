@@ -1,73 +1,311 @@
-.top-area{
+/* ==========================================================================
+   Thema/css/04-polish.css
+   Layer 04 of the Thema stack — owns: the level bar and the translation section.
+   Change here for: level-bar spacing, light level buttons, translation cards.
+   Page order and the one rule: see CSS-GUIDE.md. Nothing is forced here.
+   ========================================================================== */ .top-area{
   background:transparent;
   border:0;
   box-shadow:none;
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
   padding:8px 0;
-}.top-area .container{background:transparent;border:0;box-shadow:none}body.light .sprechen-level-btn, body.light .schreiben-level-btn{
+
+}
+.top-area .container{
+  background:transparent;
+  border:0;
+  box-shadow:none
+}
+body.light .sprechen-level-btn,body.light .schreiben-level-btn{
   border:1px solid rgba(0,0,0,.10);
   border-radius:999px;
   box-shadow:none;
-}body.light .sprechen-level-btn.active, body.light .schreiben-level-btn.active{
+
+}
+body.light .sprechen-level-btn.active,body.light .schreiben-level-btn.active{
   background:#000;
   border-color:#000;
   color:#fff;
   box-shadow:none;
-}.section.translation-section{
+
+}
+.section.translation-section{
   padding-left:0;
   padding-right:0;
   background:transparent;
   border:0;
   box-shadow:none;
   border-radius:0;
-}.section.translation-section .section-title{
+
+}
+.section.translation-section .section-title{
   border-bottom:0;
   padding-bottom:8px;
   margin-bottom:10px;
-}.section.translation-section .table-wrap{
+
+}
+.section.translation-section .table-wrap{
   border:1px solid rgba(255,255,255,.10);
   border-radius:16px;
   background:rgba(255,255,255,.025);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
-}body.light .section.translation-section .table-wrap{
+
+}
+body.light .section.translation-section .table-wrap{
   border-color:rgba(0,0,0,.08);
   background:rgba(255,255,255,.58);
   box-shadow:none;
-}.detail .speaking-section, .detail .speaking-meta, .detail .speaking-quote, .detail .speaking-success, .detail .schreiben-guide, .detail .schreiben-exam-part, .detail .instruction-card, .detail .instruction-note, .detail .welcome-box, .detail .welcome-main, .detail .lesson-translation, .detail .cafe-block, .detail .cafe-exercises .cafe-exercise-card, .detail .listening-card, .detail .exercise-panel, .detail .sprechen-recorder-main{
+
+}
+.detail .speaking-section,
+.detail .speaking-meta,
+.detail .speaking-quote,
+.detail .speaking-success,
+.detail .schreiben-guide,
+.detail .schreiben-exam-part,
+.detail .instruction-card,
+.detail .instruction-note,
+.detail .welcome-box,
+.detail .welcome-main,
+.detail .lesson-translation,
+.detail .cafe-block,
+.detail .cafe-exercises .cafe-exercise-card,
+.detail .listening-card,
+.detail .exercise-panel,
+.detail .sprechen-recorder-main{
   background:transparent;
   border:0;
   box-shadow:none;
-}.detail .speaking-section, .detail .schreiben-guide, .detail .schreiben-exam-part, .detail .instruction-card, .detail .instruction-note, .detail .listening-card, .detail .sprechen-recorder-main{
+
+}
+.detail .speaking-section,
+.detail .schreiben-guide,
+.detail .schreiben-exam-part,
+.detail .instruction-card,
+.detail .instruction-note,
+.detail .listening-card,
+.detail .sprechen-recorder-main{
   padding-left:0;
   padding-right:0;
-}.detail .speaking-section + .speaking-section, .detail .schreiben-exam-part + .schreiben-exam-part{
+
+}
+.detail .speaking-section + .speaking-section,.detail .schreiben-exam-part + .schreiben-exam-part{
   border-top:1px solid var(--line);
   padding-top:16px;
-}.detail .schreiben-page, .detail .schreiben-guide, .detail .schreiben-exam-grid, .detail .schreiben-exam-part, .detail .schreiben-feedback, .detail .schreiben-exam-head{
+
+}
+.detail .schreiben-page,
+.detail .schreiben-guide,
+.detail .schreiben-exam-grid,
+.detail .schreiben-exam-part,
+.detail .schreiben-feedback,
+.detail .schreiben-exam-head{
   background:transparent;
   border:0;
   box-shadow:none;
-}.detail .schreiben-guide, .detail .schreiben-exam-part{
+
+}
+.detail .schreiben-guide,.detail .schreiben-exam-part{
   padding-left:0;
   padding-right:0;
   padding-top:10px;
   padding-bottom:10px;
-}.detail .schreiben-exam-part + .schreiben-exam-part{
+
+}
+.detail .schreiben-exam-part + .schreiben-exam-part{
   border-top:0;
-}.detail .schreiben-editor-wrap{
+
+}
+.detail .schreiben-editor-wrap{
   background:transparent;
   border:0;
   box-shadow:none;
-}.detail .schreiben-toolbar-actions{
+
+}
+.detail .schreiben-toolbar-actions{
   background:transparent;
   border:0;
-}.detail .schreiben-guide h3, .detail .schreiben-guide p, .detail .schreiben-exam-part h3, .detail .schreiben-exam-part p{
+
+}
+.detail .schreiben-guide h3,
+.detail .schreiben-guide p,
+.detail .schreiben-exam-part h3,
+.detail .schreiben-exam-part p{
   background:transparent;
   border:0;
   box-shadow:none;
-}.detail .schreiben-feedback{
+
+}
+.detail .schreiben-feedback{
   border-top:0;
   padding-top:8px;
-}.sound-word{display:inline;cursor:pointer;color:inherit;text-decoration:none;background:transparent;border:0;padding:0;margin:0;font:inherit}.sound-word:hover{background:transparent;color:inherit}.term-link{position:relative;display:inline;color:inherit;font-weight:400;border-bottom:1px dotted rgba(255,255,255,.58);cursor:pointer;text-decoration:none;background:transparent}.term-link:hover{color:inherit;background:transparent}.term-link:focus, .term-link:focus-visible{outline:none;box-shadow:none}.term-tip{position:absolute;left:0;bottom:calc(100% + 8px);z-index:30;min-width:150px;max-width:320px;padding:7px 9px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:#111;color:#fff;font-size:11px;line-height:1.4;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.24);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .16s ease,transform .16s ease}.term-link:hover .term-tip{opacity:1;transform:translateY(0)}body.light .term-link{border-bottom-color:rgba(20,24,35,.38)}body.light .term-tip{background:#fff;color:#111;border-color:#bbb}.thema-heading{font-size:25px;line-height:1.18;margin:30px 0 14px}.thema-subheading{font-size:19px;line-height:1.3;margin:28px 0 13px}.thema-heading + p, .thema-subheading + p{margin-top:0}.thema-reader > p{margin:0 0 22px}.thema-reader > .cafe-reading-list{margin:0 0 22px}.thema-section-title{margin-top:34px;margin-bottom:18px}.thema-grammar-compact{margin:0 0 24px;padding:0}.thema-grammar-compact .thema-grammar-row{display:grid;grid-template-columns:minmax(145px,.8fr) minmax(0,1.8fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.55}.thema-grammar-compact .thema-grammar-row:last-child{border-bottom:0}.thema-grammar-compact strong{color:var(--text);font-weight:750}body.light .thema-grammar-compact .thema-grammar-row{border-bottom-color:rgba(20,24,35,.08)}
-@media(max-width:620px){.thema-heading{font-size:23px}.thema-subheading{font-size:18px}.thema-grammar-compact .thema-grammar-row{grid-template-columns:1fr;gap:3px}}.speaking-section td, .dialogue-table td{cursor:pointer}.dialogue-table th{position:relative;padding-right:42px}.dialogue-translate-btn{position:absolute;top:7px;right:7px;border:0;background:transparent;color:inherit;opacity:.46;font-size:10px;font-weight:600;padding:2px 4px;cursor:pointer;line-height:1;border-radius:5px}.dialogue-translate-btn:hover{opacity:.78;background:rgba(255,255,255,.07)}body.light .dialogue-translate-btn:hover{background:rgba(0,0,0,.05)}.dialogue-translation{display:none;margin-top:5px;color:var(--muted);font-size:10.5px;line-height:1.45;font-weight:400;font-style:normal;opacity:.72}.dialogue-table.show-translations .dialogue-translation{display:block}
+
+}
+.sound-word{
+  display:inline;
+  cursor:pointer;
+  color:inherit;
+  text-decoration:none;
+  background:transparent;
+  border:0;
+  padding:0;
+  margin:0;
+  font:inherit
+}
+.sound-word:hover{
+  background:transparent;
+  color:inherit
+}
+.term-link{
+  position:relative;
+  display:inline;
+  color:inherit;
+  font-weight:400;
+  border-bottom:1px dotted rgba(255,255,255,.58);
+  cursor:pointer;
+  text-decoration:none;
+  background:transparent
+}
+.term-link:hover{
+  color:inherit;
+  background:transparent
+}
+.term-link:focus,.term-link:focus-visible{
+  outline:none;
+  box-shadow:none
+}
+.term-tip{
+  position:absolute;
+  left:0;
+  bottom:calc(100% + 8px);
+  z-index:30;
+  min-width:150px;
+  max-width:320px;
+  padding:7px 9px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:8px;
+  background:#111;
+  color:#fff;
+  font-size:11px;
+  line-height:1.4;
+  font-weight:500;
+  box-shadow:0 12px 30px rgba(0,0,0,.24);
+  opacity:0;
+  transform:translateY(4px);
+  pointer-events:none;
+  transition:opacity .16s ease,transform .16s ease
+}
+.term-link:hover .term-tip{
+  opacity:1;
+  transform:translateY(0)
+}
+body.light .term-link{
+  border-bottom-color:rgba(20,24,35,.38)
+}
+body.light .term-tip{
+  background:#fff;
+  color:#111;
+  border-color:#bbb
+}
+.thema-heading{
+  font-size:25px;
+  line-height:1.18;
+  margin:30px 0 14px
+}
+.thema-subheading{
+  font-size:19px;
+  line-height:1.3;
+  margin:28px 0 13px
+}
+.thema-heading + p,.thema-subheading + p{
+  margin-top:0
+}
+.thema-reader > p{
+  margin:0 0 22px
+}
+.thema-reader > .cafe-reading-list{
+  margin:0 0 22px
+}
+.thema-section-title{
+  margin-top:34px;
+  margin-bottom:18px
+}
+.thema-grammar-compact{
+  margin:0 0 24px;
+  padding:0
+}
+.thema-grammar-compact .thema-grammar-row{
+  display:grid;
+  grid-template-columns:minmax(145px,.8fr) minmax(0,1.8fr);
+  gap:14px;
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12.5px;
+  line-height:1.55
+}
+.thema-grammar-compact .thema-grammar-row:last-child{
+  border-bottom:0
+}
+.thema-grammar-compact strong{
+  color:var(--text);
+  font-weight:750
+}
+body.light .thema-grammar-compact .thema-grammar-row{
+  border-bottom-color:rgba(20,24,35,.08)
+}
+@media(max-width:620px){
+  .thema-heading{
+    font-size:23px
+  }
+  .thema-subheading{
+    font-size:18px
+  }
+  .thema-grammar-compact .thema-grammar-row{
+    grid-template-columns:1fr;
+    gap:3px
+  }
+
+}
+.speaking-section td,.dialogue-table td{
+  cursor:pointer
+}
+.dialogue-table th{
+  position:relative;
+  padding-right:42px
+}
+.dialogue-translate-btn{
+  position:absolute;
+  top:7px;
+  right:7px;
+  border:0;
+  background:transparent;
+  color:inherit;
+  opacity:.46;
+  font-size:10px;
+  font-weight:600;
+  padding:2px 4px;
+  cursor:pointer;
+  line-height:1;
+  border-radius:5px
+}
+.dialogue-translate-btn:hover{
+  opacity:.78;
+  background:rgba(255,255,255,.07)
+}
+body.light .dialogue-translate-btn:hover{
+  background:rgba(0,0,0,.05)
+}
+.dialogue-translation{
+  display:none;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:10.5px;
+  line-height:1.45;
+  font-weight:400;
+  font-style:normal;
+  opacity:.72
+}
+.dialogue-table.show-translations .dialogue-translation{
+  display:block
+}

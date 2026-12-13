@@ -1,14 +1,73 @@
-.case-block, .time-block, .grammar-box, .case-focus-box, .case-ending-box, .case-example-box, .topic-card, .table-wrap{
+/* ==========================================================================
+   Pattern/css/13-nav-exact.css
+   Layer 13 of the Pattern stack — owns: exact metrics for the case, time and grammar tables.
+   Change here for: table paddings and column widths.
+   Page order and the one rule: see CSS-GUIDE.md. Nothing is forced here.
+   ========================================================================== */ .case-block,
+   .time-block,
+   .grammar-box,
+   .case-focus-box,
+   .case-ending-box,
+   .case-example-box,
+   .topic-card,
+   .table-wrap{
   min-width:0;
   max-width:100%;
   overflow-x:hidden;
   overflow-y:visible;
-}.case-table, .time-table, .grammar-table, .case-focus-table, .mini-table, .ending-table, .similar-table, .cinema-table, .bank-table, .verb-table, .verb-cinema-table, .other-guide-table, .adj-reference-table, .cheat-left-table, .cheat-mini-table{
+
+}
+.case-table,
+.time-table,
+.grammar-table,
+.case-focus-table,
+.mini-table,
+.ending-table,
+.similar-table,
+.cinema-table,
+.bank-table,
+.verb-table,
+.verb-cinema-table,
+.other-guide-table,
+.adj-reference-table,
+.cheat-left-table,
+.cheat-mini-table{
   width:100%;
   min-width:0;
   max-width:100%;
   table-layout:fixed;
-}.case-table th, .case-table td, .time-table th, .time-table td, .grammar-table th, .grammar-table td, .case-focus-table th, .case-focus-table td, .mini-table th, .mini-table td, .ending-table th, .ending-table td, .similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .bank-table th, .bank-table td, .verb-table th, .verb-table td, .verb-cinema-table th, .verb-cinema-table td, .other-guide-table th, .other-guide-table td, .adj-reference-table th, .adj-reference-table td, .cheat-left-table th, .cheat-left-table td, .cheat-mini-table th, .cheat-mini-table td{
+
+}
+.case-table th,
+.case-table td,
+.time-table th,
+.time-table td,
+.grammar-table th,
+.grammar-table td,
+.case-focus-table th,
+.case-focus-table td,
+.mini-table th,
+.mini-table td,
+.ending-table th,
+.ending-table td,
+.similar-table th,
+.similar-table td,
+.cinema-table th,
+.cinema-table td,
+.bank-table th,
+.bank-table td,
+.verb-table th,
+.verb-table td,
+.verb-cinema-table th,
+.verb-cinema-table td,
+.other-guide-table th,
+.other-guide-table td,
+.adj-reference-table th,
+.adj-reference-table td,
+.cheat-left-table th,
+.cheat-left-table td,
+.cheat-mini-table th,
+.cheat-mini-table td{
   white-space:normal;
   word-break:normal;
   overflow-wrap:break-word;
@@ -16,15 +75,97 @@
   padding:9px 9px;
   line-height:1.35;
   vertical-align:middle;
-}.case-table th, .time-table th, .grammar-table th, .case-focus-table th, .mini-table th, .ending-table th, .similar-table th, .cinema-table th, .bank-table th, .verb-table th, .verb-cinema-table th, .other-guide-table th, .adj-reference-table th, .cheat-left-table th, .cheat-mini-table th{
+
+}
+.case-table th,
+.time-table th,
+.grammar-table th,
+.case-focus-table th,
+.mini-table th,
+.ending-table th,
+.similar-table th,
+.cinema-table th,
+.bank-table th,
+.verb-table th,
+.verb-cinema-table th,
+.other-guide-table th,
+.adj-reference-table th,
+.cheat-left-table th,
+.cheat-mini-table th{
   overflow-wrap:anywhere;
-}/* Slightly tighter fitting on smaller screens. */
-@media(max-width:900px){.case-table th, .case-table td, .time-table th, .time-table td, .grammar-table th, .grammar-table td, .case-focus-table th, .case-focus-table td, .mini-table th, .mini-table td, .ending-table th, .ending-table td, .similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .bank-table th, .bank-table td, .verb-table th, .verb-table td, .verb-cinema-table th, .verb-cinema-table td, .other-guide-table th, .other-guide-table td, .adj-reference-table th, .adj-reference-table td, .cheat-left-table th, .cheat-left-table td, .cheat-mini-table th, .cheat-mini-table td{
+
+}
+/* Slightly tighter fitting on smaller screens. */ @media(max-width:900px){
+  .case-table th,
+  .case-table td,
+  .time-table th,
+  .time-table td,
+  .grammar-table th,
+  .grammar-table td,
+  .case-focus-table th,
+  .case-focus-table td,
+  .mini-table th,
+  .mini-table td,
+  .ending-table th,
+  .ending-table td,
+  .similar-table th,
+  .similar-table td,
+  .cinema-table th,
+  .cinema-table td,
+  .bank-table th,
+  .bank-table td,
+  .verb-table th,
+  .verb-table td,
+  .verb-cinema-table th,
+  .verb-cinema-table td,
+  .other-guide-table th,
+  .other-guide-table td,
+  .adj-reference-table th,
+  .adj-reference-table td,
+  .cheat-left-table th,
+  .cheat-left-table td,
+  .cheat-mini-table th,
+  .cheat-mini-table td{
     padding:8px 7px;
     font-size:11.5px;
-  }}
 
-@media(max-width:620px){.case-table th, .case-table td, .time-table th, .time-table td, .grammar-table th, .grammar-table td, .case-focus-table th, .case-focus-table td, .mini-table th, .mini-table td, .ending-table th, .ending-table td, .similar-table th, .similar-table td, .cinema-table th, .cinema-table td, .bank-table th, .bank-table td, .verb-table th, .verb-table td, .verb-cinema-table th, .verb-cinema-table td, .other-guide-table th, .other-guide-table td, .adj-reference-table th, .adj-reference-table td, .cheat-left-table th, .cheat-left-table td, .cheat-mini-table th, .cheat-mini-table td{
+  }
+
+}
+@media(max-width:620px){
+  .case-table th,
+  .case-table td,
+  .time-table th,
+  .time-table td,
+  .grammar-table th,
+  .grammar-table td,
+  .case-focus-table th,
+  .case-focus-table td,
+  .mini-table th,
+  .mini-table td,
+  .ending-table th,
+  .ending-table td,
+  .similar-table th,
+  .similar-table td,
+  .cinema-table th,
+  .cinema-table td,
+  .bank-table th,
+  .bank-table td,
+  .verb-table th,
+  .verb-table td,
+  .verb-cinema-table th,
+  .verb-cinema-table td,
+  .other-guide-table th,
+  .other-guide-table td,
+  .adj-reference-table th,
+  .adj-reference-table td,
+  .cheat-left-table th,
+  .cheat-left-table td,
+  .cheat-mini-table th,
+  .cheat-mini-table td{
     padding:7px 5px;
     font-size:10.5px;
-  }}
+
+  }
+
+}

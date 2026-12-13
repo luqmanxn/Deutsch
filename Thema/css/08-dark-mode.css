@@ -1,25 +1,281 @@
-/* ---- id="tts-highlight" ---- */
-/* The word being read aloud changes colour only (no background), with a smooth fade.
+/* ==========================================================================
+   Thema/css/08-dark-mode.css
+   Layer 08 of the Thema stack - owns: the dark theme and the read-aloud
+   highlight colours.
+   Change here for: dark colours, the spoken-word highlight.
+   Page order and the one rule: see CSS-GUIDE.md. Nothing is forced here.
+   ========================================================================== */ /* ---- id="tts-highlight" ---- */ /* The word being read aloud changes colour only (no background), with a smooth fade.
    --tts-c fades the spoken word to the accent colour while --tts-o fades the word just
-   finished back to the normal text colour (see engine). */
-@property --tts-c{syntax:'<color>';inherits:true;initial-value:#4aa3ff}
-@property --tts-o{syntax:'<color>';inherits:true;initial-value:#4aa3ff}
-@property --tts-h{syntax:'<color>';inherits:true;initial-value:#4aa3ff}
-@property --tts-s{syntax:'<color>';inherits:true;initial-value:#4aa3ff}:root{--tts-accent:#4aa3ff;--tts-paused:#ff7a72}body.light{--tts-accent:#007aff;--tts-paused:#e0524b}[data-tts-fade], [data-tts-t]{transition:--tts-c .18s cubic-bezier(.32,.72,0,1),--tts-o .30s ease-out,--tts-h .25s ease-out,--tts-s .25s ease-out}::highlight(tts-word){color:var(--tts-c)}::highlight(tts-word-paused){color:var(--tts-c)}::highlight(tts-word-out){color:var(--tts-o)}::highlight(tts-hover){color:var(--tts-h)}::highlight(tts-selected){color:var(--tts-s)}.tts-hover-el, .tts-selected-el{color:var(--tts-accent);transition:color .25s ease}#tts-fallback-layer{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:40}.tts-fallback-box{position:absolute;border-radius:2px;background:var(--tts-accent);opacity:.9;animation:tts-in .3s ease-out}.tts-fallback-box.paused{background:var(--tts-paused);opacity:.8}
-@keyframes tts-in{from{opacity:0}to{opacity:.9}}html:not(:has(body.light)){background:#000}body:not(.light){
+   finished back to the normal text colour (see engine). */ @property --tts-c{
+  syntax:'<color>';
+  inherits:true;
+  initial-value:#4aa3ff
+}
+@property --tts-o{
+  syntax:'<color>';
+  inherits:true;
+  initial-value:#4aa3ff
+}
+@property --tts-h{
+  syntax:'<color>';
+  inherits:true;
+  initial-value:#4aa3ff
+}
+@property --tts-s{
+  syntax:'<color>';
+  inherits:true;
+  initial-value:#4aa3ff
+}
+:root{
+  --tts-accent:#4aa3ff;
+  --tts-paused:#ff7a72
+}
+body.light{
+  --tts-accent:#007aff;
+  --tts-paused:#e0524b
+}
+[data-tts-fade],[data-tts-t]{
+  transition:--tts-c .18s cubic-bezier(.32,.72,0,1),--tts-o .30s ease-out,--tts-h .25s ease-out,--tts-s .25s ease-out
+}
+::highlight(tts-word){
+  color:var(--tts-c)
+}
+::highlight(tts-word-paused){
+  color:var(--tts-c)
+}
+::highlight(tts-word-out){
+  color:var(--tts-o)
+}
+::highlight(tts-hover){
+  color:var(--tts-h)
+}
+::highlight(tts-selected){
+  color:var(--tts-s)
+}
+.tts-hover-el,.tts-selected-el{
+  color:var(--tts-accent);
+  transition:color .25s ease
+}
+#tts-fallback-layer{
+  position:absolute;
+  left:0;
+  top:0;
+  width:0;
+  height:0;
+  pointer-events:none;
+  z-index:40
+}
+.tts-fallback-box{
+  position:absolute;
+  border-radius:2px;
+  background:var(--tts-accent);
+  opacity:.9;
+  animation:tts-in .3s ease-out
+}
+.tts-fallback-box.paused{
+  background:var(--tts-paused);
+  opacity:.8
+}
+@keyframes tts-in{
+  from{
+    opacity:0
+  }
+  to{
+    opacity:.9
+  }
+
+}
+html:not(:has(body.light)){
+  background:#000
+}
+body:not(.light){
   --bg:#000;
-  --panel:#1c1c1e;--panel-strong:#2c2c2e;--panel-soft:rgba(118,118,128,.16);
-  --glass-border:transparent;--glass-border-soft:transparent;--glass-highlight:transparent;
+  --panel:#1c1c1e;
+  --panel-strong:#2c2c2e;
+  --panel-soft:rgba(118,118,128,.16);
+  --glass-border:transparent;
+  --glass-border-soft:transparent;
+  --glass-highlight:transparent;
   --line:rgba(84,84,88,.45);
-  --text:#fff;--text-soft:rgba(235,235,245,.88);--muted:rgba(235,235,245,.6);--dim:rgba(235,235,245,.38);
-  --shadow:none;--shadow-soft:none;
-  --soft-panel:#2c2c2e;--soft-panel-hover:#3a3a3c;
-  --hover-bg:rgba(118,118,128,.3);--hover-fg:#fff;--hover-border:transparent;
-  --ios-blue:#0a84ff;--ios-fill:rgba(118,118,128,.24);--ios-fill-hover:rgba(118,118,128,.36);
+  --text:#fff;
+  --text-soft:rgba(235,235,245,.88);
+  --muted:rgba(235,235,245,.6);
+  --dim:rgba(235,235,245,.38);
+  --shadow:none;
+  --shadow-soft:none;
+  --soft-panel:#2c2c2e;
+  --soft-panel-hover:#3a3a3c;
+  --hover-bg:rgba(118,118,128,.3);
+  --hover-fg:#fff;
+  --hover-border:transparent;
+  --ios-blue:#0a84ff;
+  --ios-fill:rgba(118,118,128,.24);
+  --ios-fill-hover:rgba(118,118,128,.36);
   --ios-spring:cubic-bezier(.32,.72,0,1);
   background:#000;
-}body:not(.light) #hero{background:none}body:not(.light) #hero h1, body:not(.light) #hero h1 span{text-shadow:none;filter:none}body:not(.light) .topic-list, body:not(.light) .detail{background:#1c1c1e;border:0;border-radius:26px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}body:not(.light) .section{background:transparent;border:0;box-shadow:none}body:not(.light) .section-title{border-bottom-color:rgba(84,84,88,.5)}body:not(.light) .vocab-item, body:not(.light) .table-wrap, body:not(.light) .lesson-genre, body:not(.light) .b1-translation-panel, body:not(.light) .speaking-placeholder, body:not(.light) .a2-nav-card{background:#2c2c2e;border:0;box-shadow:none;border-radius:16px}body:not(.light) .lesson-genre{border-radius:14px}body:not(.light) .data-table th{background:rgba(118,118,128,.16)}body:not(.light) .data-table td, body:not(.light) .data-table th{border-bottom-color:rgba(84,84,88,.45)}body:not(.light) .reading-question{border-color:rgba(84,84,88,.45)}body:not(.light) .schreiben-editor{background:#2c2c2e;border:0;border-radius:16px}body:not(.light) .schreiben-editor:focus{outline:3px solid rgba(10,132,255,.55);outline-offset:0}body:not(.light) .term-tip{background:rgba(44,44,46,.94);border:0;box-shadow:0 8px 30px rgba(0,0,0,.5);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}body:not(.light) .sprechen-level-btn{background:var(--ios-fill);border:0;box-shadow:none;color:rgba(235,235,245,.72)}body:not(.light) .sprechen-level-btn:hover:not(.active){background:var(--ios-fill-hover);color:#fff}body:not(.light) .sprechen-level-btn.active{background:var(--ios-blue);color:#fff}body:not(.light) .topic-btn{background:transparent;border:0;box-shadow:none;color:rgba(235,235,245,.72)}body:not(.light) .topic-btn:hover:not(.active){background:rgba(118,118,128,.18);color:#fff}body:not(.light) .topic-btn.active{background:rgba(10,132,255,.22);color:#fff;font-weight:600}body:not(.light) .topic-label{color:rgba(235,235,245,.38)}body:not(.light) .back, body:not(.light) .b1-translation-toggle, body:not(.light) .schreiben-download, body:not(.light) .schreiben-feedback-btn, body:not(.light) .lesson-translate-btn, body:not(.light) .reading-option:not(.correct):not(.wrong){background:var(--ios-fill);border:0;box-shadow:none;color:#fff}body:not(.light) .back:hover, body:not(.light) .b1-translation-toggle:hover, body:not(.light) .schreiben-download:hover, body:not(.light) .schreiben-feedback-btn:hover, body:not(.light) .lesson-translate-btn:hover, body:not(.light) .reading-option:hover:not(:disabled):not(.correct):not(.wrong){background:var(--ios-fill-hover);color:#fff}body:not(.light) .reading-option.correct{background:rgba(48,209,88,.18);border:0;color:#30d158}body:not(.light) .reading-option.wrong{background:rgba(255,69,58,.18);border:0;color:#ff453a}body:not(.light) .listening-play{background:var(--ios-blue);color:#fff;border:0}body:not(.light) .a2-nav-card:hover:not(.active){background:#3a3a3c}body:not(.light) .a2-nav-card.active{background:rgba(10,132,255,.22)}body:not(.light) .vocab-item:hover{background:#3a3a3c}body:not(.light) :is(.pill,.sprechen-level-btn,.topic-btn,.back,.b1-translation-toggle,.schreiben-download,.schreiben-feedback-btn,.lesson-translate-btn,.reading-option,.listening-play,.a2-nav-card,.theme-toggle,.vocab-item,.sprechen-record-btn,.sprechen-audio-play){
+
+}
+body:not(.light) #hero{
+  background:none
+}
+body:not(.light) #hero h1,body:not(.light) #hero h1 span{
+  text-shadow:none;
+  filter:none
+}
+body:not(.light) .topic-list,body:not(.light) .detail{
+  background:#1c1c1e;
+  border:0;
+  border-radius:26px;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none
+}
+body:not(.light) .section{
+  background:transparent;
+  border:0;
+  box-shadow:none
+}
+body:not(.light) .section-title{
+  border-bottom-color:rgba(84,84,88,.5)
+}
+body:not(.light) .vocab-item,
+body:not(.light) .table-wrap,
+body:not(.light) .lesson-genre,
+body:not(.light) .b1-translation-panel,
+body:not(.light) .speaking-placeholder,
+body:not(.light) .a2-nav-card{
+  background:#2c2c2e;
+  border:0;
+  box-shadow:none;
+  border-radius:16px
+}
+body:not(.light) .lesson-genre{
+  border-radius:14px
+}
+body:not(.light) .data-table th{
+  background:rgba(118,118,128,.16)
+}
+body:not(.light) .data-table td,body:not(.light) .data-table th{
+  border-bottom-color:rgba(84,84,88,.45)
+}
+body:not(.light) .reading-question{
+  border-color:rgba(84,84,88,.45)
+}
+body:not(.light) .schreiben-editor{
+  background:#2c2c2e;
+  border:0;
+  border-radius:16px
+}
+body:not(.light) .schreiben-editor:focus{
+  outline:3px solid rgba(10,132,255,.55);
+  outline-offset:0
+}
+body:not(.light) .term-tip{
+  background:rgba(44,44,46,.94);
+  border:0;
+  box-shadow:0 8px 30px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px)
+}
+body:not(.light) .sprechen-level-btn{
+  background:var(--ios-fill);
+  border:0;
+  box-shadow:none;
+  color:rgba(235,235,245,.72)
+}
+body:not(.light) .sprechen-level-btn:hover:not(.active){
+  background:var(--ios-fill-hover);
+  color:#fff
+}
+body:not(.light) .sprechen-level-btn.active{
+  background:var(--ios-blue);
+  color:#fff
+}
+body:not(.light) .topic-btn{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  color:rgba(235,235,245,.72)
+}
+body:not(.light) .topic-btn:hover:not(.active){
+  background:rgba(118,118,128,.18);
+  color:#fff
+}
+body:not(.light) .topic-btn.active{
+  background:rgba(10,132,255,.22);
+  color:#fff;
+  font-weight:600
+}
+body:not(.light) .topic-label{
+  color:rgba(235,235,245,.38)
+}
+body:not(.light) .back,
+body:not(.light) .b1-translation-toggle,
+body:not(.light) .schreiben-download,
+body:not(.light) .schreiben-feedback-btn,
+body:not(.light) .lesson-translate-btn,
+body:not(.light) .reading-option:not(.correct):not(.wrong){
+  background:var(--ios-fill);
+  border:0;
+  box-shadow:none;
+  color:#fff
+}
+body:not(.light) .back:hover,
+body:not(.light) .b1-translation-toggle:hover,
+body:not(.light) .schreiben-download:hover,
+body:not(.light) .schreiben-feedback-btn:hover,
+body:not(.light) .lesson-translate-btn:hover,
+body:not(.light) .reading-option:hover:not(:disabled):not(.correct):not(.wrong){
+  background:var(--ios-fill-hover);
+  color:#fff
+}
+body:not(.light) .reading-option.correct{
+  background:rgba(48,209,88,.18);
+  border:0;
+  color:#30d158
+}
+body:not(.light) .reading-option.wrong{
+  background:rgba(255,69,58,.18);
+  border:0;
+  color:#ff453a
+}
+body:not(.light) .listening-play{
+  background:var(--ios-blue);
+  color:#fff;
+  border:0
+}
+body:not(.light) .a2-nav-card:hover:not(.active){
+  background:#3a3a3c
+}
+body:not(.light) .a2-nav-card.active{
+  background:rgba(10,132,255,.22)
+}
+body:not(.light) .vocab-item:hover{
+  background:#3a3a3c
+}
+body:not(.light) :is(.pill,.sprechen-level-btn,.topic-btn,.back,.b1-translation-toggle,.schreiben-download,.schreiben-feedback-btn,.lesson-translate-btn,.reading-option,.listening-play,.a2-nav-card,.theme-toggle,.vocab-item,.sprechen-record-btn,.sprechen-audio-play){
   transition:transform .5s var(--ios-spring),background-color .25s ease,color .25s ease,opacity .25s ease;
   -webkit-tap-highlight-color:transparent;
-}body:not(.light) :is(.pill,.sprechen-level-btn,.topic-btn,.back,.b1-translation-toggle,.schreiben-download,.schreiben-feedback-btn,.lesson-translate-btn,.reading-option,.listening-play,.a2-nav-card,.theme-toggle,.vocab-item,.sprechen-record-btn,.sprechen-audio-play):hover{transform:none}body:not(.light) :is(.pill,.sprechen-level-btn,.back,.b1-translation-toggle,.schreiben-download,.schreiben-feedback-btn,.lesson-translate-btn,.reading-option,.listening-play,.theme-toggle,.sprechen-record-btn,.sprechen-audio-play):active{transform:scale(.95);transition-duration:.12s,.12s,.12s,.12s}body:not(.light) :is(.topic-btn,.a2-nav-card,.vocab-item):active{transform:scale(.98);transition-duration:.12s,.12s,.12s,.12s}body:not(.light) :is(button,.topic-btn,.pill):focus-visible{outline:3px solid rgba(10,132,255,.6);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){body:not(.light) *{transition-duration:.01ms}}
+
+}
+body:not(.light) :is(.pill,.sprechen-level-btn,.topic-btn,.back,.b1-translation-toggle,.schreiben-download,.schreiben-feedback-btn,.lesson-translate-btn,.reading-option,.listening-play,.a2-nav-card,.theme-toggle,.vocab-item,.sprechen-record-btn,.sprechen-audio-play):hover{
+  transform:none
+}
+body:not(.light) :is(.pill,.sprechen-level-btn,.back,.b1-translation-toggle,.schreiben-download,.schreiben-feedback-btn,.lesson-translate-btn,.reading-option,.listening-play,.theme-toggle,.sprechen-record-btn,.sprechen-audio-play):active{
+  transform:scale(.95);
+  transition-duration:.12s,.12s,.12s,.12s
+}
+body:not(.light) :is(.topic-btn,.a2-nav-card,.vocab-item):active{
+  transform:scale(.98);
+  transition-duration:.12s,.12s,.12s,.12s
+}
+body:not(.light) :is(button,.topic-btn,.pill):focus-visible{
+  outline:3px solid rgba(10,132,255,.6);
+  outline-offset:2px
+}
+@media (prefers-reduced-motion:reduce){
+  body:not(.light) *{
+    transition-duration:.01ms
+  }
+
+}

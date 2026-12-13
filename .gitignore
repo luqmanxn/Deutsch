@@ -1,6 +1,8 @@
 # Local development artefacts — not part of the published site.
 _backup/
-tools/
+tools/*
+!tools/csscheck.py
+!tools/cssfmt.py
 .cloud-attachments/
 .freebuff/
 
