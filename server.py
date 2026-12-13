@@ -711,6 +711,37 @@ def _rss_image(node, base=""):
             return cleaned
     return ""
 
+def _image_caption(page_html, image_url, base_url=""):
+    """Der Text, den die Quelle selbst zum Bild schreibt: og:image:alt zuerst,
+    dann die Bildunterschrift der <figure>, in der das Bild steht. Das ist die
+    ehrliche Beschreibung des Fotos — nie die Überschrift des Artikels."""
+    text = page_html or ""
+    for name in ("og:image:alt", "twitter:image:alt"):
+        for pattern in (
+            r"<meta[^>]+(?:property|name)=[\"']" + name + r"[\"'][^>]*content=[\"']([^\"']+)[\"']",
+            r"<meta[^>]+content=[\"']([^\"']+)[\"'][^>]*(?:property|name)=[\"']" + name + r"[\"']",
+        ):
+            match = re.search(pattern, text, re.I)
+            if match:
+                caption = clean_text(html.unescape(match.group(1)))
+                if caption:
+                    return caption[:220]
+
+    stem = urllib.parse.urlparse(image_url or "").path.rsplit("/", 1)[-1]
+    stem = re.sub(r"\.[a-z0-9]+$", "", stem, flags=re.I)
+    if stem and len(stem) > 6:
+        for figure in re.finditer(r"<figure[\s\S]*?</figure>", text, re.I):
+            block = figure.group(0)
+            if stem.lower() not in block.lower():
+                continue
+            caption = re.search(r"<figcaption[^>]*>([\s\S]*?)</figcaption>", block, re.I)
+            if caption:
+                words_only = clean_text(re.sub(r"<[^>]+>", " ", caption.group(1)))
+                if words_only:
+                    return words_only[:220]
+    return ""
+
+
 def _page_image(page_html, base_url):
     """Das Leitbild einer Artikelseite: og:image zuerst, dann das erste große
     Bild in der Geschichte. Gibt (Adresse, Bildunterschrift aus alt) zurück."""
@@ -726,7 +757,7 @@ def _page_image(page_html, base_url):
         if match:
             cleaned = _clean_img_url(match.group(1), base_url)
             if cleaned:
-                return cleaned, ""
+                return cleaned, _image_caption(text, cleaned, base_url)
     # Dann das erste ordentliche Bild im Textkörper, figure zuerst.
     for scope in (r"<figure[\s\S]*?</figure>", r"<article[\s\S]*?</article>", r"<main[\s\S]*?</main>"):
         block_match = re.search(scope, text, re.I)
@@ -743,7 +774,8 @@ def _page_image(page_html, base_url):
             if size and int(size.group(1)) < 300:
                 continue
             alt_match = re.search(r"alt=[\"']([^\"']*)[\"']", tag, re.I)
-            return cleaned, html.unescape(alt_match.group(1)) if alt_match else ""
+            alt_text = html.unescape(alt_match.group(1)) if alt_match else ""
+            return cleaned, alt_text or _image_caption(text, cleaned, base_url)
     return "", ""
 
 
@@ -1212,6 +1244,10 @@ def build_context(topic_key):
             "einmal versuchen.", 504, "no-headlines")
 
     sources = gather_sources(items)
+    # Die vollständigste Geschichte steht vorn: sie gibt dem Modell das meiste
+    # Material und stellt das Titelbild — so zeigt das Bild den Text, den der
+    # Leser zuerst sieht, und nicht den dünnsten Fund des Tages.
+    sources.sort(key=lambda page: page["words"], reverse=True)
     total = sum(page["words"] for page in sources)
     if len(sources) < 2 or total < 700:
         # Letzter Ausweg: die Feed-Zusammenfassungen, damit ein langsames Netz

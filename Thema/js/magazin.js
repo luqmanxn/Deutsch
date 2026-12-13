@@ -183,16 +183,25 @@
     /* Das echte Leitbild der Hauptquelle, direkt unter dem Vorspann. Es ist
        nie ein generiertes Bild und nie ein festes Bild: jede Ausgabe zeigt
        das Titelbild ihrer eigenen Quelle, mit Quellenangabe darunter. */
+    /* The alt text describes the picture itself (the source's own caption, or
+       a plain credit when the source gives none). The visible caption stays a
+       credit, the way a newspaper prints "Foto: dpa": the headline is never
+       repeated under a photo it does not explain. */
+    var altText = piece.image && (piece.image.alt || '').trim()
+      ? piece.image.alt.trim()
+      : 'Titelbild' + (piece.image && piece.image.source
+          ? ' von ' + piece.image.source : '');
+    var credit = piece.image && piece.image.source
+      ? 'Foto: ' + piece.image.source
+      : '';
     var image = piece.image && safeUrl(piece.image.url)
       ? '<figure class="mz-art">' +
-          '<img src="' + safeUrl(piece.image.url) + '" alt="' +
-          esc(piece.image.alt || piece.headline || '') +
+          '<img src="' + safeUrl(piece.image.url) + '" alt="' + esc(altText) +
           '" loading="lazy" referrerpolicy="no-referrer"' +
           ' onerror="this.closest(\'figure\').remove()">' +
-          '<figcaption>' + esc(piece.image.alt || piece.headline || '') +
-          (piece.image.source ? '<span class="mz-art-src">Foto: ' +
-            esc(piece.image.source) + '</span>' : '') +
-          '</figcaption></figure>'
+          (credit ? '<figcaption><span class="mz-art-src">' +
+            esc(credit) + '</span></figcaption>' : '') +
+          '</figure>'
       : '';
 
     /* The count, the level, the model and the key stay in the page for checks;
@@ -211,7 +220,11 @@
       '<p class="mz-kicker">' +
       esc(desk ? desk.name : '') + (desk ? ' · ' + esc(desk.kind) : '') +
       ' · ' + dayLabel() + '</p>' +
-      '<h3 class="mz-head">' + esc(piece.headline) + '</h3>' +
+      /* The headline is the play button for the whole article, exactly as a
+         story heading is in Verstehen: click it, the body is read aloud and
+         the spoken word is highlighted. Click a word in the body to hear it. */
+      '<h3 class="mz-head" role="button" tabindex="0" title="Ganzen Text anhören">' +
+        esc(piece.headline) + '</h3>' +
       (piece.dek ? '<p class="mz-dek">' + esc(piece.dek) + '</p>' : '') +
       image +
       '<div class="mz-text">' + body + '</div>' +

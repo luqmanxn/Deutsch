@@ -791,7 +791,7 @@ const TTSReader=(function(){
 
 // ---- What to read when a heading is clicked (same content rules as before, but taken from the live page) ----
 const TTS_ITEM_SKIP='.term-tip,.qa-en,.speaking-english,.lesson-vocab-note,.lesson-translation-title,.transcript-toggle,.listening-en,.dialogue-translation';
-const TTS_ROOT_EXCLUDE='h1,h2,h3,h4,h5,h6,.lesson-book-heading,.lesson-vocab-note,.back,.lesson-translation-title,.section-title,.speaking-section-title';
+const TTS_ROOT_EXCLUDE='h1,h2,h3,h4,h5,h6,.lesson-book-heading,.lesson-vocab-note,.back,.lesson-translation-title,.section-title,.speaking-section-title,.mz-kicker,.mz-dek,.mz-pull,.mz-art,.mz-src,.mz-data';
 const TTS_NATURAL_SELECTOR='p, li, .cafe-reading-list > div, .lesson-reader p, .story p, .lesson-translation > div:last-child';
 const ttsNeutral=el=>({el,voice:'N',pitch:1});
 function ttsItemsFromRoot(root,headingSel){
@@ -870,6 +870,12 @@ function speakThemaHeading(heading){ ttsRead(ttsThemaSectionItems(heading),headi
 
 function headingContentRoot(heading){
   if(!heading) return null;
+  // Magazin: the headline reads the article body under it, nothing else
+  // (not the dek, not the pull quote, not the sources at the end).
+  if(heading.matches('.mz-head')){
+    const article=heading.closest('.mz-article');
+    return article?article.querySelector('.mz-text'):null;
+  }
   if(heading.matches('.story-heading,.cafe-chapter-heading')){
     let node=heading.nextElementSibling;
     while(node){
@@ -950,7 +956,7 @@ function installThemaHeadingSpeech(){
 
   const headingSelector=[
     '.story-heading','.cafe-chapter-heading','.cafe-subheading','.dialogue-heading','.speaking-section-title',
-    '.section-title','.thema-main-heading','.thema-heading','.thema-subheading'
+    '.section-title','.thema-main-heading','.thema-heading','.thema-subheading','.mz-head'
   ].join(',');
 
   detail.addEventListener('click',event=>{

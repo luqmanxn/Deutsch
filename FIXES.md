@@ -112,6 +112,49 @@ write. A shared token is the real fix.
   its header, or if a line passes 320 characters.
 - `tools/cssfmt.py` re-indents a sheet and proves the token stream is unchanged.
 
+## 7. Magazin reads aloud, and the picture tells the truth
+
+**The gap.** Verstehen and Lesen read a text aloud: click the heading, the text
+is spoken and the word being spoken is highlighted; click one word, only that
+word is spoken. The Magazin article had none of it — its markup was plain
+paragraphs, and the universal word handler only listened inside `.cafe-reading`
+and `.lesson-reader`, so a click in the Magazin did nothing.
+
+**What changed.**
+
+- `Thema/js/core/audio.js`: `.mz-head` is now a reading heading.
+  `headingContentRoot()` maps it to the article's `.mz-text`, so the body is read
+  and nothing else — not the kicker, not the dek, not the pull quote (it repeats
+  a body sentence), not the source list. `.mz-pull` and `.mz-kicker` are now on
+  the exclude list for the same reason.
+- `Thema/js/app.js`: `.mz-text` is now a speakable area, and `.mz-head` / `.mz-pull`
+  are excluded from the single-word handler, so the heading keeps its own job.
+- `Thema/js/magazin.js`: the headline is a real button (`role="button"`,
+  `tabindex="0"`, `title="Ganzen Text anhören"`).
+- `Thema/css/09-magazin.css`: the pointer cursor and a visible focus ring. The
+  highlight colours stay in `08-dark-mode.css` (`::highlight(tts-word)`).
+- `Thema/js/core/state.js`: `focusDetail()` gives the headline a tab stop.
+
+**The picture.** The image was the lead source's `og:image`, but its alt text was
+empty, so the caption under it repeated the headline. Now:
+
+- `_image_caption()` reads `og:image:alt`, else the `<figcaption>` of the
+  `<figure>` that holds that image, else the `<img alt>`.
+- The `alt` text describes the photo; the visible caption is a credit
+  («Foto: Aeon»), the way a paper prints it. The headline is never repeated.
+- `build_context()` orders the sources by length, so the fullest story — the one
+  the text opens with — also supplies the picture.
+
+**Checks.** Locally, with a real edition generated through the model:
+
+- click the headline → speech starts, `::highlight(tts-word)` holds one range;
+- click a word in paragraph two → that word is spoken and marked
+  `::highlight(tts-selected)`;
+- Verstehen A1 still reads a story heading (regression) — one utterance and a
+  highlight range;
+- light theme, 390px wide: headline 48px, no sideways scroll, reading works;
+- 0 console errors, 0 page errors.
+
 ## Open items (not changed)
 
 - Interface language is mixed: home buttons "Start Learning" / "Instructions",

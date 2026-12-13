@@ -581,3 +581,20 @@ body .detail .mz-article .mz-src li{
 body .detail .mz-article .mz-meta{
   font-size:12px
 }
+
+/* --------------------------------------------------------------------------
+   Hören — der Artikel wird gelesen wie eine Geschichte in Verstehen.
+   Klick auf die Überschrift: der ganze Text, Wort für Wort hervorgehoben.
+   Klick auf ein Wort im Text: nur dieses Wort.
+   Die Farben des Highlights gehören 08-dark-mode.css (::highlight(tts-word)).
+   Hier steht nur, was der Klick verspricht: der Zeiger.
+   -------------------------------------------------------------------------- */
+body .detail .mz-article .mz-head{
+  cursor:pointer;
+  outline:none
+}
+body .detail .mz-article .mz-head:focus-visible{
+  outline:2px solid var(--tts-accent);
+  outline-offset:6px;
+  border-radius:2px
+}

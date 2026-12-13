@@ -171,7 +171,7 @@ function installUniversalWordSpeech(){
   const detail=document.getElementById('detail');
   if(!detail || detail.dataset.universalWordSpeech==='1') return;
   detail.dataset.universalWordSpeech='1';
-  const excluded='button,a,input,textarea,select,option,[contenteditable="true"],video,audio,summary,.term-link,.speakable,.speaker,.schreiben-translate-btn,.sound-word,.story-heading,.cafe-chapter-heading,.dialogue-heading,.speaking-section-title,.section-title,.thema-main-heading,.thema-heading,.thema-subheading,.speaking-section p,.speaking-section li,.speaking-section td,.speaking-section th';
+  const excluded='button,a,input,textarea,select,option,[contenteditable="true"],video,audio,summary,.term-link,.speakable,.speaker,.schreiben-translate-btn,.sound-word,.story-heading,.cafe-chapter-heading,.dialogue-heading,.speaking-section-title,.section-title,.thema-main-heading,.thema-heading,.thema-subheading,.mz-head,.mz-pull,.speaking-section p,.speaking-section li,.speaking-section td,.speaking-section th';
   function textPoint(event){
     try{
       if(document.caretPositionFromPoint){
@@ -191,7 +191,7 @@ function installUniversalWordSpeech(){
     if(target.closest('h1,h2,h3,h4,h5,h6')) return null;
     // Plain words react (hover colour + speech on click) only where German text is meant to be heard:
     // the reading text of the books and the lines of dialogue / speaking tables (not names, English or translations).
-    if(!target.closest('.cafe-reading,.lesson-reader,.dialogue-table td,.speaking-table td')) return null;
+    if(!target.closest('.cafe-reading,.lesson-reader,.mz-text,.dialogue-table td,.speaking-table td')) return null;
     if(target.closest('.dialogue-translation,.speaking-english,.lesson-translation,.listening-en,.qa-en,.term-tip,th,.lesson-en-view')) return null;
     const hit=textPoint({clientX:x,clientY:y});
     if(!hit) return null;
