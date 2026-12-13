@@ -168,6 +168,9 @@ const TTSReader=(function(){
   const WORD_RE=/[\p{L}\p{M}\p{N}]+(?:(?:['’\-.]|,(?=\d))[\p{L}\p{M}\p{N}]+)*/gu;
   const PICTO_RE=/[\p{Extended_Pictographic}\u200d\ufe0f\u20e3]/gu;
   const ABBR_RE=/(?:^|\s)(?:[A-Za-zÄÖÜäöü]|bzw|ca|Nr|Dr|Prof|ggf|evtl|usw|etc|inkl|vgl|sog|bspw|Hr|Fr|Str|Tel|Abb|Kap|Jh)\.$/;
+  // "Am 10. Dezember" is one sentence, not "Am 10." — a number and a full stop
+  // is an ordinal or a date, so the speech is not cut in the middle of it.
+  const NUM_DOT_RE=/\d\.$/;
   const CONJ_RE=/^(?:und|oder|aber|denn|weil|dass|damit|wenn|als|ob|sondern|während|obwohl|bevor|nachdem|sodass|bis|falls|indem)$/i;
   const STORE_KEY='tts-reader-v1';
 
@@ -351,7 +354,7 @@ const TTSReader=(function(){
       if(prev){
         const prevText=text.slice(prev[0],prev[1]);
         const prevWords=(prevText.match(WORD_RE)||[]).length;
-        if(prevWords<2||ABBR_RE.test(prevText)){prev[1]=e;continue;}
+        if(prevWords<2||ABBR_RE.test(prevText)||NUM_DOT_RE.test(prevText)){prev[1]=e;continue;}
       }
       out.push([s,e]);
     }

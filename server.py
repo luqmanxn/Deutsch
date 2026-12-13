@@ -76,7 +76,7 @@ MAX_TOKENS = 900              # das 200-Wörter-Budget, mit Luft zum Denken
 RETRY_TOKENS = 4000           # nur wenn das Nachdenken das Budget gefressen hat
 
 # "nur 200 Wörter": 180 ist die Untergrenze, 200 die harte Obergrenze.
-PIECE_VERSION = 4             # v4: jede Ausgabe trägt das Leitbild ihrer Hauptquelle
+PIECE_VERSION = 5             # v5: das Bild folgt dem Text, nicht dem längsten Artikel
 MIN_WORDS = 180
 MAX_WORDS = 200
 TARGET_MIN = 190
@@ -673,6 +673,83 @@ def _clean_img_url(url, base=""):
         if re.search(r"/(?:article|story|news|beitrag|artikel)(?:/|$)", path.lower()):
             return ""
     return value
+
+IMAGE_STOP = set("""
+    aber alle allem allen aller alles also andere anderen auch auf aus bei beim bin bis
+    dann das dass dem den denn der des die dies diese diesem diesen dieser dieses doch
+    dort durch ein eine einem einen einer eines einmal er es etwas euch für gegen gibt
+    hat haben heute hier ich ihm ihn ihnen ihr ihre ihrem ihren ihrer im in ist jede
+    jeden jeder jedes kann kein keine können man mehr mein mich mir mit muss nach nicht
+    nichts noch nun nur oder ohne sagt sich sie sind so soll soll nur über um und uns
+    unser unter viel vom von vor war waren was weil weiter wenn wer werden wie wieder
+    wir wird wo wohl zu zum zur zwei zwischen the and for that this with from have has
+    their they them there these those which were was are not but you your our its his
+    her about into over after before more most some such than then also just like
+""".split())
+
+
+def _image_keywords(text, cap=400):
+    """Wörter, Namen und Zahlen, an denen sich Text und Quelle wiedererkennen.
+
+    Das Stück ist deutsch, die Quellen sind meist englisch: Wörter treffen sich
+    selten, Namen und Zahlen aber immer (Hatschepsut, 28, 195). Darum zählen
+    beide gleich."""
+    low = str(text or "").lower()
+    words_ = set(re.findall(r"[a-zäöüß]{4,}", low))
+    words_ |= set(re.findall(r"\d{1,4}", low))
+    words_ -= IMAGE_STOP
+    return set(list(words_)[:cap])
+
+
+def used_images_today(exclude_topic):
+    """Die Bilder der anderen Ressorts von heute: kein Ressort zeigt das Foto
+    eines anderen, solange es ein eigenes hat."""
+    used = set()
+    if exclude_topic:
+        try:
+            paths = list(CACHE_DIR.glob("%s_*.json" % utc_day()))
+        except Exception:  # noqa: BLE001
+            return used
+        for path in paths:
+            if path.stem.split("_", 1)[-1] == exclude_topic:
+                continue
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            url = ((data or {}).get("image") or {}).get("url")
+            if url:
+                used.add(url)
+    return used
+
+
+def pick_piece_image(piece, sources, used=None):
+    """Das Foto der Quelle, von der der Text wirklich spricht.
+
+    Jede Quelle bekommt einen Punkt für jedes Wort, jeden Namen und jede Zahl,
+    die sie mit dem geschriebenen Stück teilt. Ein eigenes Seitenfoto schlägt
+    ein reines Feed-Bild. So zeigt der Text über Führung nicht das Foto des
+    Artikels, der zufällig die meisten Wörter hatte.
+    """
+    used = used or set()
+    want = _image_keywords(" ".join([piece.get("headline", ""), piece.get("dek", "")] +
+                                   list((piece.get("body") or [])[:2])))
+    best, best_score = None, 0
+    for page in sources or []:
+        image = page.get("image") or {}
+        url = image.get("url")
+        if not url or url in used:
+            continue
+        have = _image_keywords("%s %s" % (page.get("title", ""),
+                                          (page.get("text") or "")[:4000]))
+        score = len(want & have) + (2 if _page_image_ok(page) else 0)
+        if score > best_score:
+            best, best_score = image, score
+    if best:
+        return best
+    return next((page.get("image") for page in sources or []
+                 if page.get("image") and page["image"].get("url") not in used), None)
+
 
 def _image_dict(url, source="", alt=""):
     if not url:
@@ -2337,10 +2414,8 @@ def write_edition(topic_key):
                     "published": page.get("published", ""),
                     "words": page["words"],
                 } for page in context["sources"]],
-                "image": next((page.get("image") for page in context["sources"]
-                               if _page_image_ok(page)), None)
-                or next((page.get("image") for page in context["sources"]
-                         if page.get("image")), None),
+                "image": pick_piece_image(piece, context["sources"],
+                                          used_images_today(topic_key)),
                 "source_words": context["words"],
                 "markets": bool(context["markets"]),
             })

@@ -155,6 +155,35 @@ empty, so the caption under it repeated the headline. Now:
 - light theme, 390px wide: headline 48px, no sideways scroll, reading works;
 - 0 console errors, 0 page errors.
 
+## 8. Why the live page ignored the new script, and why every photo looked alike
+
+**The script that never arrived.** `sw.js` answered every GET from the cache
+first (`return cached || network`). A visitor who had opened the site before the
+deploy kept the old HTML *and* the old `app.js` / `audio.js`, so the Magazin
+heading did nothing — the code that reads it was never loaded. The `?v=` tag did
+not help, because the HTML that names it came from the same cache.
+
+Now pages, stylesheets and scripts are **network first**: online, the deployed
+file always wins, and the cache is only the offline copy. Images and fonts stay
+cache first. JSON is not cached at all. Cache name: `deutsch-v51`.
+
+One reload is still needed on a device that already has the old worker. After
+that the worker updates itself.
+
+**The same photo.** `pick_piece_image()` now chooses the source whose words,
+names and numbers the written piece actually shares — numbers and names match
+across German and English, so `Hatschepsut`, `28`, `195` lead to the source the
+text talks about. An own page photo beats a bare feed image, and a photo already
+used by another desk today is skipped. `PIECE_VERSION` is 5, so yesterday's
+cached editions are written again.
+
+Proof with a real Technik edition: the text is about DeepMind's AlphaFold, and
+the chosen picture is the AlphaFold image, captioned by the source itself.
+
+**One more cut.** The reader split `Am 10. Dezember …` into `Am 10.` and the
+rest, because a number and a full stop looked like the end of a sentence.
+`NUM_DOT_RE` now keeps an ordinal or a date inside its sentence.
+
 ## Open items (not changed)
 
 - Interface language is mixed: home buttons "Start Learning" / "Instructions",
