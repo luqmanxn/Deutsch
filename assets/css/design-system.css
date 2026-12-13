@@ -2,7 +2,7 @@
    assets/css/design-system.css
    The shared base sheet — owns: the shared colour tokens, reset, tables and cards.
    Change here for: shared colours, reset, table and card defaults.
-   Page order and the one rule: see CSS-GUIDE.md. No !important here.
+   Page order and the one rule: see CSS-GUIDE.md. Nothing is forced here.
    ========================================================================== */ :root{
   --bg:#08090c;
   --panel:#11131a;
