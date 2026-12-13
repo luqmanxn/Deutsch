@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://luqmanxn.github.io/Deutsch/sitemap.xml
+Sitemap: https://deutsch-eight-eta.vercel.app/sitemap.xml

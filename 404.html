@@ -3,14 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<base href="/Deutsch/" />
+<script>
+  /* The site runs in two places: github.io/Deutsch/ and a host that serves the
+     folder as its root. Pick the base that matches, so assets and the home
+     link work on both. */
+  (function () {
+    var base = location.pathname.indexOf('/Deutsch/') === 0 ? '/Deutsch/' : '/';
+    document.write('<base href="' + base + '">');
+  })();
+</script>
 <title>Seite nicht gefunden · Deutsch</title>
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#08090c" />
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261212e" />
-<link rel="stylesheet" href="assets/css/global.css?v=20261212l" />
-<link rel="stylesheet" href="assets/css/type-system.css?v=20261212e" />
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261213a" />
+<link rel="stylesheet" href="assets/css/global.css?v=20261213a" />
+<link rel="stylesheet" href="assets/css/type-system.css?v=20261213a" />
 <style>
   body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;color:#f8f8fb}
   body.light{color:#1d1d1f}

@@ -94,10 +94,11 @@ MAX_REVISIONS = 2
 # Hosting
 # --------------------------------------------------------------------------
 
-# Ein öffentlicher Host liefert die Seite von seiner eigenen Domain aus, die
-# GitHub-Pages-Kopie ruft ihn von einer anderen auf. "*" ist für öffentliches
-# Material in Ordnung; ALLOWED_ORIGIN auf dem Host grenzt es auf eine Domain ein.
-ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "").strip() or "*"
+# Ein öffentlicher Host liefert die Seite von seiner eigenen Domain aus. Ohne
+# ALLOWED_ORIGIN nimmt der Server nur Anfragen von der eigenen Adresse an (Host
+# der Anfrage), keine fremde Seite. ALLOWED_ORIGIN erlaubt zusätzlich genau eine
+# weitere Domain, zum Beispiel die alte GitHub-Pages-Kopie.
+ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "").strip()
 
 # --- API safety: small bodies only, one origin (when configured), few writes ---
 MAX_BODY_BYTES = 16384
@@ -118,11 +119,26 @@ def write_rate_limited(handler):
             _write_hits[ip] = hits; return True
         hits.append(now); _write_hits[ip] = hits; return False
 
+def request_origin(handler):
+    """Der Origin der Anfrage, wenn diese Antwort ihn freigeben darf, sonst None.
+
+    Ohne Origin-Header (curl, gleiche Seite) gibt es nichts freizugeben.
+    """
+    origin = (handler.headers.get("Origin") or "").strip()
+    if not origin: return None
+    if ALLOWED_ORIGIN:
+        return origin if origin.rstrip("/") == ALLOWED_ORIGIN.rstrip("/") else None
+    host = (handler.headers.get("Host") or "").strip().lower()
+    try:
+        origin_host = urllib.parse.urlsplit(origin).netloc.lower()
+    except ValueError:
+        return None
+    return origin if origin_host and origin_host == host else None
+
 def origin_allowed(handler):
     origin = (handler.headers.get("Origin") or "").strip()
     if not origin: return True
-    if ALLOWED_ORIGIN == "*": return True
-    return origin.rstrip("/") == ALLOWED_ORIGIN.rstrip("/")
+    return request_origin(handler) is not None
 
 class BodyTooLarge(ValueError):
     pass
@@ -2557,7 +2573,9 @@ class ApiHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Access-Control-Allow-Origin", ALLOWED_ORIGIN)
+        self.send_header("Vary", "Origin")
+        cors = request_origin(self)
+        if cors: self.send_header("Access-Control-Allow-Origin", cors)
         self.end_headers()
         try:
             self.wfile.write(data)
@@ -2577,12 +2595,22 @@ class ApiHandler(BaseHTTPRequestHandler):
             pass
 
     def do_OPTIONS(self):
-        """Ein Browser fragt vorher, bevor er über Origins hinweg POSTet."""
+        """Ein Browser fragt vorher, bevor er über Origins hinweg POSTet.
+
+        Nur ein freigegebener Origin bekommt eine Antwort; jeder andere bekommt
+        keine CORS-Header, und der Browser blockt den eigentlichen Aufruf.
+        """
+        cors = request_origin(self)
+        if not cors:
+            self.send_response(403)
+            self.end_headers()
+            return
         self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", ALLOWED_ORIGIN)
+        self.send_header("Access-Control-Allow-Origin", cors)
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Max-Age", "86400")
+        self.send_header("Vary", "Origin")
         self.end_headers()
 
 
@@ -2594,6 +2622,28 @@ class Handler(ApiHandler, SimpleHTTPRequestHandler):
         """Niemals den Inhalt eines Ordners zeigen: cache/ ist kein Schaufenster."""
         self.send_json({"error": "Nicht gefunden."}, 404)
         return None
+
+    def send_error(self, code, message=None, explain=None):
+        """Eine fehlende Seite zeigt die gestaltete 404.html, nicht die
+        englische Standardseite von http.server."""
+        page = ROOT / "404.html"
+        if code == 404 and page.is_file():
+            try:
+                body = page.read_bytes()
+            except OSError:
+                return super().send_error(code, message, explain)
+            self.send_response(404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            if self.command != "HEAD":
+                try:
+                    self.wfile.write(body)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+            return
+        return super().send_error(code, message, explain)
 
     # .env hält die Schlüssel und ist keine Seite zum Herunterladen; server.py,
     # der Cache-Ordner und jede Python-Datei sind genauso privat. Punktdateien
@@ -2634,7 +2684,9 @@ class Handler(ApiHandler, SimpleHTTPRequestHandler):
         if path != "/api/magazine":
             self.send_json({"error": "Unbekannter Endpunkt."}, 404)
             return
-        if not origin_allowed(self):
+        # Ein Schreibzugriff kommt nur von einer Seite, nie von einem rohen
+        # Client ohne Origin-Header.
+        if not (self.headers.get("Origin") or "").strip() or not origin_allowed(self):
             self.send_json({"error": "Origin nicht erlaubt.", "code": "bad-origin"}, 403)
             return
         if write_rate_limited(self):

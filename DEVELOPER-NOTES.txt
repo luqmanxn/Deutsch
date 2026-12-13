@@ -3,7 +3,7 @@
 ================================================================================
 Project : Deutsch lernen (static learning site: Home, Thema, Vokabular, Pattern)
 Repo    : https://github.com/luqmanxn/Deutsch
-Live    : https://luqmanxn.github.io/Deutsch/
+Live    : https://deutsch-eight-eta.vercel.app/
 Stack   : Plain HTML + CSS + vanilla JS. No framework, no build step, no npm.
 Updated : 2026-12-03
 

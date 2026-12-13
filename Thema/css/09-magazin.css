@@ -294,7 +294,7 @@ body .detail .mz-article .mz-pull{
    Geschichte öffnet und der Text darunter läuft.
    -------------------------------------------------------------------------- */
 body .detail .mz-article .mz-art{
-  margin:26px 0 0!important;
+  margin:26px 0 0;
   padding:0;
 }
 body .detail .mz-article .mz-art img{
@@ -304,20 +304,20 @@ body .detail .mz-article .mz-art img{
   max-height:460px;
   object-fit:cover;
   filter:saturate(1.12) contrast(1.04) brightness(1.03);
-  border:1px solid var(--line)!important;
-  border-radius:var(--radius-md)!important;
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
   background:var(--fill);
 }
 body .detail .mz-article .mz-art figcaption{
   margin-top:8px;
-  font-family:"Open Sans","Helvetica Neue",Arial,sans-serif!important;
-  font-size:12px!important;
-  line-height:1.5!important;
-  color:var(--text-3)!important;
+  font-family:"Open Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--text-3);
 }
-body .detail .mz-article .mz-art-src{display:block;margin-top:2px;font-size:11px!important;color:var(--text-3)!important;text-transform:uppercase;letter-spacing:1px}
+body .detail .mz-article .mz-art-src{display:block;margin-top:2px;font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px}
 @media (max-width:640px){
-  body .detail .mz-article .mz-art{margin-top:20px!important}
+  body .detail .mz-article .mz-art{margin-top:20px}
   body .detail .mz-article .mz-art img{max-height:300px}
 }
 
@@ -390,7 +390,7 @@ body .detail .mz-article .mz-art-src{display:block;margin-top:2px;font-size:11px
 /* Word count, level, model and key stay in the markup for checks, never on the
    page. */
 .mz-data{
-  display:none!important;
+  display:none;
 }
 
 .mz-note{
@@ -491,48 +491,48 @@ body .detail .mz-article .mz-art-src{display:block;margin-top:2px;font-size:11px
 
 /* --------------------------------------------------------------------------
    mobile-design.css sets 16px/1.62 on every ".detail p" and 19px on every
-   ".detail h3" with !important. The article keeps its own serif type.
+   ".detail h3" with. The article keeps its own serif type.
    -------------------------------------------------------------------------- */
 
-body .detail .mz-article .mz-kicker{font-size:12px!important;line-height:1.4!important}
-body .detail .mz-article .mz-head{font-size:clamp(3rem,7.2vw,4.5rem)!important;line-height:1!important}
-body .detail .mz-article .mz-dek{font-size:18px!important;line-height:1.6!important}
-body .detail .mz-article .mz-para{font-size:18px!important;line-height:1.6!important}
-body .detail .mz-article .mz-pull{font-size:2rem!important;line-height:1.1!important}
-body .detail .mz-src li{font-size:13px!important;line-height:1.5!important}
-body .detail .mz-src h4{font-size:12px!important}
+body .detail .mz-article .mz-kicker{font-size:12px;line-height:1.4}
+body .detail .mz-article .mz-head{font-size:clamp(3rem,7.2vw,4.5rem);line-height:1}
+body .detail .mz-article .mz-dek{font-size:18px;line-height:1.6}
+body .detail .mz-article .mz-para{font-size:18px;line-height:1.6}
+body .detail .mz-article .mz-pull{font-size:2rem;line-height:1.1}
+body .detail .mz-src li{font-size:13px;line-height:1.5}
+body .detail .mz-src h4{font-size:12px}
 
-/* side-menu.css sets 13px on every .detail .lead with !important; the magazine
+/* side-menu.css sets 13px on every .detail .lead with; the magazine
    standfirst is body-sized sans, like the IELTS deck. */
 body .main > .topic-shell > .detail#detail[data-magazin] .lead{
   font-family:"Open Sans","Helvetica Neue",Arial,sans-serif;
-  font-size:16px!important;
-  line-height:1.4!important;
-  letter-spacing:0!important;
+  font-size:16px;
+  line-height:1.4;
+  letter-spacing:0;
 }
 
 @media (max-width:640px){
-  body .detail .mz-article .mz-head{font-size:3rem!important;line-height:1!important}
-  body .detail .mz-article .mz-dek{font-size:18px!important;line-height:1.6!important}
-  body .detail .mz-article .mz-para{font-size:18px!important;line-height:1.6!important;margin-bottom:20px!important}
-  body .detail .mz-article .mz-pull{font-size:2rem!important;line-height:1.1!important}
-  body .detail .mz-src li{font-size:13px!important}
+  body .detail .mz-article .mz-head{font-size:3rem;line-height:1}
+  body .detail .mz-article .mz-dek{font-size:18px;line-height:1.6}
+  body .detail .mz-article .mz-para{font-size:18px;line-height:1.6;margin-bottom:20px}
+  body .detail .mz-article .mz-pull{font-size:2rem;line-height:1.1}
+  body .detail .mz-src li{font-size:13px}
 }
 
 /* Shared stylesheet rules for h4 and list labels are more specific; the magazine
    keeps the IELTS sans on its small print too. */
 body .detail .mz-article .mz-src h4{
-  font-family:"Open Sans","Helvetica Neue",Arial,sans-serif!important;
-  font-weight:400!important;
-  font-size:12px!important;
-  line-height:1.4!important;
-  letter-spacing:1px!important;
+  font-family:"Open Sans","Helvetica Neue",Arial,sans-serif;
+  font-weight:400;
+  font-size:12px;
+  line-height:1.4;
+  letter-spacing:1px;
 }
 
 body .detail .mz-article .mz-src li,
 body .detail .mz-article .mz-meta{
-  font-family:"Open Sans","Helvetica Neue",Arial,sans-serif!important;
+  font-family:"Open Sans","Helvetica Neue",Arial,sans-serif;
 }
 
-body .detail .mz-article .mz-src li{font-size:13px!important;line-height:1.5!important}
-body .detail .mz-article .mz-meta{font-size:12px!important}
+body .detail .mz-article .mz-src li{font-size:13px;line-height:1.5}
+body .detail .mz-article .mz-meta{font-size:12px}

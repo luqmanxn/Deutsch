@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://luqmanxn.github.io/Deutsch/</loc>
+    <loc>https://deutsch-eight-eta.vercel.app/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://luqmanxn.github.io/Deutsch/Thema/</loc>
+    <loc>https://deutsch-eight-eta.vercel.app/Thema/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://luqmanxn.github.io/Deutsch/Vokabular/</loc>
+    <loc>https://deutsch-eight-eta.vercel.app/Vokabular/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luqmanxn.github.io/Deutsch/Pattern/</loc>
+    <loc>https://deutsch-eight-eta.vercel.app/Pattern/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

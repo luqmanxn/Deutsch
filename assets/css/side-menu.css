@@ -21,62 +21,62 @@
 /* ---------- layout: sidebar + panel ---------- */
 
 body .main > .topic-shell{
-  grid-template-columns:264px minmax(0,1fr)!important;
-  gap:20px!important;
-  align-items:start!important;
+  grid-template-columns:264px minmax(0,1fr);
+  gap:20px;
+  align-items:start;
 }
 
 /* ---------- the card ---------- */
 
 body .main > .topic-shell > .topic-list{
-  position:sticky!important;
-  top:116px!important;
-  padding:22px 12px 16px!important;
-  max-height:none!important;
-  overflow:visible!important;
-  border:0!important;
-  border-radius:30px!important;
-  background:#1c1c1e!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
+  position:sticky;
+  top:116px;
+  padding:22px 12px 16px;
+  max-height:none;
+  overflow:visible;
+  border:0;
+  border-radius:30px;
+  background:#1c1c1e;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
 }
 
 body.light .main > .topic-shell > .topic-list{
-  background:#ffffff!important;
-  box-shadow:0 10px 30px rgba(0,0,0,.34)!important;
+  background:#ffffff;
+  box-shadow:0 10px 30px rgba(0,0,0,.34);
 }
 
 /* ---------- head: label + the IELTS round toggle ---------- */
 
 body .main > .topic-shell > .topic-list > .side-head{
-  display:flex!important;
-  align-items:flex-start!important;
-  justify-content:space-between!important;
-  gap:8px!important;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
 }
 
 body .main > .topic-shell > .topic-list .side-head > .side-label,
 body .main > .topic-shell > .topic-list .side-head > .topic-label,
 body .main > .topic-shell > .topic-list .side-head > .pattern-label{
-  flex:1 1 auto!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:2px 12px 16px!important;
-  background:transparent!important;
-  border:0!important;
-  font-size:10px!important;
-  font-weight:700!important;
-  letter-spacing:.13em!important;
-  text-transform:uppercase!important;
-  color:#8e8e93!important;
-  white-space:nowrap!important;
-  overflow:hidden!important;
-  text-overflow:ellipsis!important;
+  flex:1 1 auto;
+  min-width:0;
+  margin:0;
+  padding:2px 12px 16px;
+  background:transparent;
+  border:0;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:#8e8e93;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
 body.light .main > .topic-shell > .topic-list .side-head > div{
-  color:#86868b!important;
+  color:#86868b;
 }
 
 body .main > .topic-shell > .topic-list > .side-head > .side-toggle{
@@ -86,179 +86,179 @@ body .main > .topic-shell > .topic-list > .side-head > .side-toggle{
 /* the old phone sheet controls are replaced by the head toggle */
 body .mobile-topic-pill,
 body .mobile-topic-close{
-  display:none!important;
+  display:none;
 }
 
 /* ---------- items ---------- */
 
 body .main > .topic-shell > .topic-list > .side-body{
-  display:block!important;
-  min-width:0!important;
+  display:block;
+  min-width:0;
 }
 
 body .main > .topic-shell > .topic-list .topic-btn,
 body .main > .topic-shell > .topic-list .pattern-topic{
-  display:flex!important;
-  align-items:center!important;
-  gap:9px!important;
-  width:100%!important;
-  max-width:none!important;
-  margin:1px 0!important;
-  padding:10px 12px!important;
-  border:0!important;
-  border-radius:12px!important;
-  background:transparent!important;
-  color:#c7c7cc!important;
-  font-size:12.5px!important;
-  font-weight:400!important;
-  line-height:1.35!important;
-  letter-spacing:0!important;
-  text-align:left!important;
-  white-space:nowrap!important;
-  overflow:hidden!important;
-  text-overflow:ellipsis!important;
-  box-shadow:none!important;
-  cursor:pointer!important;
-  transition:background .18s ease,color .18s ease!important;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  max-width:none;
+  margin:1px 0;
+  padding:10px 12px;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:#c7c7cc;
+  font-size:12.5px;
+  font-weight:400;
+  line-height:1.35;
+  letter-spacing:0;
+  text-align:left;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  box-shadow:none;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease;
 }
 
 body .main > .topic-shell > .topic-list .topic-btn:hover:not(.active),
 body .main > .topic-shell > .topic-list .pattern-topic:hover:not(.active){
-  background:rgba(118,118,128,.22)!important;
-  color:#f5f5f7!important;
+  background:rgba(118,118,128,.22);
+  color:#f5f5f7;
 }
 
 body .main > .topic-shell > .topic-list .topic-btn.active,
 body .main > .topic-shell > .topic-list .pattern-topic.active{
-  background:#2c2c2e!important;
-  color:#ffffff!important;
-  font-weight:600!important;
+  background:#2c2c2e;
+  color:#ffffff;
+  font-weight:600;
 }
 
 body.light .main > .topic-shell > .topic-list .topic-btn,
 body.light .main > .topic-shell > .topic-list .pattern-topic{
-  color:#6e6e73!important;
+  color:#6e6e73;
 }
 
 body.light .main > .topic-shell > .topic-list .topic-btn:hover:not(.active),
 body.light .main > .topic-shell > .topic-list .pattern-topic:hover:not(.active){
-  background:rgba(118,118,128,.12)!important;
-  color:#1d1d1f!important;
+  background:rgba(118,118,128,.12);
+  color:#1d1d1f;
 }
 
 body.light .main > .topic-shell > .topic-list .topic-btn.active,
 body.light .main > .topic-shell > .topic-list .pattern-topic.active{
-  background:#f2f2f7!important;
-  color:#1d1d1f!important;
-  font-weight:600!important;
+  background:#f2f2f7;
+  color:#1d1d1f;
+  font-weight:600;
 }
 
 /* nested level choosers (Sprechen/Schreiben, Vokabular groups) keep small pills */
 body .main > .topic-shell > .topic-list .buttons-row{
-  display:flex!important;
-  flex-wrap:wrap!important;
-  gap:6px!important;
-  padding:2px 8px 10px!important;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:2px 8px 10px;
 }
 
 /* ---------- the content panel ---------- */
 
 body .main > .topic-shell > .detail#detail{
-  min-height:320px!important;
-  padding:28px 30px 30px!important;
-  border:0!important;
-  border-radius:30px!important;
-  background:#1c1c1e!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-  scroll-margin-top:118px!important;
+  min-height:320px;
+  padding:28px 30px 30px;
+  border:0;
+  border-radius:30px;
+  background:#1c1c1e;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  scroll-margin-top:118px;
 }
 
 body.light .main > .topic-shell > .detail#detail{
-  background:#ffffff!important;
-  box-shadow:0 10px 30px rgba(0,0,0,.34)!important;
+  background:#ffffff;
+  box-shadow:0 10px 30px rgba(0,0,0,.34);
 }
 
 body .main > .topic-shell > .detail#detail h2{
-  margin:0 0 8px!important;
+  margin:0 0 8px;
 }
 
 body .main > .topic-shell > .detail#detail .lead{
-  margin:0 0 12px!important;
-  max-width:70ch!important;
-  font-size:13px!important;
-  line-height:1.55!important;
-  color:#a1a1a6!important;
+  margin:0 0 12px;
+  max-width:70ch;
+  font-size:13px;
+  line-height:1.55;
+  color:#a1a1a6;
 }
 
 body.light .main > .topic-shell > .detail#detail .lead{
-  color:#6e6e73!important;
+  color:#6e6e73;
 }
 
 /* ---------- phones and small tablets ---------- */
 
 @media (max-width:880px){
   body .main > .topic-shell{
-    grid-template-columns:minmax(0,1fr)!important;
-    gap:14px!important;
-    display:grid!important;
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+    display:grid;
   }
 
   body .main > .topic-shell:not(.welcome-only) > .topic-list{
-    display:block!important;
-    position:static!important;
-    top:auto!important;
-    width:100%!important;
-    margin:0!important;
-    padding:18px 12px 14px!important;
-    border-radius:24px!important;
-    max-height:none!important;
-    overflow:visible!important;
+    display:block;
+    position:static;
+    top:auto;
+    width:100%;
+    margin:0;
+    padding:18px 12px 14px;
+    border-radius:24px;
+    max-height:none;
+    overflow:visible;
   }
 
   body .main > .topic-shell > .topic-list > .side-head{
-    align-items:center!important;
-    padding:0 6px 8px 0!important;
+    align-items:center;
+    padding:0 6px 8px 0;
   }
 
   body .main > .topic-shell > .topic-list .side-head > .side-label,
   body .main > .topic-shell > .topic-list .side-head > .topic-label,
   body .main > .topic-shell > .topic-list .side-head > .pattern-label{
-    padding:0 0 0 12px!important;
+    padding:0 0 0 12px;
   }
 
   body .main > .topic-shell > .topic-list > .side-head > .side-toggle{
-    display:grid!important;
-    place-items:center!important;
-    flex:0 0 auto!important;
-    width:26px!important;
-    height:26px!important;
-    padding:0!important;
-    border:0!important;
-    border-radius:50%!important;
-    background:rgba(118,118,128,.22)!important;
-    color:#a1a1a6!important;
-      font-size:14px!important;
-    font-weight:400!important;
-    line-height:1!important;
-    cursor:pointer!important;
+    display:grid;
+    place-items:center;
+    flex:0 0 auto;
+    width:26px;
+    height:26px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:rgba(118,118,128,.22);
+    color:#a1a1a6;
+      font-size:14px;
+    font-weight:400;
+    line-height:1;
+    cursor:pointer;
   }
 
   body.light .main > .topic-shell > .topic-list > .side-head > .side-toggle{
-    background:rgba(118,118,128,.12)!important;
-    color:#6e6e73!important;
+    background:rgba(118,118,128,.12);
+    color:#6e6e73;
   }
 
   /* The slide: the list opens inside the card, from under the head. The height
      is measured by side-menu.js and animated, so it moves at the speed of the
      content instead of jumping to a guessed max-height. */
   body .main > .topic-shell > .topic-list > .side-body{
-    overflow:hidden!important;
+    overflow:hidden;
     height:0;
     opacity:0;
     transition:height .34s cubic-bezier(.32,.72,0,1),
-               opacity .24s ease!important;
+               opacity .24s ease;
     will-change:height;
   }
 
@@ -268,22 +268,22 @@ body.light .main > .topic-shell > .detail#detail .lead{
 
   body .main > .topic-shell > .topic-list .topic-btn,
   body .main > .topic-shell > .topic-list .pattern-topic{
-    min-height:38px!important;
-    padding:9px 12px!important;
-    border-radius:11px!important;
-    font-size:13px!important;
-    font-weight:400!important;
+    min-height:38px;
+    padding:9px 12px;
+    border-radius:11px;
+    font-size:13px;
+    font-weight:400;
   }
 
   body .main > .topic-shell > .detail#detail{
-    padding:22px 18px 24px!important;
-    border-radius:24px!important;
-    scroll-margin-top:112px!important;
+    padding:22px 18px 24px;
+    border-radius:24px;
+    scroll-margin-top:112px;
   }
 
 }
 
 /* the Magazine's desk dot needs its own right gutter on top of the item padding */
 body .main > .topic-shell > .topic-list .topic-btn[data-mz]{
-  padding-right:28px!important;
+  padding-right:28px;
 }

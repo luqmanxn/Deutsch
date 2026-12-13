@@ -1,8 +1,8 @@
 /* ==========================================================================
    Deutsch · type system
    The single source of typography for the whole site. Loaded last on every
-   page, so it wins on order; it carries `!important` only where another sheet
-   genuinely competes (marked below).
+   page, so it wins on order. It never forces a value: where another sheet
+   competes, the selector here outranks it instead.
 
      reading text   Lexend    (17px stories, 16px phone, 1.68 line, hyphenated)
      interface      Open Sans (buttons, tabs, labels, tables, headings)
@@ -31,7 +31,7 @@ html{
 }
 
 /* 03-bright-mode.css sets a system font on body.light, so the light variant is
-   named here rather than out-argued with !important. */
+   named here rather than out-argued with. */
 body, body.light, body:not(.light){
   font-family:var(--font-read);
   letter-spacing:normal;
@@ -159,24 +159,30 @@ button, input, select, textarea,
 /* ---------- Thema home: the welcome card is centred, not pushed left ------ */
 /* The side list is hidden in welcome mode, so the single grid child fell into
    the 264px topic column and the content squeezed into it. side-menu.css pins
-   both the grid and the card height, hence the two important declarations. */
+   both the grid and the card height, so this block names them here, after it. */
 
 body .main > .topic-shell.welcome-only{
-  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-columns:minmax(0,1fr);
   display:grid;
 }
 
-/* side-menu.css pins the card with #detail and !important, so this block
-   answers it in kind — layout only, no type here. */
+/* side-menu.css pins the card with #detail, so this block
+   names the same element and stays layout only — no type here. */
 body .main > .topic-shell.welcome-only > .detail#detail{
   width:100%;
   max-width:760px;
   margin-left:auto;
   margin-right:auto;
-  min-height:0!important; /* side-menu.css floors the card at 320px */
+  min-height:0; /* side-menu.css floors the card at 320px */
 }
 
-body .main > .topic-shell.welcome-only > .detail#detail h2{font-size:28px;line-height:1.2;margin:0 0 14px}
+/* The welcome heading renders at the clamp the page always showed; the card is
+   760px wide, so the 38px top of the range is what visitors see. */
+body .main > .topic-shell.welcome-only > .detail#detail h2{
+  font-size:clamp(1.75rem,3.4vw,2.375rem);
+  line-height:1;
+  margin:0 0 8px;
+}
 .welcome-main{max-width:720px;padding:0}
 .welcome-instructions{gap:11px;font-size:15.5px;line-height:1.7;max-width:64ch}
 .welcome-instructions strong{font-family:var(--font-ui);font-weight:600}
@@ -184,103 +190,111 @@ body .main > .topic-shell.welcome-only > .detail#detail h2{font-size:28px;line-h
 /* ---------- Pattern page: less ink, more air ----------------------------- */
 /* Each branch held a numbered badge, an ALL-CAPS title, a bordered tip and a
    bordered inner card: four structures in one card. The badge becomes a quiet
-   number, the boxes stop drawing a second frame. Pattern's own sheets are
-   heavily `!important`, so this block keeps it to stay effective. */
+   number, the boxes stop drawing a second frame.
 
-.branch-grid{gap:16px!important}
+   Pattern's own sheets write these parts with two-class selectors such as
+   `.blue .badge`. This block is written as `body .main …` so it outranks them
+   on specificity and stays effective on order and weight alone. */
 
-.branch{
-  border:1px solid rgba(255,255,255,.085)!important;
-  border-radius:14px!important;
-  background:rgba(255,255,255,.018)!important;
-  box-shadow:none!important;
-  padding:18px 20px 20px!important;
-  text-align:left!important;
+body .main .branch-grid{gap:16px}
+
+body .main .branch{
+  border:1px solid rgba(255,255,255,.085);
+  border-radius:14px;
+  background:rgba(255,255,255,.018);
+  padding:18px 20px 20px;
+  text-align:left;
+}
+/* the dark theme draws no card shadow; the light theme keeps its soft one */
+body:not(.light) .main .branch{box-shadow:none}
+
+body .main .branch-head{
+  display:flex;flex-wrap:wrap;
+  gap:8px 10px;margin-bottom:10px;
+  justify-content:flex-start;align-items:center;
+  text-align:left;
+}
+body .main .branch-head .branch-title{flex:1 1 60%;width:auto}
+body .main .branch-head .branch-sub{flex:1 1 100%;width:100%;margin:0}
+
+body .main .badge{
+  width:26px;height:26px;min-width:26px;
+  padding:0;flex:0 0 26px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:50%;
+  background:transparent;
+  color:var(--muted);
+  font-family:var(--font-ui);
+  font-size:11.5px;font-weight:600;
+  box-shadow:none;
 }
 
-.branch-head{
-  display:flex!important;flex-wrap:wrap!important;
-  gap:8px 10px!important;margin-bottom:10px!important;
-  justify-content:flex-start!important;align-items:center!important;
-  text-align:left!important;
-}
-.branch-head .branch-title{flex:1 1 60%!important;width:auto!important}
-.branch-head .branch-sub{flex:1 1 100%!important;width:100%!important;margin:0!important}
-
-.badge{
-  width:26px!important;height:26px!important;min-width:26px!important;
-  padding:0!important;flex:0 0 26px!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  border:1px solid rgba(255,255,255,.14)!important;
-  border-radius:50%!important;
-  background:transparent!important;
-  color:var(--muted)!important;
-  font-family:var(--font-ui)!important;
-  font-size:11.5px!important;font-weight:600!important;
-  box-shadow:none!important;
+body .main .branch-title{
+  font-family:var(--font-ui);
+  font-size:17px;font-weight:600;
+  letter-spacing:-.008em;
+  text-transform:none;
+  color:var(--text);
+  text-align:left;
 }
 
-.branch-title{
-  font-family:var(--font-ui)!important;
-  font-size:17px!important;font-weight:600!important;
-  letter-spacing:-.008em!important;
-  text-transform:none!important;
-  color:var(--text)!important;
-  text-align:left!important;
+body .main .branch-sub{
+  font-family:var(--font-read);
+  font-size:14.5px;line-height:1.6;
+  color:var(--muted);
+  margin:6px 0 0;padding-left:0;
+  text-align:left;
 }
 
-.branch-sub{
-  font-family:var(--font-read)!important;
-  font-size:14.5px!important;line-height:1.6!important;
-  color:var(--muted)!important;
-  margin:6px 0 0!important;padding-left:0!important;
-  text-align:left!important;
-}
-
-.tip-line{
-  border:0!important;background:transparent!important;box-shadow:none!important;
-  border-radius:0!important;padding:0!important;margin:8px 0 0!important;
-  font-family:var(--font-read)!important;
-  font-size:14px!important;line-height:1.6!important;
-  color:var(--text-soft)!important;
-  text-align:left!important;
+body .main .tip-line{
+  border:0;background:transparent;box-shadow:none;
+  border-radius:0;padding:0;margin:8px 0 0;
+  font-family:var(--font-read);
+  font-size:14px;line-height:1.6;
+  color:var(--text-soft);
+  text-align:left;
 }
 
 /* the inner cards carried a tinted panel in both themes */
-.inner-card, body.light .inner-card, body:not(.light) .inner-card{
-  border:0!important;background:transparent!important;box-shadow:none!important;
-  border-radius:0!important;padding:0!important;margin:16px 0 0!important;
-  text-align:left!important;
+body .main .inner-card, body.light .main .inner-card, body:not(.light) .main .inner-card{
+  border:0;background:transparent;box-shadow:none;
+  border-radius:0;padding:0;margin:16px 0 0;
+  text-align:left;
 }
 
-.inner-title{
-  font-family:var(--font-ui)!important;
-  font-size:11.5px!important;font-weight:600!important;
-  letter-spacing:.08em!important;text-transform:uppercase!important;
-  color:var(--dim)!important;margin-bottom:2px!important;
-  text-align:left!important;
+body .main .inner-title{
+  font-family:var(--font-ui);
+  font-size:11.5px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--dim);margin-bottom:2px;
+  text-align:left;
 }
 
-.inner-emphasis{
-  font-family:var(--font-display)!important;
-  font-size:23px!important;font-weight:500!important;
-  letter-spacing:normal!important;color:var(--text)!important;
-  text-align:left!important;
+body .main .inner-emphasis{
+  font-family:var(--font-display);
+  font-size:23px;font-weight:500;
+  letter-spacing:normal;color:var(--text);
+  text-align:left;
 }
 
-.rule-section{margin-top:14px!important;font-family:var(--font-read)!important;font-size:14.5px!important;line-height:1.65!important}
-.rule-heading{
-  font-family:var(--font-ui)!important;
-  font-size:15px!important;font-weight:600!important;
-  letter-spacing:-.005em!important;text-transform:none!important;
-  color:var(--text)!important;margin:0 0 6px!important;
+body .main .rule-section{margin-top:14px;font-family:var(--font-read);font-size:14.5px;line-height:1.65}
+body .main .rule-heading{
+  font-family:var(--font-ui);
+  font-size:15px;font-weight:600;
+  letter-spacing:-.005em;text-transform:none;
+  color:var(--text);margin:0 0 6px;
 }
-.examples{font-family:var(--font-read)!important;font-size:14.5px!important;line-height:1.65!important;text-align:left!important}
-.example{font-size:14.5px!important;line-height:1.8!important;text-align:left!important}
-.grammar-title{font-size:30px!important;letter-spacing:-.014em!important}
+body .main .examples{font-family:var(--font-read);font-size:14.5px;line-height:1.65;text-align:left}
+body .main .example{font-size:14.5px;line-height:1.8;text-align:left}
+body .main .grammar-title{font-size:30px;line-height:1.22;letter-spacing:-.014em}
 
-body.light .branch{border-color:rgba(20,24,35,.12)!important;background:rgba(255,255,255,.6)!important}
-body.light .badge{border-color:rgba(20,24,35,.16)!important;color:#5f6979!important}
+body.light .main .branch{border-color:rgba(20,24,35,.12);background:rgba(255,255,255,.6)}
+body.light .main .badge{border-color:rgba(20,24,35,.16);background:transparent;color:#5f6979}
+/* the light tint some sheets paint on the tip line is not used */
+body.light .main .tip-line, body:not(.light) .main .tip-line{
+  border:0;background:transparent;box-shadow:none;
+}
 
 /* ---------- Sprechen ---------------------------------------------------- */
 /* the label repeated the title right underneath it */
@@ -292,6 +306,6 @@ body.light .badge{border-color:rgba(20,24,35,.16)!important;color:#5f6979!import
   :root{--read-size:16px;--read-lh:1.66}
   .detail h2{font-size:24px}
   .detail h3:not(.mz-head){font-size:18.5px}
-  body .main > .topic-shell.welcome-only > .detail#detail h2{font-size:23px}
+
   .welcome-instructions{font-size:14.5px}
 }

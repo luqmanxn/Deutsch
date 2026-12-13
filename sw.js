@@ -1,4 +1,4 @@
-const CACHE = 'deutsch-v48';
+const CACHE = 'deutsch-v49';
 const MAX_BYTES = 2 * 1024 * 1024;
 function cacheable(res){const ct=(res.headers.get('content-type')||'');if(ct.includes('video/')||ct.includes('audio/'))return false;const len=Number(res.headers.get('content-length')||0);return !len||len<=MAX_BYTES;}
 
@@ -27,7 +27,9 @@ self.addEventListener('fetch', e => {
             }
             return res;
           })
-          .catch(() => cached || (e.request.mode === 'navigate' ? cache.match('./index.html') : undefined));
+          .catch(() => cached || (e.request.mode === 'navigate'
+            ? cache.match('./index.html').then(page => page || new Response('Offline', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))
+            : new Response('Offline', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' } })));
         return cached || network;
       })
     )

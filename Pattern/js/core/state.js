@@ -1,4 +1,4 @@
-let currentTopic = "Adjective Conjugation";
+let currentTopic = "Adjective Declension";
 let currentSub = "The Simple Tree";
 const themeToggle=document.getElementById("themeToggle");
 const savedTheme=localStorage.getItem("germanPatternTheme");

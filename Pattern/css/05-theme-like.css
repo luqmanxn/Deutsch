@@ -36,11 +36,11 @@
   margin:0 0 14px;
   font-weight:800;
 }#hero h1 span{
-  color:#fff!important;
-  background:none!important;
-  -webkit-background-clip:initial!important;
-  background-clip:initial!important;
-  -webkit-text-fill-color:#fff!important;
+  color:#fff;
+  background:none;
+  -webkit-background-clip:initial;
+  background-clip:initial;
+  -webkit-text-fill-color:#fff;
 }.subtitle{
   margin:0 auto;
   color:var(--text-soft);

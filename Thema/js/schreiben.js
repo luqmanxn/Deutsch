@@ -1,25 +1,25 @@
-let schribenLevel=null;
-let schribenSection='exam';
-let schribenExam=0;
-let schribenEditorVisible=true;
-function schribenInstruction(){
-  if(schribenLevel==='B1'){
+let schreibenLevel=null;
+let schreibenSection='exam';
+let schreibenExam=0;
+let schreibenEditorVisible=true;
+function schreibenInstruction(){
+  if(schreibenLevel==='B1'){
     return `<div class="schreiben-guide"><h3>B1 Schreiben</h3><p><strong>Time:</strong> 60 minutes</p><p><strong>Total points:</strong> 100</p><p><strong>Three Parts:</strong></p><p><strong>Teil 1:</strong> Write an informal email (du-form, ~80 words) – (40 points)</p><p><strong>Teil 2:</strong> Write a forum post (opinion, ~80 words) – (40 points)</p><p><strong>Teil 3:</strong> Write a formal email (Sie-form, ~40 words) – (20 points)</p></div>`;
   }
-  if(schribenLevel==='B2') return `<div class="schreiben-guide"><h3>B2 Schreiben</h3><p><strong>Time:</strong> 75 minutes</p><p><strong>Total points:</strong> 100</p><p><strong>Two Parts:</strong></p><p><strong>Teil 1:</strong> Write a forum post (opinion on a social topic, neutral register, no greeting/closing, ~150 words) – (60 points)</p><p><strong>Teil 2:</strong> Write a formal/semi-formal message (complaint, enquiry, or request in a professional context, Sie-form, ~100 words) – (40 points)</p></div>`;
-  if(schribenLevel==='A2'){
+  if(schreibenLevel==='B2') return `<div class="schreiben-guide"><h3>B2 Schreiben</h3><p><strong>Time:</strong> 75 minutes</p><p><strong>Total points:</strong> 100</p><p><strong>Two Parts:</strong></p><p><strong>Teil 1:</strong> Write a forum post (opinion on a social topic, neutral register, no greeting/closing, ~150 words) – (60 points)</p><p><strong>Teil 2:</strong> Write a formal/semi-formal message (complaint, enquiry, or request in a professional context, Sie-form, ~100 words) – (40 points)</p></div>`;
+  if(schreibenLevel==='A2'){
     return `<div class="schreiben-guide"><h3>A2 Schreiben</h3><p><strong>Time:</strong> 30 minutes</p><p><strong>Total points:</strong> 15</p><p><strong>Two Parts:</strong></p><p><strong>Teil 1:</strong> Write an SMS or note (informal, du-form) – (5 points)</p><p><strong>Teil 2:</strong> Write a semi-formal email/letter (Sie-form) – (10 points)</p></div>`;
   }
   return `<div class="schreiben-guide"><h3>A1 Schreiben</h3><p><strong>Time:</strong> 20 minutes</p><p><strong>Total points:</strong> 15</p><p><strong>Two Parts:</strong></p><p><strong>Teil 1:</strong> Fill in a form</p><p><strong>Teil 2:</strong> Write a short message or note</p></div>`;
 }
 function renderSchribenExamList(){
-  const exams=schribenLevel==='A1'?SCHRIBEN_A1_EXAMS:schribenLevel==='A2'?SCHRIBEN_A2_EXAMS:schribenLevel==='B1'?SCHRIBEN_B1_EXAMS:schribenLevel==='B2'?SCHRIBEN_B2_EXAMS:[];
-  const instructionButton=(schribenLevel==='A1'||schribenLevel==='A2'||schribenLevel==='B1')
-    ? `<button type="button" class="topic-btn ${schribenSection==='instruction'?'active':''}" onclick="setSchribenSection('instruction')">Instructions</button>`
+  const exams=schreibenLevel==='A1'?SCHRIBEN_A1_EXAMS:schreibenLevel==='A2'?SCHRIBEN_A2_EXAMS:schreibenLevel==='B1'?SCHRIBEN_B1_EXAMS:schreibenLevel==='B2'?SCHRIBEN_B2_EXAMS:[];
+  const instructionButton=(schreibenLevel==='A1'||schreibenLevel==='A2'||schreibenLevel==='B1')
+    ? `<button type="button" class="topic-btn ${schreibenSection==='instruction'?'active':''}" onclick="setSchribenSection('instruction')">Instructions</button>`
     : '';
-  const names=SCHRIBEN_NAV_NAMES[schribenLevel]||[];
-  const examButtons=exams.map((e,i)=>`<button class="topic-btn ${schribenSection==='exam'&&schribenExam===i?'active':''}" onclick="openSchribenExam(${i})">${esc(names[i]||e.title||('Exam '+(i+1)))}</button>`).join('');
-  $('#topicButtons').innerHTML=`<div class="schreiben-levels schreiben-levels-side" aria-label="Schreiben Niveau">${['A1','A2','B1','B2'].map(l=>`<button type="button" class="sprechen-level-btn ${l===schribenLevel?'active':''}" onclick="setSchribenLevel('${l}')">${l}</button>`).join('')}</div>${instructionButton}${examButtons || `<div class="speaking-placeholder">Noch keine Inhalte hinzugefügt.</div>`}`;
+  const names=SCHRIBEN_NAV_NAMES[schreibenLevel]||[];
+  const examButtons=exams.map((e,i)=>`<button class="topic-btn ${schreibenSection==='exam'&&schreibenExam===i?'active':''}" onclick="openSchribenExam(${i})">${esc(names[i]||e.title||('Exam '+(i+1)))}</button>`).join('');
+  $('#topicButtons').innerHTML=`<div class="schreiben-levels schreiben-levels-side" aria-label="Schreiben Niveau">${['A1','A2','B1','B2'].map(l=>`<button type="button" class="sprechen-level-btn ${l===schreibenLevel?'active':''}" onclick="setSchribenLevel('${l}')">${l}</button>`).join('')}</div>${instructionButton}${examButtons || `<div class="speaking-placeholder">Noch keine Inhalte hinzugefügt.</div>`}`;
 }
 
 function renderSchribenGermanText(text, seen, terms){
@@ -94,52 +94,52 @@ async function translateSchribenText(text){
 
 function renderSchribenContent(){
   renderSchribenExamList();
-  if(schribenEditorVisible){
+  if(schreibenEditorVisible){
     $('#detail').innerHTML=renderSchribenEditor();
     updateSchribenWordCount();
     return;
   }
-  if(!schribenLevel){
+  if(!schreibenLevel){
     $('#detail').innerHTML=`<div class="speaking-placeholder">Wähle A1, A2, B1 oder B2.</div>`;
     return;
   }
   let content='';
-  if((schribenLevel==='A1'||schribenLevel==='A2'||schribenLevel==='B1'||schribenLevel==='B2') && schribenSection==='instruction'){
-    content=schribenInstruction();
-  } else if((schribenLevel==='A1'||schribenLevel==='A2'||schribenLevel==='B1'||schribenLevel==='B2') && schribenSection==='exam'){
-    const examData=schribenLevel==='A1'?SCHRIBEN_A1_EXAMS:schribenLevel==='A2'?SCHRIBEN_A2_EXAMS:schribenLevel==='B1'?SCHRIBEN_B1_EXAMS:SCHRIBEN_B2_EXAMS;
-    const ex=examData[schribenExam];
+  if((schreibenLevel==='A1'||schreibenLevel==='A2'||schreibenLevel==='B1'||schreibenLevel==='B2') && schreibenSection==='instruction'){
+    content=schreibenInstruction();
+  } else if((schreibenLevel==='A1'||schreibenLevel==='A2'||schreibenLevel==='B1'||schreibenLevel==='B2') && schreibenSection==='exam'){
+    const examData=schreibenLevel==='A1'?SCHRIBEN_A1_EXAMS:schreibenLevel==='A2'?SCHRIBEN_A2_EXAMS:schreibenLevel==='B1'?SCHRIBEN_B1_EXAMS:SCHRIBEN_B2_EXAMS;
+    const ex=examData[schreibenExam];
     if(ex){
-      const baseTermMap=SCHRIBEN_TERMS[schribenLevel]||{};
-      content=`<div class="schreiben-page"><div class="schreiben-exam-grid">${ex.parts.map((p,i)=>{const task=(p.body[0]||'').replace(/^Task:\s*/,'').replace(/^Aufgabe:\s*/,'').replace(/\s*(?:About|approx\.?|mindestens|mind\.)[^.]*?(?:words|Wörter)\.?\s*$/i,'').replace(/\s*Write\s+\d+[–-]\d+\s+words\.?\s*$/i,'').replace(/\s*Schreiben Sie mindestens \d+ Wörter\.?\s*$/i,'').trim(); const germanParts=p.body.slice(1); const seenTerms=new Set(); const termMap=schribenLevel==='B2'?Object.assign({},baseTermMap,SCHRIBEN_B2_EXTRA_TERMS,SCHRIBEN_B2_PART_TERMS[`${schribenExam+1}-${i+1}`]||{}):baseTermMap; const fullGerman=germanParts.join('\n\n'); return `<section class="schreiben-exam-part"><button type="button" class="schreiben-translate-btn" aria-label="English translation" title="English translation" onclick="toggleSchribenTranslation(this)">↻</button><div class="schreiben-exam-head"><h3 onclick='speak(${JSON.stringify(fullGerman)})' title="Text anhören">${esc(task)}</h3><span class="schreiben-teil">Teil ${i+1}</span></div>${germanParts.map(x=>`<p data-schreiben-german="${esc(x)}">${renderSchribenGermanText(x,seenTerms,termMap)}</p>`).join('')}<div class="schreiben-translation" aria-live="polite"></div></section>`}).join('')}</div></div>`;
+      const baseTermMap=SCHRIBEN_TERMS[schreibenLevel]||{};
+      content=`<div class="schreiben-page"><div class="schreiben-exam-grid">${ex.parts.map((p,i)=>{const task=(p.body[0]||'').replace(/^Task:\s*/,'').replace(/^Aufgabe:\s*/,'').replace(/\s*(?:About|approx\.?|mindestens|mind\.)[^.]*?(?:words|Wörter)\.?\s*$/i,'').replace(/\s*Write\s+\d+[–-]\d+\s+words\.?\s*$/i,'').replace(/\s*Schreiben Sie mindestens \d+ Wörter\.?\s*$/i,'').trim(); const germanParts=p.body.slice(1); const seenTerms=new Set(); const termMap=schreibenLevel==='B2'?Object.assign({},baseTermMap,SCHRIBEN_B2_EXTRA_TERMS,SCHRIBEN_B2_PART_TERMS[`${schreibenExam+1}-${i+1}`]||{}):baseTermMap; const fullGerman=germanParts.join('\n\n'); return `<section class="schreiben-exam-part"><button type="button" class="schreiben-translate-btn" aria-label="English translation" title="English translation" onclick="toggleSchribenTranslation(this)">↻</button><div class="schreiben-exam-head"><h3 onclick='speak(${JSON.stringify(fullGerman)})' title="Text anhören">${esc(task)}</h3><span class="schreiben-teil">Teil ${i+1}</span></div>${germanParts.map(x=>`<p data-schreiben-german="${esc(x)}">${renderSchribenGermanText(x,seenTerms,termMap)}</p>`).join('')}<div class="schreiben-translation" aria-live="polite"></div></section>`}).join('')}</div></div>`;
     } else {
-      content=`<div class="schreiben-page"><div class="speaking-placeholder">Für ${schribenLevel} sind noch keine Aufgaben hinzugefügt.</div></div>`;
+      content=`<div class="schreiben-page"><div class="speaking-placeholder">Für ${schreibenLevel} sind noch keine Aufgaben hinzugefügt.</div></div>`;
     }
   } else {
-    content=`<div class="schreiben-page"><div class="schreiben-level-note">${schribenLevel} · Schreiben</div><div class="speaking-placeholder">Für ${schribenLevel} sind noch keine Aufgaben hinzugefügt.</div></div>`;
+    content=`<div class="schreiben-page"><div class="schreiben-level-note">${schreibenLevel} · Schreiben</div><div class="speaking-placeholder">Für ${schreibenLevel} sind noch keine Aufgaben hinzugefügt.</div></div>`;
   }
   $('#detail').innerHTML=content;
   focusDetail();
 }
 function setSchribenSection(k){
-  schribenEditorVisible=false;
-  schribenSection=k; if(k!=='exam') schribenExam=-1; renderSchribenContent();
+  schreibenEditorVisible=false;
+  schreibenSection=k; if(k!=='exam') schreibenExam=-1; renderSchribenContent();
 }
 function openSchribenExam(i){
-  schribenEditorVisible=false;
-  schribenSection='exam'; schribenExam=i; renderSchribenContent(); window.scrollTo({top:detailScrollTop(),behavior:'smooth'});
+  schreibenEditorVisible=false;
+  schreibenSection='exam'; schreibenExam=i; renderSchribenContent(); window.scrollTo({top:detailScrollTop(),behavior:'smooth'});
 }
 function renderSchriben(){
-  $('#topicLabel').textContent=schribenLevel ? `Schreiben · ${schribenLevel}` : 'Schreiben';
+  $('#topicLabel').textContent=schreibenLevel ? `Schreiben · ${schreibenLevel}` : 'Schreiben';
   renderSchribenContent();
 }
 
 function setSchribenLevel(l){
-  schribenEditorVisible=false;
-  schribenLevel=l;
+  schreibenEditorVisible=false;
+  schreibenLevel=l;
   // Choosing a level should always open its Instructions first.
-  schribenSection='instruction';
-  schribenExam=-1;
+  schreibenSection='instruction';
+  schreibenExam=-1;
   renderSchribenContent();
 }
 

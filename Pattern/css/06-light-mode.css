@@ -14,7 +14,7 @@ body.light{
   color:var(--text)
 }body.light #hero{
   background:radial-gradient(circle at 50% 0%,rgba(109,75,212,.08),transparent 42%)
-}body.light #hero .eyebrow{color:#707a8a}body.light #hero h1 span{color:#111827!important}body.light .subtitle{color:#313846}body.light .desc{color:#667085}body.light .top-area{
+}body.light #hero .eyebrow{color:#707a8a}body.light #hero h1 span{color:#111827}body.light .subtitle{color:#313846}body.light .desc{color:#667085}body.light .top-area{
   background:rgba(255,255,255,.90);
   border-bottom-color:rgba(20,24,35,.10);
   box-shadow:0 10px 28px rgba(30,40,60,.08)

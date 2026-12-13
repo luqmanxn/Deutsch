@@ -168,7 +168,7 @@
   background:rgba(118,118,128,.36);
   border-color:transparent;
   color:#fff;
-}body.light :focus-visible{outline-color:#000!important}.vocab-search-backdrop{background:rgba(0,0,0,.46)}body.light .vocab-search-backdrop{background:rgba(242,242,247,.58)}.vocab-search-panel{
+}body.light :focus-visible{outline-color:#000}.vocab-search-backdrop{background:rgba(0,0,0,.46)}body.light .vocab-search-backdrop{background:rgba(242,242,247,.58)}.vocab-search-panel{
   border:.5px solid rgba(255,255,255,.13);
   border-radius:26px;
   background:rgba(26,26,28,.95);
@@ -188,7 +188,7 @@
   font-family:inherit;
   font-size:16.5px;
   letter-spacing:-.012em;
-}#vocabularySearchInput, #vocabularySearchInput:focus, #vocabularySearchInput:focus-visible{outline:0!important;box-shadow:none!important}.vocab-search-input-wrap{transition:background .2s ease,box-shadow .2s ease}.vocab-search-input-wrap:focus-within{background:rgba(118,118,128,.24);box-shadow:0 0 0 2px rgba(10,132,255,.45)}body.light .vocab-search-input-wrap:focus-within{background:rgba(118,118,128,.15);box-shadow:0 0 0 2px rgba(0,0,0,.22)}.vocab-search-input-icon{width:18px;height:18px;stroke-width:2}.vocab-search-close{
+}#vocabularySearchInput, #vocabularySearchInput:focus, #vocabularySearchInput:focus-visible{outline:0;box-shadow:none}.vocab-search-input-wrap{transition:background .2s ease,box-shadow .2s ease}.vocab-search-input-wrap:focus-within{background:rgba(118,118,128,.24);box-shadow:0 0 0 2px rgba(10,132,255,.45)}body.light .vocab-search-input-wrap:focus-within{background:rgba(118,118,128,.15);box-shadow:0 0 0 2px rgba(0,0,0,.22)}.vocab-search-input-icon{width:18px;height:18px;stroke-width:2}.vocab-search-close{
   background:transparent;
   color:var(--dim);
   font-size:19px;
@@ -218,11 +218,11 @@
   font-size:12px;
   font-weight:600;
 }body:not(.light) .topic-btn:hover:not(.active){
-  background:rgba(118,118,128,.18)!important;
-  border-color:transparent!important;
-  color:#fff!important;
-}body:not(.light) .topic-btn:hover:not(.active) *{color:inherit!important}body.light .topic-btn:hover:not(.active){
-  background:rgba(118,118,128,.14)!important;
-  border-color:transparent!important;
-  color:#000!important;
-}body.light .topic-btn:hover:not(.active) *{color:inherit!important}
+  background:rgba(118,118,128,.18);
+  border-color:transparent;
+  color:#fff;
+}body:not(.light) .topic-btn:hover:not(.active) *{color:inherit}body.light .topic-btn:hover:not(.active){
+  background:rgba(118,118,128,.14);
+  border-color:transparent;
+  color:#000;
+}body.light .topic-btn:hover:not(.active) *{color:inherit}

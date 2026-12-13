@@ -1,5 +1,5 @@
 const TOPICS = {
-  "Adjective Conjugation": {
+  "Adjective Declension": {
     note: "Who shows the gender / case signal?",
     subs: ["The Simple Tree", "Lazy Adjectives", "Working Adjectives", "Example"],
     searchable: ["adjective conjugation", "adjective endings", "-e", "-en", "article signal"],
