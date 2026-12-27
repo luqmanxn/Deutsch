@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Meinungen">
-  <rect width="64" height="64" rx="16" fill="#11131a"/>
-  <text x="32" y="45" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="40" font-weight="700" fill="#ffffff">M</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Meinungen">
+  <rect width="192" height="192" fill="#ffffff"/>
+  <path fill="#000000" transform="matrix(0.160643 0 0 0.160643 35.839 15.676)" d="M1 162Q86 168 170 162L378.5 712L583 165Q665 168 748 163V181C690 184 671 201 671 260V730C671 794 690 812 748 815V833Q627 826 506 833V815C564 812 582.5 794 582.5 730V225L354 838H339L100 222V725C100 791 123 812 186 815V833Q93 826 1 833V815C58 812 78 791 78 725V255C78 201 60 184 1 181Z"/>
 </svg>
+

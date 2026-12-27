@@ -11,7 +11,7 @@
    change, and they are the slow part of a page.
    ========================================================================== */
 
-const CACHE = 'deutsch-v51';
+const CACHE = 'deutsch-v52';
 const MAX_BYTES = 2 * 1024 * 1024;
 
 function cacheable(res) {

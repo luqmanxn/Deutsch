@@ -60,7 +60,7 @@
   box-shadow:none;
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
-  font-family:Inter,sans-serif;
+  font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;
   font-weight:400;
   transition:background .28s ease,border-color .28s ease,color .28s ease;
 
@@ -72,9 +72,9 @@
   margin:0;
   color:#fff;
   text-decoration:none;
-  font-size:22px;
-  font-weight:700;
-  letter-spacing:-.5px;
+  font-size:24px;
+  font-weight:400;
+  letter-spacing:0;
   line-height:1.15;
 
 }
@@ -82,9 +82,9 @@
   display:block;
   margin:0;
   color:inherit;
-  font-size:22px;
-  font-weight:700;
-  letter-spacing:-.5px;
+  font-size:24px;
+  font-weight:400;
+  letter-spacing:0;
   line-height:1.15;
   text-transform:none;
 
@@ -111,8 +111,8 @@
   position:relative;
   color:rgba(235,235,245,.6);
   text-decoration:none;
-  font-size:14px;
-  font-weight:500;
+  font-size:15px;
+  font-weight:400;
   line-height:1.2;
   letter-spacing:normal;
   cursor:pointer;
@@ -447,8 +447,11 @@ body.light{
 /* ==========================================================================
    Hero typography — Thema's measurements, used by every page.
    Page 1 (Thema): 40/700 · subtitle 15/500 · paragraph 12/400.
-   ========================================================================== */ #hero h1,
-   #hero .subtitle,
+   ========================================================================== */ #hero h1{
+  font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;
+
+}
+#hero .subtitle,
    #hero .desc,
    #hero .hero-philosophy,
    #hero .eyebrow{
@@ -457,9 +460,9 @@ body.light{
 }
 #hero h1{
   font-size:40px;
-  font-weight:700;
+  font-weight:400;
   line-height:.98;
-  letter-spacing:-.065em;
+  letter-spacing:0;
   margin:0 0 14px;
   white-space:nowrap;
   color:#f8f8fb;

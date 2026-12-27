@@ -50,7 +50,6 @@
     '<nav id="site-nav" aria-label="Main navigation">' +
       '<a class="logo" href="' + base + '" aria-label="lerne Meinungen">' +
         '<span class="logo-main">Meinungen</span>' +
-        '<span class="logo-sub">zu lieben</span>' +
       '</a>' +
       '<div class="nav-links">' + navLinks + '</div>' +
       '<button id="themeToggle" class="theme-toggle nav-toggle" type="button"' +
