@@ -585,7 +585,8 @@ async function translateB1Paragraph(text,index){
   B1_TRANSLATION_CACHE[key]=translated; saveB1TranslationCache(); return translated;
 }
 function renderB1Translation(t){
-  const rows=(t?.story||[]).map((de,j)=>`<div class="b1-translation-row" data-b1-german="${esc(de)}" data-b1-index="${j}"><div class="b1-translation-de">${esc(de)}</div><div class="b1-translation-en b1-translation-loading">Translation will appear when opened.</div></div>`).join('');
+  const bundled=Array.isArray(t?.translation)?t.translation:[];
+  const rows=(t?.story||[]).map((de,j)=>{const pair=bundled[j];const en=Array.isArray(pair)?String(pair[1]||''):'';return `<div class="b1-translation-row" data-b1-german="${esc(de)}" data-b1-index="${j}"${en?' data-loaded="1"':''}><div class="b1-translation-de">${esc(de)}</div><div class="b1-translation-en${en?'':' b1-translation-loading'}">${en?esc(en):'Translation will appear when opened.'}</div></div>`;}).join('');
   const id='b1-translation-'+Math.random().toString(36).slice(2,9);
   return `<div class="b1-translation-wrap"><button type="button" class="b1-translation-toggle" aria-expanded="false" aria-controls="${id}" onclick="toggleB1Translation(this)"><span class="b1-translation-icon">↕</span><span>🌍 Übersetzung</span></button><div id="${id}" class="b1-translation-panel" aria-live="polite">${rows}</div></div>`;
 }
@@ -723,8 +724,8 @@ function openComprehensionTopic(i){
   if(t.isThemaTod){ renderTopics(); renderThemaTodTopic(t); return; }
   renderTopics();
   const fullStory=t.story.join(' ');
-  const highlightPlan=buildHighlightPlan(t.story,t.vocab,contentLevel==='simple'?20:contentLevel==='b1'?80:10,contentLevel==='simple'?(SIMPLE_EXTRA_HIGHLIGHTS[i]||[]):[]);
-  const highlightState={used:new Set(),count:0,limit:contentLevel==='simple'?18:contentLevel==='b1'?80:10};
+  const highlightPlan=buildHighlightPlan(t.story,t.vocab,contentLevel==='simple'?20:contentLevel==='b1'?80:20,contentLevel==='simple'?(SIMPLE_EXTRA_HIGHLIGHTS[i]||[]):[]);
+  const highlightState={used:new Set(),count:0,limit:contentLevel==='simple'?18:contentLevel==='b1'?80:20};
   $('#detail').innerHTML=`<h2 class="story-heading" onclick='speak(${JSON.stringify(fullStory)})' title="Gesamten Text anhören">${esc(comprehensionLevel==='B1'?b1DisplayTitle(t.title):normalizeTopicTitle(t.title,true))}</h2>${renderGenreLabel(t.genre)}${renderVerstehenStoryArt(t.title,comprehensionLevel,i)}${comprehensionLevel==='B1'?renderB1StoryFlow(t.story,highlightPlan,highlightState):`<div class="story verstehen-story">${t.story.map(p=>`<p>${renderHighlightedText(p,highlightPlan,highlightState)}</p>`).join('')}</div>`}${(contentLevel==='b1'||contentLevel==='understandable')?renderB1Translation(t):`<div class="section translation-section"><div class="section-title">🌍 Übersetzung</div>${renderTable(t.translation,'translation')}</div>`}${renderReadingCheck(t.readingQuestions,comprehensionLevel)}<div class="section vocab-section"><div class="section-title">📚 Wortschatz</div>${renderVocab(t.vocab)}</div>${t.grammar?`<div class="section"><div class="section-title">🧠 Grammatik</div><div class="section-note"><strong>${esc(t.grammar.title)}</strong><br>${esc(t.grammar.text)}<br><br>${t.grammar.examples.map(x=>'• '+esc(x)).join('<br>')}</div></div>`:''}${renderCultureNote(t.title)}<div class="section retelling-section"><div class="section-title">🗣️ Nacherzählung</div>${renderTable(t.speaking,'speak')}</div>${t.listening?`<div class="section"><div class="section-title">🎧 Hörverstehen</div>${renderListening(t.listening)}</div>`:''}`;
   focusDetail();
 }
@@ -775,7 +776,8 @@ function buildHighlightPlan(story,rows,maxItems=10,extraRows=[]){
     const en=String(r[1]||'').trim();
     if(!term) return;
     let matched='';
-    for(const variant of vocabMatchTerm(term)){
+    const matchForms=r[2]?[String(r[2]).trim()]:[];
+    for(const variant of matchForms.concat(vocabMatchTerm(term))){
       const re=new RegExp('(^|[^\p{L}])'+escapeRegExp(variant)+'(?=$|[^\p{L}])','iu');
       if(re.test(text)){matched=variant;break;}
     }

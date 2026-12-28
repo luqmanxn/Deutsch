@@ -43,7 +43,7 @@ function renderCultureNote(title){
   const notes=[];
   if(t.includes('kaufen')||t.includes('supermarkt')) notes.push('In Germany, many shops use the euro, and bottle or can deposits ("Pfand") are common on returnable and many single-use beverage containers.');
   else if(t.includes('schule')) notes.push('German schools commonly use terms such as Klasse, Unterricht and Pause. School routines and timetables vary by state and school type.');
-  else if(t.includes('morgen')||t.includes('frühstück')) notes.push('Breakfast habits in Germany vary widely: bread, rolls, cheese, cold cuts and muesli are all common choices.');
+  else if(/(^|[^a-zäöüß])morgen([^a-zäöüß]|$)/.test(t)||t.includes('frühstück')) notes.push('Breakfast habits in Germany vary widely: bread, rolls, cheese, cold cuts and muesli are all common choices.');
   else if(t.includes('park')) notes.push('German parks are often used for walking, jogging, cycling, relaxing and meeting friends, especially on warm days.');
   else if(t.includes('wohnung')||t.includes('schlüssel')) notes.push('In Germany, apartment buildings often have shared entrances and neighbours are expected to be considerate about noise and shared spaces.');
   else if(t.includes('arzt')||t.includes('krank')) notes.push('For many everyday situations in Germany, appointments are common. Learners will often hear words such as Termin, Praxis and Krankmeldung.');
